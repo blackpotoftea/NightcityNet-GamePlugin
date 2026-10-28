@@ -4,6 +4,38 @@ An LLM-driven NPC brain for Cyberpunk 2077: NPCs who remember what you said, kno
 and answer in a voice of their own — cloned from their lines in your game, if you say you have
 permission.
 
+## Features
+
+- **Talk to anyone.** Look at someone and type or speak (hold-to-talk mic). They answer out loud,
+  with subtitles, in their own words. Ask for something and they may agree, refuse, bargain or ask
+  for money.
+- **About 400 named characters** from the game's own files — Judy, Panam, Rogue, Misty, and the
+  bouncers, fixers and shop owners too — always themselves, wherever you meet them.
+- **Strangers are people.** Anyone in the street gets a name, a job, a mood and a personality the
+  moment you talk to them. Bystanders hear you and may join in.
+- **Keep a stranger.** Promote someone and they keep their face, name, personality, voice and memory
+  of you, saved with your game. Keep them where they live, or take them along.
+- **They remember.** Conversations, texts, calls, and money you paid or refused — per save, so an
+  older save remembers only what had happened by then. Write someone a past with you in a memory
+  pack.
+- **Voices of their own.** Each named character's voice is cloned from their own lines in your game,
+  if you say you have permission (Inworld or ElevenLabs). Or use stock voices, or subtitles only.
+- **Lip sync and expressions** on NPC faces while they speak.
+- **Phone.** Text your contacts and they reply in the thread; call them, or they call you, and talk
+  with the same keys. They know about the texts the story sent you.
+- **Your words for the game's choices.** When the game shows its dialogue list, say a choice in your
+  own words and V's line plays as if you picked it.
+- **Johnny Silverhand.** After Playing for Time, call him by name. He knows V's journal and jobs, and
+  how he feels about you follows your story choices.
+- **Companions.** "Follow me", "wait here", "get in the car". Pay someone, get paid, buy things, arm a
+  follower and hand them items through the Gear screen.
+- **Control panel** in your browser beside the game: setup, settings, every NPC and their memory,
+  summon anyone in front of you, a player wiki, and a one-click bug report.
+- **Cheap or free.** About 10–20 cents an hour of play on the default model through OpenRouter, or
+  free with a local model (Ollama, LM Studio).
+- **Optional, 18+:** intimate scenes with [PoNC](https://www.nexusmods.com/cyberpunk2077/mods/22962)
+  animations, and body sound from a sound pack you own.
+
 ## Download
 
 Get the latest build from **[Releases](https://github.com/blackpotoftea/NightcityNet-GamePlugin/releases/latest)**.
