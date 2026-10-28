@@ -1,0 +1,13 @@
+name: drive_to_arrived
+description: "drove V somewhere"
+eventCriteria:
+  eventType: "drive.to"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "arrived" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    (the car has just pulled up at {{ event_json.place }} -- you are there)
+nightcitynet:
+  who: ["driver", "party"]

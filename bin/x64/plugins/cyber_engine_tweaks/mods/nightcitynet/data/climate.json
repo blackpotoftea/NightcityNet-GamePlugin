@@ -1,0 +1,877 @@
+{
+  "schema": 2,
+  "source": {
+    "base": "Weather Switcher/weatherStates.json",
+    "nova": "Nova City/customWeatherStates.json",
+    "note": "Catalog metadata. Confirm cycle probability from the final environment resource before driving."
+  },
+  "counts": {
+    "total": 59,
+    "candidate_pending_env_probability": 43,
+    "game_specific": 6,
+    "manual_only": 10
+  },
+  "rejected_prototype_simulation": {
+    "status": "UNVERIFIED. Retained only as rejected prototype evidence; weather code must not read these numeric values.",
+    "calendar": {
+      "heist_date": "2077-05-01",
+      "heist_game_day": null
+    },
+    "months": [
+      {
+        "name": "Jan",
+        "high_f": 68,
+        "low_f": 50,
+        "wet_day_rate": 0.375,
+        "precipitation_mm": 76.2,
+        "acid_risk": 0.45
+      },
+      {
+        "name": "Feb",
+        "high_f": 69,
+        "low_f": 51,
+        "wet_day_rate": 0.325,
+        "precipitation_mm": 63.5,
+        "acid_risk": 0.45
+      },
+      {
+        "name": "Mar",
+        "high_f": 71,
+        "low_f": 53,
+        "wet_day_rate": 0.225,
+        "precipitation_mm": 38.1,
+        "acid_risk": 0.3
+      },
+      {
+        "name": "Apr",
+        "high_f": 75,
+        "low_f": 55,
+        "wet_day_rate": 0.1,
+        "precipitation_mm": 12.7,
+        "acid_risk": 0.15
+      },
+      {
+        "name": "May",
+        "high_f": 79,
+        "low_f": 58,
+        "wet_day_rate": 0.05,
+        "precipitation_mm": 5.1,
+        "acid_risk": 0.1
+      },
+      {
+        "name": "Jun",
+        "high_f": 84,
+        "low_f": 61,
+        "wet_day_rate": 0.025,
+        "precipitation_mm": 1.0,
+        "acid_risk": 0.05
+      },
+      {
+        "name": "Jul",
+        "high_f": 90,
+        "low_f": 65,
+        "wet_day_rate": 0.01,
+        "precipitation_mm": 0.2,
+        "acid_risk": 0.05
+      },
+      {
+        "name": "Aug",
+        "high_f": 93,
+        "low_f": 67,
+        "wet_day_rate": 0.01,
+        "precipitation_mm": 0.2,
+        "acid_risk": 0.05
+      },
+      {
+        "name": "Sep",
+        "high_f": 90,
+        "low_f": 64,
+        "wet_day_rate": 0.035,
+        "precipitation_mm": 1.0,
+        "acid_risk": 0.1
+      },
+      {
+        "name": "Oct",
+        "high_f": 83,
+        "low_f": 59,
+        "wet_day_rate": 0.09,
+        "precipitation_mm": 10.2,
+        "acid_risk": 0.45
+      },
+      {
+        "name": "Nov",
+        "high_f": 74,
+        "low_f": 54,
+        "wet_day_rate": 0.2,
+        "precipitation_mm": 31.8,
+        "acid_risk": 0.65
+      },
+      {
+        "name": "Dec",
+        "high_f": 68,
+        "low_f": 50,
+        "wet_day_rate": 0.325,
+        "precipitation_mm": 63.5,
+        "acid_risk": 0.8
+      }
+    ]
+  },
+  "states": [
+    {
+      "id": "24h_weather_arid",
+      "label": "Arid",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "arid",
+        "dry",
+        "hot",
+        "bright"
+      ]
+    },
+    {
+      "id": "24h_weather_blackout",
+      "label": "Blackout",
+      "catalog": "nova_city",
+      "category": "Nova City: Creative",
+      "role": "manual_only",
+      "keywords": [
+        "blackout",
+        "dark",
+        "night"
+      ]
+    },
+    {
+      "id": "24h_weather_clear",
+      "label": "Clear",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "clear",
+        "sunny",
+        "bright",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_cloudy",
+      "label": "Cloudy",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "cloudy",
+        "overcast",
+        "gray"
+      ]
+    },
+    {
+      "id": "24h_weather_courier_clouds",
+      "label": "Courier Clouds",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "courier clouds",
+        "cloudy",
+        "overcast"
+      ]
+    },
+    {
+      "id": "24h_weather_dew",
+      "label": "Dew",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "dew",
+        "moist",
+        "humid",
+        "sunny"
+      ]
+    },
+    {
+      "id": "24h_weather_distant_rain",
+      "label": "Distant Rain",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "distant rain",
+        "rain",
+        "shower"
+      ]
+    },
+    {
+      "id": "24h_weather_downpour",
+      "label": "Downpour",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "downpour",
+        "heavy",
+        "rain",
+        "shower",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_drizzle",
+      "label": "Drizzle",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "drizzle",
+        "sprinkle",
+        "shower",
+        "rain",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_drizzle_heavy",
+      "label": "Heavy Drizzle",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "drizzle",
+        "heavy",
+        "shower",
+        "rain",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_drizzle_light",
+      "label": "Light Drizzle",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "drizzle",
+        "light",
+        "shower",
+        "rain",
+        "sprinkle",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_drought",
+      "label": "Drought",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "drought",
+        "dry",
+        "arid",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_fog",
+      "label": "Fog",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "fog",
+        "mist",
+        "haze",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_fog_dark_dense",
+      "label": "Fog Dark Dense",
+      "catalog": "nova_city",
+      "category": "Nova City: WIP",
+      "role": "manual_only",
+      "keywords": [
+        "fog",
+        "dark",
+        "dense",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_fog_dense",
+      "label": "Dense Fog",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "dense",
+        "thick",
+        "heavy",
+        "fog",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_fog_haze",
+      "label": "Hazy Fog",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "muggy",
+        "humid",
+        "sticky",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_fog_heavy",
+      "label": "Heavy Fog",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "heavy fog",
+        "dense fog",
+        "thick fog",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_fog_rain",
+      "label": "Fog / Rain",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "fog",
+        "rain",
+        "mist",
+        "cold",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_fog_wet",
+      "label": "Fog / Drizzle",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "fog",
+        "wet",
+        "mist"
+      ]
+    },
+    {
+      "id": "24h_weather_gloomy",
+      "label": "Gloomy",
+      "catalog": "nova_city",
+      "category": "Nova City: WIP",
+      "role": "manual_only",
+      "keywords": [
+        "overcast",
+        "dark",
+        "cloud"
+      ]
+    },
+    {
+      "id": "24h_weather_haze",
+      "label": "Haze",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "haze",
+        "mist",
+        "fog",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_haze_heavy",
+      "label": "Heavy Haze",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "heavy",
+        "dense",
+        "hot",
+        "smog"
+      ]
+    },
+    {
+      "id": "24h_weather_haze_pollution",
+      "label": "Haze Pollution",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "haze",
+        "pollution",
+        "smog",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_haze_rain",
+      "label": "Haze / Rain",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "haze",
+        "rain",
+        "mist",
+        "warm",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_haze_smog",
+      "label": "Hazy Smog",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "muggy",
+        "humid",
+        "sticky",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_heavy_clouds",
+      "label": "Heavy Clouds",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "heavy",
+        "clouds",
+        "dark"
+      ]
+    },
+    {
+      "id": "24h_weather_heavy_clouds_dense",
+      "label": "Dense Clouds",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "heavy",
+        "dense",
+        "overcast",
+        "cloud"
+      ]
+    },
+    {
+      "id": "24h_weather_humid",
+      "label": "Humid",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "humid",
+        "moist",
+        "damp",
+        "sticky",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_light_clouds",
+      "label": "Light Clouds",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "light",
+        "clouds",
+        "overcast"
+      ]
+    },
+    {
+      "id": "24h_weather_light_rain",
+      "label": "Light Rain",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "light",
+        "drizzle",
+        "shower",
+        "rain",
+        "sprinkle",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_meme_clouds",
+      "label": "Meme Clouds",
+      "catalog": "nova_city",
+      "category": "Nova City: Creative",
+      "role": "manual_only",
+      "keywords": []
+    },
+    {
+      "id": "24h_weather_mist",
+      "label": "Mist",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "mist",
+        "haze",
+        "fog",
+        "cold",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_muggy",
+      "label": "Muggy",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "muggy",
+        "humid",
+        "sticky",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_overcast",
+      "label": "Overcast",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "overcast",
+        "cloudy",
+        "gray"
+      ]
+    },
+    {
+      "id": "24h_weather_overcast_broken",
+      "label": "Broken Overcast",
+      "catalog": "nova_city",
+      "category": "Nova City: WIP",
+      "role": "manual_only",
+      "keywords": [
+        "overcast",
+        "broken",
+        "cloudy"
+      ]
+    },
+    {
+      "id": "24h_weather_overcast_light",
+      "label": "Overcast Light",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "overcast",
+        "cloudy",
+        "light",
+        "gray"
+      ]
+    },
+    {
+      "id": "24h_weather_pollution",
+      "label": "Pollution",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "pollution",
+        "smog",
+        "cloudy"
+      ]
+    },
+    {
+      "id": "24h_weather_rain",
+      "label": "Rain",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "rain",
+        "wet",
+        "shower"
+      ]
+    },
+    {
+      "id": "24h_weather_rain_alt_1",
+      "label": "Rain / Clouds",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "rain",
+        "wet",
+        "shower",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_rain_alt_2",
+      "label": "Heavy Rain",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "rain",
+        "wet",
+        "shower",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_rain_q_alt",
+      "label": "Rain - Alt",
+      "catalog": "nova_city",
+      "category": "Nova City: WIP",
+      "role": "manual_only",
+      "keywords": [
+        "rain",
+        "wet",
+        "shower",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_rain_wip",
+      "label": "Rain - WIP",
+      "catalog": "nova_city",
+      "category": "Nova City: WIP",
+      "role": "manual_only",
+      "keywords": [
+        "rain",
+        "wet",
+        "shower",
+        "wip",
+        "cold"
+      ]
+    },
+    {
+      "id": "24h_weather_sandstorm",
+      "label": "Sandstorm",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "sandstorm",
+        "dust",
+        "storm"
+      ]
+    },
+    {
+      "id": "24h_weather_sky_softbox",
+      "label": "Sky Softbox",
+      "catalog": "nova_city",
+      "category": "Nova City: Creative",
+      "role": "manual_only",
+      "keywords": [
+        "overcast",
+        "bright",
+        "creative",
+        "cloud",
+        "meme"
+      ]
+    },
+    {
+      "id": "24h_weather_sky_softbox_clear",
+      "label": "Softbox Clear",
+      "catalog": "nova_city",
+      "category": "Nova City: Creative",
+      "role": "manual_only",
+      "keywords": [
+        "overcast",
+        "bright",
+        "creative",
+        "cloud",
+        "meme"
+      ]
+    },
+    {
+      "id": "24h_weather_smog",
+      "label": "Smog",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "smog",
+        "pollution",
+        "haze"
+      ]
+    },
+    {
+      "id": "24h_weather_storm",
+      "label": "Rain Storm",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "storm",
+        "thunderstorm",
+        "rain",
+        "heavy",
+        "wet"
+      ]
+    },
+    {
+      "id": "24h_weather_sunn_e3",
+      "label": "Sunny E3",
+      "catalog": "nova_city",
+      "category": "Nova City: WIP",
+      "role": "manual_only",
+      "keywords": [
+        "sunny",
+        "e3",
+        "bright",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_sunny",
+      "label": "Sunny",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "clear",
+        "sunny",
+        "bright",
+        "hot"
+      ]
+    },
+    {
+      "id": "24h_weather_sunny_sunset",
+      "label": "Sunset",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "sunny",
+        "sunset",
+        "clear"
+      ]
+    },
+    {
+      "id": "24h_weather_sunny_windy",
+      "label": "Sunny / Windy",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "sunny",
+        "windy",
+        "breezy"
+      ]
+    },
+    {
+      "id": "24h_weather_toxic_rain",
+      "label": "Toxic Rain",
+      "catalog": "weather_switcher",
+      "category": "Default States",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "toxic",
+        "rain",
+        "acid"
+      ]
+    },
+    {
+      "id": "24h_weather_windy",
+      "label": "Windy",
+      "catalog": "nova_city",
+      "category": "Nova City",
+      "role": "candidate_pending_env_probability",
+      "keywords": [
+        "windy",
+        "breezy",
+        "gusty",
+        "cold"
+      ]
+    },
+    {
+      "id": "q302_deeb_blue",
+      "label": "Deeb Blue",
+      "catalog": "weather_switcher",
+      "category": "Quest States",
+      "role": "game_specific",
+      "keywords": [
+        "rain",
+        "wet",
+        "shower"
+      ]
+    },
+    {
+      "id": "q302_light_rain",
+      "label": "Rain (Light)",
+      "catalog": "weather_switcher",
+      "category": "Quest States",
+      "role": "game_specific",
+      "keywords": [
+        "fog",
+        "mist",
+        "haze",
+        "cold"
+      ]
+    },
+    {
+      "id": "q302_squat_morning",
+      "label": "Squat Morning",
+      "catalog": "weather_switcher",
+      "category": "Quest States",
+      "role": "game_specific",
+      "keywords": [
+        "toxic",
+        "rain",
+        "acid"
+      ]
+    },
+    {
+      "id": "q306_epilogue_cloudy_morning",
+      "label": "Cloudy (Morning)",
+      "catalog": "weather_switcher",
+      "category": "Quest States",
+      "role": "game_specific",
+      "keywords": [
+        "sandstorm",
+        "dust",
+        "storm"
+      ]
+    },
+    {
+      "id": "q306_rainy_night",
+      "label": "Rain (Night)",
+      "catalog": "weather_switcher",
+      "category": "Quest States",
+      "role": "game_specific",
+      "keywords": [
+        "light",
+        "clouds",
+        "overcast"
+      ]
+    },
+    {
+      "id": "sa_courier_clouds",
+      "label": "Clouds (Courier)",
+      "catalog": "weather_switcher",
+      "category": "Quest States",
+      "role": "game_specific",
+      "keywords": [
+        "cloudy",
+        "overcast",
+        "gray"
+      ]
+    }
+  ]
+}

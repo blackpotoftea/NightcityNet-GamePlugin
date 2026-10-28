@@ -1,0 +1,365 @@
+/* world.css — the World State tab, and its first pane (Quest).
+
+   THE COLOUR CARRIES THE ONE THING WORTH SKIMMING FOR: which of the seven answers a row got. Two of
+   them are not about V's progress at all and must not read as if they were --
+
+     unknown   we could not ask         AMBER, and drawn as "?" not as a word
+     missing   the journal has never heard of this hash — OUR data disagrees with the game   RED
+
+   -- so both are warm, and the four that describe actual progress are cool. Collapsing them into
+   one grey "not done" is the failure the whole subsystem is built to avoid (story/QuestState.h).
+
+   The strip at the top is the pane picker. It is deliberately not styled like the rail's tabs: the
+   rail chooses a SUBJECT, this chooses a QUESTION about the subject already chosen, and making them
+   look alike invites the reading that they are peers. */
+
+.ws-strip {
+  display: flex; gap: 4px; padding: 0 0 10px 0; flex: none;
+}
+.ws-pane-btn {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--dimmer); background: transparent; border: 1px solid var(--line);
+  border-radius: 3px; padding: 5px 12px; cursor: pointer;
+}
+.ws-pane-btn:hover  { color: var(--dim); border-color: var(--dim); }
+.ws-pane-btn.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+.ws-pane { display: flex; flex-direction: column; gap: 12px; min-height: 0; flex: 1; }
+.ws-pane[hidden] { display: none; }
+.ws-bar { flex: none; }
+
+/* ---- the counts row: seven chips, each also a filter ---------------------------------------- */
+
+.q-counts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.q-chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .05em;
+  background: transparent; border: 1px solid var(--line); border-radius: 10px;
+  padding: 3px 10px; cursor: pointer; color: var(--dim);
+}
+.q-chip:hover { border-color: var(--dim); }
+/* Lit = this chip is the active filter. Inverted rather than merely brighter, because "which one am
+   I filtered to" has to survive a glance at a row of seven. */
+.q-chip.on { color: var(--bg); background: var(--dim); }
+
+.q-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.q-controls label {
+  font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+  text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 6px;
+}
+.q-controls select, .q-controls input {
+  font-family: var(--mono); font-size: 11px; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px;
+}
+.q-controls input { min-width: 220px; }
+.q-note { font-family: var(--mono); font-size: 10px; color: var(--red); }
+.q-lock { font-family: var(--mono); font-size: 11px; color: var(--dimmer); margin-top: 6px; }
+.q-lock.held { color: var(--amber); }
+
+/* ---- list beside detail ---------------------------------------------------------------------- */
+
+.q-split { display: flex; gap: 12px; flex: 1; min-height: 0; }
+.q-list  { flex: none; width: 380px; display: flex; flex-direction: column; min-height: 0; }
+.q-rows  { overflow-y: auto; flex: 1; min-height: 0; }
+/* `.card.grow` only makes it a flex COLUMN; without this the detail is content-width and half the
+   page is empty beside it. */
+.q-detail { flex: 1 1 0; min-width: 0; }
+.q-detail .db-body { overflow-y: auto; }
+
+/* ---- group headings: the collapsed list IS the shape of the catalogue --------------------------
+
+   Everything starts closed. 378 rows under nine headings is a wall, and the first useful question is
+   almost always "how many gigs are left", which a closed list answers on its own. */
+
+.q-group {
+  display: flex; align-items: baseline; gap: 8px; cursor: pointer;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--dimmer); padding: 8px 12px; border-bottom: 1px solid var(--line2);
+  position: sticky; top: 0; background: var(--card); user-select: none;
+}
+.q-group:hover { background: rgba(255,255,255,.04); }
+.q-group .right { margin-left: auto; }
+.q-caret { flex: none; width: 10px; opacity: .8; }
+.q-gname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* An open heading is the current context, so it stays legible against its own rows below it. */
+.q-group.open { color: var(--text); }
+/* A bake gap is not a heading like the others; it is a finding — and it is not a toggle. */
+.q-group.q-bad { color: var(--red); position: static; margin-top: 14px; cursor: default; }
+.q-group.q-bad:hover { background: transparent; }
+
+/* ---- what KIND of job this is -----------------------------------------------------------------
+
+   The nine types are not peers: the spine, the side stories, the fixer gigs and the NCPD scanner
+   jobs are different kinds of thing. The colour rides on the group heading (so the closed list is
+   its own legend) and on each row's left edge — which is where it earns its place, because grouping
+   by GIVER mixes Regina's 24 gigs and 17 cyberpsychos into one list and telling them apart is the
+   whole reason to look. */
+
+.q-row { border-left: 3px solid transparent; }
+.qt-gig     { --qt: var(--accent); }
+.qt-main    { --qt: var(--amber); }
+.qt-side    { --qt: var(--purple); }
+.qt-ncpd    { --qt: var(--pink); }
+.qt-psycho  { --qt: var(--red); }
+.qt-vehicle { --qt: var(--good); }
+.qt-minor   { --qt: var(--dim); }
+.qt-courier { --qt: var(--dimmer); }
+.qt-other   { --qt: var(--dimmer); }
+.q-row.qt-gig, .q-row.qt-main, .q-row.qt-side, .q-row.qt-ncpd, .q-row.qt-psycho,
+.q-row.qt-vehicle, .q-row.qt-minor, .q-row.qt-courier, .q-row.qt-other { border-left-color: var(--qt); }
+/* On a heading the colour is the TEXT, not an edge — a 3px stripe on a sticky header reads as a
+   divider rather than as a label. */
+.q-group.qt-gig .q-gname, .q-group.qt-main .q-gname, .q-group.qt-side .q-gname,
+.q-group.qt-ncpd .q-gname, .q-group.qt-psycho .q-gname, .q-group.qt-vehicle .q-gname,
+.q-group.qt-minor .q-gname, .q-group.qt-courier .q-gname, .q-group.qt-other .q-gname { color: var(--qt); }
+
+.q-row, .q-obj {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 12px; border-bottom: 1px solid var(--line2);
+}
+.q-row { cursor: pointer; padding-left: 18px; }
+.q-row:hover { background: rgba(255,255,255,.03); }
+.q-row.sel   { background: rgba(92,216,226,.10); }
+
+.q-mid  { min-width: 0; flex: 1; }
+.q-name { font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-sub  { font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+          overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-count { font-family: var(--mono); font-size: 10px; color: var(--dimmer); flex: none; }
+.q-lockmark { font-family: var(--mono); font-size: 9px; color: var(--bg); background: var(--amber);
+              border-radius: 2px; padding: 1px 4px; flex: none; }
+.q-empty { padding: 16px 12px; font-family: var(--mono); font-size: 11px; color: var(--dimmer); }
+
+/* ---- the seven answers ------------------------------------------------------------------------ */
+
+.q-pill {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid currentColor; border-radius: 3px; padding: 2px 6px;
+  flex: none; min-width: 66px; text-align: center;
+}
+.q-active    { color: var(--accent); }
+.q-succeeded { color: var(--good); }
+.q-failed    { color: var(--red); }
+.q-inactive  { color: var(--dimmer); }
+.q-undefined { color: var(--dimmer); }
+/* The two that are about US, not about V. See the header. */
+.q-unknown   { color: var(--amber); }
+.q-missing   { color: var(--red); border-style: dashed; }
+
+/* ---- detail ------------------------------------------------------------------------------------ */
+
+.q-kv { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line2); }
+.q-k  { font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+        text-transform: uppercase; letter-spacing: .06em; flex: none; width: 96px; }
+.q-v  { font-family: var(--mono); font-size: 11px; color: var(--text); word-break: break-all; }
+
+/* The fixer's own briefing, in their words. Set apart because it is prose in a screen of fields. */
+.q-desc {
+  margin: 12px 0; padding: 10px 12px; white-space: pre-wrap;
+  font-size: 12px; color: var(--dim); border-left: 2px solid var(--line);
+  background: rgba(255,255,255,.02);
+}
+.q-objhead {
+  font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+  text-transform: uppercase; letter-spacing: .06em;
+  margin: 14px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line);
+}
+
+/* ---- NPC pane: the authored relationship graph ------------------------------------------------
+
+   An EGO graph. The seven relationship types get their own colour because the question the pane
+   answers is "what KIND of people are around this one" -- Regina's list is gigs and cyberpsychos
+   mixed, and Johnny's 24 are crew, enemies and one romance. */
+
+/* TWO FIXED PANELS, each scrolling its own overflow. The frame must not move when you click a
+   different person -- a box that grew from two rows to twenty-four made them impossible to
+   compare, and every click reflowed the ledger under the cursor. */
+/* Beats `.q-detail .db-body { overflow-y: auto }` above -- here the two panels scroll, not the card. */
+.q-detail .db-body.r-body {
+  display: flex; flex-direction: column; gap: 10px;
+  flex: 1 1 auto; min-height: 0; overflow: hidden;
+}
+/* `scrollbar-gutter: stable` because the tree is MEASURED into this box: a vertical bar appearing
+   after the measurement narrows the frame under an SVG already sized for the wider one. */
+.r-canvas {
+  flex: 1 1 auto; min-height: 200px; overflow: auto; scrollbar-gutter: stable;
+  background: rgba(255,255,255,.02); border: 1px solid var(--line2); border-radius: 6px;
+  padding: 12px 16px 8px; box-sizing: border-box;
+}
+/* Sized in JS to the frame it is in, so the tree spans the card and centres when it is short. */
+.r-graph { display: block; margin: 0 auto; }
+/* Collapsed it is one button and the tree takes the card. OPEN it is a FIXED share, not
+   content-sized: sizing to content moved the tree's frame between a person with two relationships
+   and one with twenty-four, which is the thing this pane exists not to do. Left-aligned rather than
+   centred with the tree -- the tree centres because it is a drawing; this is a list. */
+.r-ledger {
+  flex: 0 0 auto; min-height: 0; display: flex; flex-direction: column;
+  width: 100%; max-width: 1200px; margin: 0;
+}
+.r-ledger.open { flex: 0 0 45%; }
+.r-toggle {
+  flex: none; text-align: left; font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--dim); background: transparent; border: 0;
+  border-top: 1px solid var(--line2); padding: 8px 2px; cursor: pointer;
+}
+.r-toggle:hover { color: var(--text); }
+.r-detail { overflow-y: auto; min-height: 0; }
+
+.rt-romance { --rt: var(--pink);   }
+.rt-family  { --rt: var(--amber);  }
+.rt-best    { --rt: var(--good);   }
+.rt-friend  { --rt: var(--accent); }
+.rt-crew    { --rt: var(--purple); }
+.rt-enemy   { --rt: var(--red);    }
+/* `none` is an AUTHORED "these two are nothing to each other" -- a real row, not an absence, so it
+   is drawn rather than hidden. Dim, because it is the one edge that says nothing happens. */
+.rt-none    { --rt: var(--dimmer); }
+.rt-other   { --rt: var(--dim);    }
+
+/* LEFT TO RIGHT: the selected person, the relation types, then the people. A tree rather than a
+   ring because the question is "what kinds of people are around this one", and grouping by type
+   answers it before any label is read -- branch WIDTH carries the count. */
+.r-branch { fill: none; stroke: var(--rt); opacity: .5; }
+.r-twig   { fill: none; stroke: var(--rt); stroke-width: 1.1; opacity: .4; }
+.r-node   { fill: var(--rt); }
+.r-self   { fill: var(--text); }
+.r-label  { font-family: var(--mono); font-size: 10px; fill: var(--dim); }
+/* A raw graph key where a name should be. Dimmed and italic so it reads as the gap it is -- the
+   cast disagrees with the graph about 5 of these, and that is a thing to fix, not to hide. */
+.r-unnamed { fill: var(--dimmer); font-style: italic; color: var(--dimmer); }
+.r-selflabel { fill: var(--text); font-size: 11px; font-weight: 600; }
+/* A leaf re-roots the tree on that person, so the whole row is the target and it has to look live.
+   Halo rather than a bigger `r`: the geometry property is not everywhere, a stroke is. */
+.r-leaf { cursor: pointer; }
+.r-hit  { fill: transparent; }
+.r-leaf:hover .r-label { fill: var(--text); }
+.r-leaf:hover .r-node  { stroke: var(--rt); stroke-width: 3; stroke-opacity: .35; }
+.r-glabel {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 600; fill: var(--rt);
+  letter-spacing: .06em;
+}
+
+/* ---- the ledger: one row per person, both directions side by side ---------------------------- */
+
+.r-group {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--rt); margin: 14px 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line2);
+}
+.r-pairhead { display: flex; align-items: baseline; gap: 10px; }
+/* The asymmetry is the finding, so it is the one thing here with a colour. */
+.r-flag { font-family: var(--mono); font-size: 10px; color: var(--dimmer); margin-left: auto; }
+.r-flag.asym { color: var(--amber); }
+.r-chip {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-align: center;
+  flex: none; width: 66px; padding: 1px 0; border-radius: 3px;
+  /* Outlined in its own colour, like .q-pill above -- the panel has one pill idiom, not two. */
+  color: var(--rt); background: transparent; border: 1px solid currentColor;
+}
+/* An absent direction is a dash in a dashed box: nobody wrote it, which is a state and not a blank. */
+.r-nochip { color: var(--dimmer); background: transparent; border: 1px dashed var(--line); }
+.r-note.none { color: var(--dimmer); font-style: italic; }
+
+.r-pair { padding: 8px 0; border-bottom: 1px solid var(--line2); }
+.r-dir  { display: flex; align-items: baseline; gap: 8px; padding: 2px 0 2px 10px; }
+.r-arrow { font-family: var(--mono); color: var(--dimmer); flex: none; width: 12px; }
+.r-note { font-size: 12px; color: var(--dim); }
+
+/* CAN V WALK IN, on the row. Only the two known answers are badged -- `unknown` is most of the list
+   and marking it would drown the two that are known. Outlined, not filled: this is a fact about the
+   place, not a state of the row, and a solid chip reads as selection. */
+.loc-enter {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .04em; flex: none;
+  padding: 1px 5px; border: 1px solid currentColor; border-radius: 2px; background: transparent;
+}
+.loc-enter-yes { color: var(--ok, #4fe0c0); }
+.loc-enter-no  { color: var(--dimmer); }
+
+#loc-onmap { font-family: var(--mono); font-size: 10px; padding: 2px 8px; margin-left: 10px; }
+
+/* A place's prose, in the Location pane. Read as text, so it is not the mono the facts above use. */
+.loc-desc { margin: 12px 14px; font-size: 13px; line-height: 1.5; color: var(--text); max-width: 62ch; }
+
+/* ---- the Weather pane: severe kinds are warm, calm ones cool ---------------------------------- */
+
+.wx-split { display: flex; gap: 12px; flex: 1; min-height: 0; }
+.wx-split > .side { flex: none; width: 360px; overflow-y: auto; }
+/* `.card.grow` only makes it a flex column (base.css); the same trap as .q-detail -- without this the
+   month is content-width and the page beside it empty. */
+.wx-split > .grow { flex: 1 1 0; min-width: 0; overflow-y: auto; }
+.wx-split > .grow .db-body { overflow-y: auto; }
+.wx-meta { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 3px; }
+.wx-dim { color: var(--dimmer); font-family: var(--mono); font-size: 11px; }
+.wx-unknown { color: var(--amber); font-family: var(--mono); padding: 14px; }
+.wx-kind { font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+
+/* now: a tinted glyph, a big temperature, the facts in a row */
+.wx-hero { flex: none; padding: 14px 18px; }
+.wx-hero > .wx-meta { margin-top: 10px; }
+.wx-hero-main { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.wx-glyph { width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 50px; box-shadow: 0 0 28px rgba(92,216,226,.12) inset; }
+.wx-hero-temp { display: flex; flex-direction: column; gap: 2px; min-width: 120px; }
+.wx-temp-big { font-family: var(--mono); font-size: 52px; line-height: 1; color: var(--text); }
+.wx-hero-temp .wx-kind { font-size: 15px; }
+.wx-facts { display: flex; gap: 22px; flex-wrap: wrap; }
+.wx-fact { display: flex; flex-direction: column; gap: 3px; }
+.wx-fact-k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dimmer); }
+.wx-fact-v { font-family: var(--mono); font-size: 15px; color: var(--text); }
+.wx-alert { font-family: var(--mono); font-size: 12px; padding: 7px 12px; margin-bottom: 12px; border-radius: 3px;
+            background: rgba(226,180,92,.12); border-left: 3px solid var(--amber); color: var(--text); }
+.wx-alert-severe { background: rgba(226,100,92,.14); border-left-color: var(--red); }
+.wx-alert b { text-transform: uppercase; letter-spacing: .06em; }
+
+/* today: a column an hour, the temperature drawn across */
+.wx-hours { position: relative; display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; height: 128px; }
+.wx-hour { display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+           padding: 5px 0; border-radius: 3px; min-width: 0; }
+.wx-hour-t { font-family: var(--mono); font-size: 11px; color: var(--text); }
+.wx-hour-i { font-size: 17px; }
+.wx-hour-h { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.wx-curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wx-curve-line { fill: none; stroke: var(--amber); stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: .85; }
+
+/* month: a calendar a month */
+.wx-month { margin-bottom: 16px; }
+.wx-month-title { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+                  color: var(--accent); margin: 2px 0 8px; }
+.wx-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.wx-cal-wd { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+             color: var(--dimmer); text-align: center; padding-bottom: 2px; }
+.wx-cal-cell { position: relative; min-height: 78px; border-radius: 4px; border: 1px solid var(--line);
+               padding: 5px 6px; display: flex; flex-direction: column; gap: 3px; }
+.wx-cal-empty { border-color: transparent; }
+.wx-cal-past { opacity: .35; }
+.wx-cal-today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.wx-cal-d { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.wx-cal-today .wx-cal-d { color: var(--accent); font-weight: 600; }
+.wx-cal-i { font-size: 20px; line-height: 1; }
+.wx-cal-t { font-family: var(--mono); font-size: 11px; color: var(--text); }
+.wx-cal-sev { position: absolute; top: 4px; right: 6px; color: var(--red); font-size: 10px; }
+.wx-cal-cell .wx-bar { height: 5px; margin-top: auto; }
+
+/* lists */
+.wx-spell { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.wx-spell.wx-live { background: rgba(226,100,92,.08); }
+.wx-spell-i { font-size: 15px; }
+.wx-when { font-family: var(--mono); color: var(--text); min-width: 52px; }
+.wx-bar { display: flex; height: 10px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.wx-seg { display: block; height: 100%; }
+
+/* a weather's tint, for the glyph, the hours and the days */
+.wx-bg-sunny     { background: rgba(226,180,92,.16); }
+.wx-bg-cloudy    { background: rgba(154,163,178,.12); }
+.wx-bg-rain      { background: rgba(92,216,226,.13); }
+.wx-bg-storm     { background: rgba(177,138,232,.18); }
+.wx-bg-sandstorm { background: rgba(217,138,58,.18); }
+.wx-bg-acid_rain { background: rgba(92,226,160,.16); }
+.wx-bg-fog       { background: rgba(200,200,225,.12); }
+
+.wx-k-sunny     { color: var(--amber); }  .wx-seg.wx-k-sunny     { background: var(--amber); }
+.wx-k-cloudy    { color: var(--dim); }    .wx-seg.wx-k-cloudy    { background: var(--dimmer); }
+.wx-k-rain      { color: var(--accent); } .wx-seg.wx-k-rain      { background: var(--accent); }
+.wx-k-fog       { color: #c8c8e1; }       .wx-seg.wx-k-fog       { background: #8e8ea8; }
+.wx-k-storm     { color: var(--purple); } .wx-seg.wx-k-storm     { background: var(--purple); }
+.wx-k-sandstorm { color: #d98a3a; }       .wx-seg.wx-k-sandstorm { background: #d98a3a; }
+.wx-k-acid_rain { color: var(--good); }   .wx-seg.wx-k-acid_rain { background: var(--good); }
+

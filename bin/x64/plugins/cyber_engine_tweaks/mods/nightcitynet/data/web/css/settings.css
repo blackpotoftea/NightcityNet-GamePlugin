@@ -1,0 +1,291 @@
+/* settings: the config field grid. */
+/* ---------------- settings ---------------- */
+
+
+/* Sticky: the whole view scrolls now, and the filter must stay reachable. */
+.set-bar { display: flex; align-items: center; gap: 12px; flex: none;
+           position: sticky; top: -16px; z-index: 1; margin-top: -16px; padding: 16px 0 8px; background: var(--bg); }
+.set-bar input[type=search] {
+  flex: 0 0 240px; font: 12px var(--mono); color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px;
+}
+.set-note { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.set-gen { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+
+/* The view scrolls, not this: with flex:1 + min-height:0 a tall FEATURES card squeezed it to 0px. */
+.settings { flex: none; display: flex; flex-direction: column; gap: 12px; }
+
+.sec { background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+.sec > summary {
+  padding: 10px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+}
+/* Settings' own card heads; the shared 10px one is too small for a page of titles. */
+.set-features .card-head, .set-userfile .card-head { font-size: 12px; }
+.set-features > summary, .set-userfile > summary { cursor: pointer; list-style: none; }
+.set-features > summary::-webkit-details-marker, .set-userfile > summary::-webkit-details-marker { display: none; }
+.set-features:not([open]) > summary, .set-userfile:not([open]) > summary { border-bottom: 0; }
+.set-features > summary:hover, .set-userfile > summary:hover { color: var(--text); }
+.set-userfile .help { margin: 0 0 8px; font-size: 12.5px; line-height: 1.6; color: var(--dim); }
+/* Features as cards: the 220px name column of a key row wrapped every description into a strip. */
+#set-features { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 10px; }
+#set-features .fld { grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 14px;
+  border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: var(--bg); }
+/* Capped so a save state or a server error wraps under the box instead of eating the description. */
+#set-features .fld .ctl { max-width: 130px; flex-wrap: wrap; justify-content: flex-end; }
+#set-features .fld .state { flex: 0 1 100%; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+#set-features .fld .state:empty { display: none; }
+#set-features .fld > .nm { font-family: inherit; font-size: 12.5px; line-height: 1.5; color: var(--dim); }
+#set-features .fld > .nm b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+#set-features .fld input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; }
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { color: var(--text); }
+.sec .count { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.sec .applies {
+  margin-left: auto; font-family: var(--mono); font-size: 9px; letter-spacing: .06em;
+  color: var(--dimmer); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px;
+}
+.sec .applies.restart { color: var(--amber); border-color: rgba(226,180,92,.35); }
+.sec .help {
+  padding: 0 14px 8px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--text);
+}
+.sec .help-more { padding: 0 14px 10px; border-bottom: 1px solid var(--line); }
+.sec .help + .fld { border-top: 1px solid var(--line); }   /* a section with no comment: ui, audio */
+.sec .help-more > summary { cursor: pointer; width: max-content; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--dimmer); }
+.sec .help-more > summary:hover { color: var(--text); }
+.sec .help-more > p { margin: 6px 0 0; max-width: 110ch; font-size: 12px; line-height: 1.55; color: var(--dim); }
+.sec .help-more > p b { font-family: var(--mono); font-weight: 400; color: var(--accent); }
+
+.fld { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: center;
+       padding: 6px 14px; border-bottom: 1px solid var(--line2); }
+.fld:last-child { border-bottom: 0; }
+.fld > .nm { font-family: var(--mono); font-size: 12px; color: var(--dim); overflow-wrap: anywhere; }
+.fld > .nm b { color: var(--text); font-weight: 400; font-size: 13px; }
+.fld input[type=text], .fld input[type=number], .fld textarea {
+  width: 100%; font: 12px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 3px; padding: 4px 7px;
+}
+.fld textarea { min-height: 54px; resize: vertical; }
+.fld input:focus, .fld textarea:focus { outline: none; border-color: var(--accent); }
+.fld input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
+.fld .ctl { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fld .state { font-family: var(--mono); font-size: 10px; flex: none; }
+.fld .state.pending { color: var(--amber); }
+.fld .state.stale   { color: var(--red); }
+.fld .state.ok      { color: var(--accent); }
+.fld .state.err     { color: var(--red); }
+.fld .secret { font-family: var(--mono); font-size: 11px; color: var(--dimmer); }
+.fld .secret b { color: var(--accent); font-weight: 400; }
+/* The handover to the screen that DOES own credentials — see views/setup.js. */
+.fld .secret-go {
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .1em;
+  cursor: pointer;
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.fld .secret-go:hover { color: var(--text); border-color: var(--accent); }
+
+/* What a BLANK model box actually resolves to. Deliberately quiet -- it annotates the empty state,
+   it is not a value, and it must never read as one. It sits before .state so a "saved…" badge stays
+   at the right edge where every other row keeps it.
+
+   SHRINKS AND ELLIPSISES rather than holding its width. This was `flex: none; white-space: nowrap`,
+   which only kept its promise ("cannot squeeze the input") while there was slack: below ~800px the
+   name column, the input at its intrinsic minimum, this hint and the state badge stop fitting, and
+   nowrap turns the squeeze into overflow past the card border with a horizontal scrollbar on
+   the view -- the exact failure this stylesheet warns about for the graph table.
+
+   :empty is not cosmetic either. The span is rendered on every model row so refreshInherits has a
+   node to write into, and .ctl has an 8px gap, so a blank one shifted .state right on those rows
+   alone. */
+.fld .inherit { font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+                flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+                white-space: nowrap; }
+.fld .inherit:empty { display: none; }
+/* `.fld input[type=text]` is width:100%, which inside this flex row means the input demands the
+   WHOLE track and everything beside it gets squeezed -- so the hint ellipsised away even with a
+   thousand pixels spare. Sizing the input to grow into what is LEFT instead lets the hint keep its
+   text at normal widths and still shrink first when the pane is genuinely tight, with 120px as the
+   floor where the value itself is still readable. */
+.fld .ctl > input[type=text] { flex: 1 1 auto; width: auto; min-width: 120px; }
+/* The no-fallback case (vision, or nothing set anywhere in the chain) -- worth noticing, not a
+   neutral note. */
+.fld .inherit.off { color: var(--amber); }
+/* Written to the file but the GAME has not re-read it yet. The hint names a model as though it were
+   running, and for an `applies: reload` section that is not true until the game thread catches up --
+   so it says so instead of asserting it. */
+.fld .inherit.provisional { color: var(--amber); }
+
+/* ---------------- stubs ---------------- */
+
+
+.stub { align-items: center; justify-content: center; text-align: center; }
+.stub > div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stub b { color: var(--dim); }
+.stub p { margin: 0; font-family: var(--mono); font-size: 11px; color: var(--dimmer); max-width: 46ch; }
+
+/* ---------------- data stores (Debug tab) ---------------- */
+
+/* Store list left, the selected store right -- status on top, CRUD below. Same two-column shape as
+   the NPCs tab, so the two read as one panel rather than two designs. */
+/* A group since Perf joined it: .db-group keeps STORES' two-column split inside the outer rows. */
+#view-debug { display: grid; grid-template-rows: auto minmax(0,1fr); gap: 12px; overflow: hidden; }
+#view-debug[hidden] { display: none; }
+.db-group { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 12px;
+            min-height: 0; overflow: hidden; }
+
+/* One row per depth; cells absolute inside it. left and width are % of the root. */
+.flame { margin-bottom: 14px; }
+.flame-row { position: relative; height: 17px; margin-bottom: 2px; }
+.flame-cell { position: absolute; top: 0; height: 17px; box-sizing: border-box;
+              padding: 2px 5px; white-space: nowrap; overflow: hidden;
+              font-family: var(--mono); font-size: 10px; line-height: 13px;
+              color: var(--bg); background: var(--accent);
+              border-right: 1px solid var(--bg); border-radius: 2px; cursor: default; }
+.flame-cell:nth-child(even) { background: var(--dim); }
+/* The frame trace: the ring as a polyline, reference lines, a tick per mark. frame-trace.md §6 */
+.trace { margin-bottom: 10px; }
+.trace svg { display: block; width: 100%; height: 120px; }
+.trace .note { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.trace .ref { stroke: var(--dim); stroke-width: 1; }
+.trace .trace-line { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.trace .ours-line { stroke: var(--text); stroke-width: 1; opacity: 0.8; vector-effect: non-scaling-stroke; }
+.trace .mark { stroke: var(--amber); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.trace .mark-session { stroke: var(--text); }
+.trace .mark-event { stroke: var(--dim); }
+.trace .mark-hooks { stroke: var(--red); }
+.mem-status { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 4px; }
+.mem-status.ok    { color: var(--accent); }
+.mem-status.amber { color: var(--amber); }
+.mem-status.red   { color: var(--red); }
+.mem-status.dim   { color: var(--dimmer); }
+.perf-spike { font-family: var(--mono); font-size: 11px; color: var(--dim); padding: 1px 0; }
+.perf-spike.ours        { color: var(--red); }
+.perf-spike.partly-ours { color: var(--amber); }
+.mem-chart .mem-ram    { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mem-chart .mem-vram   { stroke: var(--purple); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mem-chart .mem-budget { stroke: var(--amber); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.perf-rows { display: flex; flex-direction: column; gap: 1px; }
+.perf-row { font-family: var(--mono); font-size: 10px; color: var(--dim);
+            border-bottom: 1px solid var(--line); padding: 2px 0; }
+#thr-mods .perf-row, #thr-rows .perf-row, .perf-lua .perf-row { white-space: pre; }
+.perf-lua { margin-bottom: 14px; }
+.perf-row.amber { color: var(--amber); }
+.perf-row.red   { color: var(--red); }
+.perf-row.dim   { color: var(--dimmer); }
+.perf-row.head  { color: var(--text); }
+#thr-mods { margin-bottom: 14px; }
+/* Report pane's crash list: ten 24px rows tall, the rest scrolls. */
+#rep-crashes { max-height: 242px; overflow-y: auto; border: 1px solid var(--line); margin: 4px 0 12px; }
+.rep-crash { display: flex; align-items: center; gap: 10px; padding: 0 8px; height: 24px; font-size: 11px; }
+.rep-crash .what { flex: 1; min-width: 0; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+/* The pane's two actions stand out from the panel's quiet default button. */
+button.rep-btn { font-weight: 600; color: var(--accent); border-color: var(--accent); }
+button.rep-btn:hover:not(:disabled) { color: #06232a; background: var(--accent); }
+button.rep-btn:disabled { opacity: .45; cursor: default; }
+.rep-crash button.rep-btn { flex: none; font-size: 11px; height: 20px; padding: 0 14px; }
+#rep-build { color: #06232a; background: var(--accent); font-size: 12px; padding: 7px 18px; }
+#rep-build:hover:not(:disabled) { filter: brightness(1.1); }
+
+.db-list { min-height: 0; }
+.db-dir { padding: 8px 14px; border-top: 1px solid var(--line); font-family: var(--mono);
+          font-size: 9.5px; color: var(--dimmer); overflow-wrap: anywhere; }
+
+.db-pane { display: grid; grid-template-rows: auto minmax(0,1fr); gap: 12px; min-height: 0; }
+.db-status { display: flex; flex-direction: column; }
+.db-crud   { min-height: 0; }
+.db-body   { padding: 10px 14px; overflow: auto; }
+
+.db-dot { width: 7px; height: 7px; border-radius: 50%; flex: none;
+          background: var(--red); box-shadow: 0 0 6px rgba(226,100,92,.5); }
+.db-dot.on { background: var(--accent); box-shadow: 0 0 6px rgba(92,216,226,.6); }
+
+.db-what { margin: 0 0 8px; font-size: 12px; color: var(--accent); line-height: 1.5; }
+.db-body .kv { grid-template-columns: 1fr auto; padding: 0; }
+.db-body .kv dd { text-align: right; color: var(--text); }
+.db-body .kv dd.zero { color: var(--dimmer); }
+.db-body h3 { margin: 0 0 6px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+              color: var(--dimmer); }
+.db-body h3 + .chips { margin-bottom: 12px; }
+.db-note { margin: 8px 0 0; font-size: 11px; color: var(--amber); line-height: 1.55; }
+.db-note.bad { color: var(--red); }
+.db-path { margin: 8px 0 0; font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+           line-height: 1.6; overflow-wrap: anywhere; }
+
+/* The graph browser: owner picker on top, their facts below. Its own classes rather than .chips/.d,
+   which are scoped to other views and would have laid this out as unstyled inline text here. */
+.gr-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.gr-bar select { flex: none; max-width: 300px; background: var(--panel2, #141922); color: var(--text);
+                 border: 1px solid var(--line); border-radius: 3px; padding: 4px 6px;
+                 font-family: var(--mono); font-size: 11px; }
+.gr-note { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.gr-note.warn { color: var(--amber); }
+
+/* A fact table is read by SCANNING one column, so the value column takes the slack and the rest stay
+   narrow enough that key and subject line up down the page. */
+.gr-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.gr-table th { text-align: left; padding: 4px 8px 5px 0; font-weight: 500; font-size: 9.5px;
+               letter-spacing: .09em; text-transform: uppercase; color: var(--dimmer);
+               border-bottom: 1px solid var(--line); white-space: nowrap; }
+.gr-table td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line2);
+               vertical-align: top; overflow-wrap: anywhere; }
+/* The last two columns are `seen` and `x` -- both numeric, so nowrap costs nothing. Do NOT extend
+   this to a column carrying model output: one long value would widen the table and put a horizontal
+   scrollbar on the whole pane. */
+.gr-table td:nth-last-child(2), .gr-table td:last-child { font-family: var(--mono); font-size: 10px;
+               color: var(--dimmer); white-space: nowrap; }
+/* An implied fact is the model's inference, not something the NPC was told. */
+.gr-table tr.gr-implied td { color: var(--dimmer); }
+
+/* The vector pane. Its query box is the control you actually use, so it takes the slack in the bar. */
+.gr-bar input[type=text] { flex: 1 1 auto; min-width: 120px; background: var(--panel2, #141922);
+                 color: var(--text); border: 1px solid var(--line); border-radius: 3px;
+                 padding: 4px 6px; font-family: var(--mono); font-size: 11px; }
+#vec-cover { grid-template-columns: 1fr auto; padding: 0 0 8px; }
+#vec-cover dd.bad { color: var(--red); }
+/* The memory column takes the width; the five score columns stay narrow and numeric so a ranking can
+   be read straight down.
+   SPECIFICITY IS LOAD-BEARING HERE. The table carries BOTH classes, and `.gr-table td:last-child`
+   (0,2,1) outranks a bare `.vec-table td` (0,1,1) -- so the graph rule was styling the vec table's
+   MEMORY column: dimmed, 10px, and nowrap, which is the column you came to read and the one long
+   enough to push a horizontal scrollbar onto the whole pane. Both rules below are written
+   `.gr-table.vec-table` so they win where they must. */
+.gr-table.vec-table td:last-child { font-family: inherit; font-size: 11px;
+                 color: var(--text); white-space: normal; }
+.gr-table.vec-table td:nth-child(-n+5) { font-family: var(--mono); font-size: 10px;
+                 color: var(--dimmer); white-space: nowrap; }
+/* A vector hit is the row you came to find: lexical could not reach it and cosine did. */
+.vec-table tr.vec-hit td:first-child { color: var(--accent); }
+
+/* A raw table dump: many narrow columns, so it scrolls sideways INSIDE the card rather than
+   wrapping every cell into an unreadable stack. .db-body already provides the overflow.
+   The `:last-child` pair is NOT redundant: `.gr-table td:last-child` above is also (0,2,1), so a
+   bare `.gr-table.mem-table td` only wins on document order -- reorder or split this file and the
+   last two columns silently revert to dimmed grey. (0,3,1) wins wherever it lands. */
+.gr-table.mem-table td,
+.gr-table.mem-table td:last-child,
+.gr-table.mem-table td:nth-last-child(2) { font-family: var(--mono); font-size: 10px;
+                 color: var(--text); white-space: nowrap; }
+/* THE CLAMP LIVES ON AN INNER BLOCK. max-width and text-overflow are undefined on a table cell
+   under table-layout:auto (CSS 2.1 10.4) and Blink and Gecko ignore them there, so putting them on
+   the td left one 300-char memory as a single enormous column with no ellipsis. */
+.gr-table.mem-table .mem-cell { display: inline-block; max-width: 420px; overflow: hidden;
+                 text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+/* SQL NULL is a value, not a blank cell. The store's failure mode is absence, so the two must not
+   render alike. A cell the server did not send at all is a third state again. */
+.gr-table.mem-table td.mem-null { color: var(--dimmer); font-style: italic; }
+.gr-table.mem-table td.mem-missing { background: rgba(226,100,92,.06); }
+
+/* The query box. The textarea takes the room; the bar wraps so the note lands under it rather than
+   squeezing the editor into a slot. */
+.gr-bar.mem-sqlbar { align-items: flex-start; flex-wrap: wrap; margin-top: 14px; }
+.mem-sqlbar textarea { flex: 1 1 320px; min-width: 220px; resize: vertical;
+                 background: var(--panel2, #141922); color: var(--text);
+                 border: 1px solid var(--line); border-radius: 3px; padding: 6px;
+                 font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.mem-sqlbar .gr-note { flex: 1 0 100%; }

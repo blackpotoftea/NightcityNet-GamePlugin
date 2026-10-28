@@ -1,0 +1,629 @@
+{
+ "_source": "lang_en_text.archive -> onscreens_final.json (database-vendors-*_localizedName)",
+ "vendors": {
+  "DropPoint": {
+   "name": "Drop Point",
+   "category": "vendingmachines"
+  },
+  "IceMachine": {
+   "name": "Hotel Ice Machine",
+   "category": "vendingmachines"
+  },
+  "Junkshop": {
+   "name": "Junk Vendor",
+   "category": "junkshops"
+  },
+  "SlaughtOMaticVendor": {
+   "name": "Slaught-O-Matic",
+   "category": "vendingmachines"
+  },
+  "VendingMachine": {
+   "name": "Vending Machine",
+   "category": "vendingmachines"
+  },
+  "WeaponVendingMachine": {
+   "name": "Self-Defense Vending Machine",
+   "category": "vendingmachines"
+  },
+  "black_marketer": {
+   "name": "Herold",
+   "category": "gunshops"
+  },
+  "bls_ina_se1_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "bls_ina_se1_foodshop_01": {
+   "name": "Sunset Motel",
+   "category": "foodshops"
+  },
+  "bls_ina_se1_foodshop_02": {
+   "name": "Salmonella",
+   "category": "foodshops"
+  },
+  "bls_ina_se1_foodshop_03": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "bls_ina_se1_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "bls_ina_se1_gunsmith_02": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "bls_ina_se1_junkshop_01": {
+   "name": "Junk Vendor",
+   "category": "junkshops"
+  },
+  "bls_ina_se1_junkshop_02": {
+   "name": "Junk Vendor",
+   "category": "junkshops"
+  },
+  "bls_ina_se1_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "bls_ina_se1_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs"
+  },
+  "bls_ina_se5_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "bls_ina_se5_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "bls_ina_se5_gunsmith_01": {
+   "name": "Marty",
+   "category": "gunshops"
+  },
+  "bls_ina_se5_junkshop_01": {
+   "name": "Junk Vendor",
+   "category": "junkshops"
+  },
+  "bls_ina_se5_melee_01": {
+   "name": "Melee Weapon Vendor",
+   "category": "skilltrainers"
+  },
+  "cc_downtown_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "cct_cpz_cloth_02": {
+   "name": "Appel de Paris",
+   "category": "clothingshops"
+  },
+  "cct_cpz_food_01": {
+   "name": "Cambridge Winery",
+   "category": "foodshops"
+  },
+  "cct_cpz_food_02": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "cct_cpz_medic_01": {
+   "name": "Old Nature Clinic",
+   "category": "medicstores"
+  },
+  "cct_dtn_cloth_01": {
+   "name": "Jinguji",
+   "category": "clothingshops"
+  },
+  "cct_dtn_cyber_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "cct_dtn_food_01": {
+   "name": "Empathy",
+   "category": "foodshops"
+  },
+  "cct_dtn_food_02": {
+   "name": "7th Hell",
+   "category": "foodshops"
+  },
+  "cct_dtn_guns_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "cct_dtn_medic_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "cct_dtn_ripdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs"
+  },
+  "cz_con_gunsmith_01": {
+   "name": "Leon",
+   "category": "gunshops"
+  },
+  "cz_stadium_gunsmith_01": {
+   "name": "Sophia",
+   "category": "gunshops"
+  },
+  "hey_gle_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "hey_gle_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "hey_gle_foodshop_02": {
+   "name": "El Pinche Pollo",
+   "category": "foodshops"
+  },
+  "hey_gle_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "hey_gle_junkshop_01": {
+   "name": "Vendor",
+   "category": "junkshops"
+  },
+  "hey_rey_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "hey_rey_foodshop_01": {
+   "name": "El Coyote Cojo",
+   "category": "foodshops"
+  },
+  "hey_rey_foodshop_02": {
+   "name": "Dicky Twister",
+   "category": "foodshops"
+  },
+  "hey_rey_foodshop_03": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "hey_rey_foodshop_04": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "hey_rey_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "hey_rey_netrunner_01": {
+   "name": "Netrunner",
+   "category": "skilltrainers"
+  },
+  "hey_spr_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "hey_spr_foodshop_01": {
+   "name": "Fresh Food",
+   "category": "foodshops"
+  },
+  "hey_spr_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "hey_spr_junkshop_01": {
+   "name": "Junk Vendor",
+   "category": "junkshops"
+  },
+  "hey_spr_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "hey_spr_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs"
+  },
+  "heywood_del_rey_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "heywood_glen_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "heywood_springs_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "pac_cvi_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "pac_cvi_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "pac_cvi_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "pac_cvi_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "pac_cvi_melee_01": {
+   "name": "Melee Weapon Vendor",
+   "category": "skilltrainers"
+  },
+  "pac_cvi_techstore_01": {
+   "name": "Netrunner",
+   "category": "junkshops"
+  },
+  "pac_wwd_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "pac_wwd_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "pac_wwd_melee_01:": {
+   "name": "Melee Weapon Vendor",
+   "category": "skilltrainers"
+  },
+  "pac_wwd_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs"
+  },
+  "pacific_view_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "pacific_west_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "pacific_west_armorsmith_02": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "q105_dollhouse_bar_barkeeper": {
+   "name": "Clouds Bar",
+   "category": "foodshops"
+  },
+  "santo_domingo_arroyo_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "santo_domingo_rancho_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "std_arr_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "std_arr_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "std_arr_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "std_arr_foodshop_02": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "std_arr_foodshop_03": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "std_arr_foodshop_04": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "std_arr_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "std_arr_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "std_arr_melee_01": {
+   "name": "Melee Weapon Vendor",
+   "category": "skilltrainers"
+  },
+  "std_arr_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs"
+  },
+  "std_rcr_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "std_rcr_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "std_rcr_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "std_rcr_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "std_rcr_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "std_rcr_ripperdoc_01": {
+   "name": "Octavio's Clinic",
+   "category": "ripperdocs"
+  },
+  "wat_awf_foodstore_01": {
+   "name": "Konpeki Plaza Bar",
+   "category": "foodshops"
+  },
+  "wat_kab_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "wat_kab_foodshop_01": {
+   "name": "Buck-A-Slice",
+   "category": "foodshops"
+  },
+  "wat_kab_foodshop_02": {
+   "name": "Lizzie's Bar",
+   "category": "foodshops"
+  },
+  "wat_kab_foodshop_03": {
+   "name": "Bunraku Streetfood",
+   "category": "foodshops"
+  },
+  "wat_kab_foodshop_04": {
+   "name": "Ho-Oh Bar",
+   "category": "foodshops"
+  },
+  "wat_kab_gunsmith_01": {
+   "name": "Straight Shooters",
+   "category": "gunshops"
+  },
+  "wat_kab_gunsmith_02": {
+   "name": "Maelstrom Heat",
+   "category": "gunshops"
+  },
+  "wat_kab_junkshop_01": {
+   "name": "Frank's Emporium",
+   "category": "junkshops"
+  },
+  "wat_kab_medicstore_01": {
+   "name": "Wang's Clinic",
+   "category": "medicstores"
+  },
+  "wat_kab_netrunner_01": {
+   "name": "Edge Net",
+   "category": "skilltrainers"
+  },
+  "wat_kab_ripperdoc_01": {
+   "name": "Instant Implants",
+   "category": "ripperdocs"
+  },
+  "wat_kab_ripperdoc_02": {
+   "name": "Bucks' Clinic",
+   "category": "ripperdocs"
+  },
+  "wat_kab_ripperdoc_03": {
+   "name": "Dr. Chrome",
+   "category": "ripperdocs"
+  },
+  "wat_kab_techstore_01": {
+   "name": "DELETE",
+   "category": "techstores"
+  },
+  "wat_kabuki_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "wat_lch_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "wat_lch_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "wat_lch_foodshop_01": {
+   "name": "Afterlife",
+   "category": "foodshops"
+  },
+  "wat_lch_foodshop_02": {
+   "name": "Kashuu Hanten",
+   "category": "foodshops"
+  },
+  "wat_lch_foodshop_03": {
+   "name": "Riot",
+   "category": "foodshops"
+  },
+  "wat_lch_gunsmith_01": {
+   "name": "2nd Amendment",
+   "category": "gunshops"
+  },
+  "wat_lch_medicstore_01": {
+   "name": "Yin & Yang Pharmacy",
+   "category": "medicstores"
+  },
+  "wat_lch_melee_01": {
+   "name": "Coach Fred",
+   "category": "skilltrainers"
+  },
+  "wat_lch_melee_02": {
+   "name": "DELETE",
+   "category": "skilltrainers"
+  },
+  "wat_lch_ripperdoc_01": {
+   "name": "Viktor's Clinic",
+   "category": "ripperdocs"
+  },
+  "wat_lch_techstore_01": {
+   "name": "DELETE",
+   "category": "techstores"
+  },
+  "wat_little_china_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "wat_nid_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "wat_nid_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "wat_nid_foodshop_01": {
+   "name": "Corpo Snack",
+   "category": "foodshops"
+  },
+  "wat_nid_foodshop_02": {
+   "name": "Totentanz",
+   "category": "foodshops"
+  },
+  "wat_nid_gunsmith_01": {
+   "name": "Iron & Lead",
+   "category": "gunshops"
+  },
+  "wat_nid_medicstore_01": {
+   "name": "Meds Etc.",
+   "category": "medicstores"
+  },
+  "wat_nid_medicstore_02": {
+   "name": "ParaMED",
+   "category": "medicstores"
+  },
+  "wat_nid_ripperdoc_01": {
+   "name": "Cassius",
+   "category": "ripperdocs"
+  },
+  "wat_nid_techstore_01": {
+   "name": "DELETE",
+   "category": "techstores"
+  },
+  "wat_northside_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "wat_waterfront_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  },
+  "wbr_hil_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops"
+  },
+  "wbr_hil_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "wbr_hil_foodshop_01": {
+   "name": "Bartender",
+   "category": "foodshops"
+  },
+  "wbr_hil_foodshop_02": {
+   "name": "Casino Bar",
+   "category": "foodshops"
+  },
+  "wbr_hil_ripdoc_01": {
+   "name": "Kraviz's Clinic",
+   "category": "ripperdocs"
+  },
+  "wbr_jpn_clothingshop_01": {
+   "name": "Blossoming Sakura Clothier",
+   "category": "clothingshops"
+  },
+  "wbr_jpn_clothingshop_02": {
+   "name": "Karim's Vinyls",
+   "category": "clothingshops"
+  },
+  "wbr_jpn_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "wbr_jpn_foodshop_01": {
+   "name": "Ramen Joint",
+   "category": "foodshops"
+  },
+  "wbr_jpn_foodshop_02": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "wbr_jpn_foodshop_03": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "wbr_jpn_foodshop_04": {
+   "name": "Ginger Panda",
+   "category": "foodshops"
+  },
+  "wbr_jpn_foodshop_05": {
+   "name": "Just Food",
+   "category": "foodshops"
+  },
+  "wbr_jpn_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops"
+  },
+  "wbr_jpn_junkshop_02": {
+   "name": "Dealer",
+   "category": "junkshops"
+  },
+  "wbr_jpn_junkshop_03": {
+   "name": "Monk Merchant",
+   "category": "junkshops"
+  },
+  "wbr_jpn_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "wbr_jpn_medicstore_02": {
+   "name": "Meds Vendor",
+   "category": "medicstores"
+  },
+  "wbr_jpn_melee_01": {
+   "name": "Spector Cheng",
+   "category": "skilltrainers"
+  },
+  "wbr_jpn_netrunner_01": {
+   "name": "Netrunner",
+   "category": "skilltrainers"
+  },
+  "wbr_jpn_netrunner_02": {
+   "name": "Chang-Hoon Nam",
+   "category": "skilltrainers"
+  },
+  "wbr_jpn_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs"
+  },
+  "wbr_jpn_ripperdoc_02": {
+   "name": "Fingers M.D.",
+   "category": "ripperdocs"
+  },
+  "wbr_jpn_techstore_01": {
+   "name": "Junk Vendor",
+   "category": "techstores"
+  },
+  "wbr_nok_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores"
+  },
+  "wbr_nok_foodshop_02": {
+   "name": "Food Vendor",
+   "category": "foodshops"
+  },
+  "wbr_nok_medic_01": {
+   "name": "Oasis Pharmacy",
+   "category": "medicstores"
+  },
+  "wes_japan_town_armorsmith_01": {
+   "name": "DELETE",
+   "category": "armorsmith"
+  }
+ }
+}

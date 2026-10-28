@@ -1,0 +1,10 @@
+# Character.ncn_generic_wa -- a woman-average body whose parts are written at spawn.
+#
+# The sexworker record's AI; its own entity, so no crowd body can draw these looks. The slots are
+# baked once by tools/make_generic_npc.py into archive/pc/mod/ncn_generic.archive
+# (docs/design/generic-npc.md). A record of its own so the assemble callback targets only our spawns.
+
+Character.ncn_generic_wa:
+  $base: Character.SexworkerFemale
+  entityTemplatePath: ncn\generic\ncn_generic.ent
+  appearanceName: ncn_generic_wa

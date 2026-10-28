@@ -1,0 +1,22 @@
+{# dialogue.prompt — one reply turn as chat messages, rendered by SkyrimNet's prompt service
+   (docs/design/context-port.md §6.3 step 1). Every variable system.tpl and user.tpl read, plus
+   history: [{role, content}], the conversation window Brain built, rendered in place (D6).
+   Every section sits in [ raw ]: what a person said, a memory or a summary that reads like a marker
+   stays text. A line that is exactly "[ end raw ]" still ends one; the engine has no escape. #}
+[ system ]
+[ raw ]
+{% include "system.tpl" %}
+[ end raw ]
+[ end system ]
+{% for h in history %}
+[ {{ h.role }} ]
+[ raw ]
+{{ h.content }}
+[ end raw ]
+[ end {{ h.role }} ]
+{% endfor %}
+[ user ]
+[ raw ]
+{% include "user.tpl" %}
+[ end raw ]
+[ end user ]

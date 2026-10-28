@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightCityNet — debug</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/status.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/npcs.css">
+<link rel="stylesheet" href="css/situation.css">
+<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="css/police.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/ai.css">
+  <link rel="stylesheet" href="css/voices.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/setup.css">
+<link rel="stylesheet" href="vendor/driver.css">
+<link rel="stylesheet" href="css/tutorial.css">
+<link rel="stylesheet" href="vendor/codemirror.css">
+<link rel="stylesheet" href="css/prompts.css">
+</head>
+<body>
+
+<!-- THE SHELL, AND ONLY THE SHELL. Each tab's markup lives with its logic in views/<tab>.js and is
+     injected the first time that tab is opened. What stays here is what is on screen regardless of
+     which tab you are looking at. -->
+<nav class="rail">
+  <div class="brand">
+    <div class="brand-row"><span class="diamond"></span><span>NIGHTCITY<b>NET</b></span></div>
+    <div class="brand-sub" id="brand-sub"></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab" data-tab="status"   type="button"><span class="glyph">◉</span>Status</button>
+    <button class="tab" data-tab="map"      type="button"><span class="glyph">◇</span>Map<span class="badge" id="tab-map-badge"></span></button>
+    <button class="tab" data-tab="npcs"     type="button"><span class="glyph">◈</span>NPCs</button>
+    <button class="tab" data-tab="situation" type="button"><span class="glyph">⌂</span>Promoted NPCs</button>
+    <button class="tab" data-tab="world"    type="button"><span class="glyph">◆</span>World State</button>
+    <button class="tab" data-tab="ai"       type="button"><span class="glyph">✦</span>AI</button>
+    <button class="tab" data-tab="voices"   type="button"><span class="glyph">◐</span>Voices</button>
+    <button class="tab" data-tab="debug"    type="button"><span class="glyph">▤</span>Debug</button>
+    <button class="tab" data-tab="vision"   type="button"><span class="glyph">◎</span>Vision</button>
+    <button class="tab" data-tab="prompts"  type="button"><span class="glyph">❯</span>Prompts</button>
+    <button class="tab" data-tab="settings" type="button"><span class="glyph">≡</span>Settings</button>
+    <!-- Not a .tab: app.js wires every .tab to setTab(). The player wiki is its own document. -->
+    <a class="rail-link" href="wiki/" target="_blank" rel="noopener"><span class="glyph">¶</span>Wiki ↗</a>
+  </div>
+
+  <!-- server = SSE connected; game = the frame counter is moving. One light would show green while
+       the game sat frozen on a load screen. -->
+  <div class="rail-foot">
+    <div class="light" id="light-server"><i></i><span>server</span></div>
+    <div class="light" id="light-game"><i></i><span>game</span></div>
+    <!-- The way back into the key gate once it has been satisfied and dismissed. -->
+    <button class="keys-btn" id="open-keys" type="button">SETUP</button>
+    <!-- The panel tour (web/tutorial/tour.js), also offered on the setup wizard's last page. -->
+    <button class="keys-btn" id="open-tour" type="button">TOUR</button>
+    <div class="addr" id="addr">127.0.0.1</div>
+  </div>
+</nav>
+
+<main class="main">
+  <header class="topbar">
+    <div class="title" id="view-title">Status</div>
+    <div class="sub" id="view-sub">runtime overview</div>
+    <div class="topbar-right">
+      <span class="stat">SESSION <b id="t-uptime">—</b></span>
+      <span class="link-badge" id="link-badge">● LINK OFFLINE</span>
+    </div>
+  </header>
+  <div class="tel-notice" id="tel-notice" hidden></div>
+  <div class="tel-notice" id="vo-notice" hidden></div>
+
+  <section class="view" id="view-status"></section>
+  <section class="view" id="view-map"      hidden></section>
+  <section class="view" id="view-npcs"     hidden></section>
+  <section class="view" id="view-situation" hidden></section>
+  <section class="view" id="view-world"    hidden></section>
+  <section class="view" id="view-ai"       hidden></section>
+  <section class="view" id="view-voices"   hidden></section>
+  <section class="view" id="view-debug"   hidden></section>
+  <section class="view" id="view-vision"  hidden></section>
+  <section class="view" id="view-prompts" hidden></section>
+  <section class="view" id="view-settings" hidden></section>
+</main>
+
+<!-- THE GATE. Not a tab: it goes in FRONT of the whole panel while a credential the running
+     configuration needs is missing, because with one missing nothing behind it works. Its markup is
+     injected by views/setup.js the same way a tab's is. -->
+<div class="setup-overlay" id="setup-overlay" hidden></div>
+
+<!-- CodeMirror 5 for the Prompts tab. CLASSIC scripts, not modules: CM5 defines a global, and the
+     mode reads that global. They must therefore come BEFORE app.js — a `type="module"` script is
+     deferred, so this ordering holds even though these are not. Vendored, never a CDN: the panel is
+     served from a DLL inside a game that is often offline (web/vendor/README.md). -->
+<script src="vendor/codemirror.js"></script>
+<script src="vendor/mode-inja.js"></script>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

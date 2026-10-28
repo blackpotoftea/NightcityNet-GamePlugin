@@ -1,0 +1,13 @@
+name: presence_still_close
+description: "V is still standing in their space"
+eventCriteria:
+  eventType: "presence.still"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "close" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (V has been standing within arm's reach of you for {{ event_json.seconds }} seconds{{ event_json.weaponLine }}{{ event_json.gunLine }}{{ event_json.stillLine }}.)
+nightcitynet:
+  who: ["crowded"]

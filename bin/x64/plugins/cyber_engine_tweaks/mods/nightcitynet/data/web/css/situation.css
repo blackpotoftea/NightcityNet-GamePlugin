@@ -1,0 +1,63 @@
+/* situation.css — the Promoted NPCs tab. Reuses .npc-list/.npc-row/.npc-detail/.npc-body/.chip
+   from npcs.css; only what is genuinely new lives here.
+
+   THE TIER IS THE ONE THING WITH COLOUR on this screen, because it is the one thing that decides
+   the rest: class picks which half of the city somebody can afford, so changing it is what moves
+   them. Everything else is text. */
+
+.npc-row .tier {
+  width: 7px; height: 7px; border-radius: 50%; flex: none;
+}
+.npc-row .tier.rich    { background: var(--amber); }
+.npc-row .tier.normal  { background: var(--accent); }
+.npc-row .tier.poor    { background: var(--purple); }
+.npc-row .tier.lawless { background: #d0555f; }
+/* NO CLASS READ AT ALL is a hollow ring, not a missing dot. An absent mark is ambiguous -- it reads
+   as "not loaded" -- and these are exactly the NPCs this tab exists to fix. */
+.npc-row .tier.none    { background: transparent; border: 1px solid var(--dimmer); }
+
+.npc-row .meta {
+  font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 48%;
+}
+.npc-row .chip.moved { color: var(--purple); }
+
+.sit-kv {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 6px 0; border-bottom: 1px solid var(--line2);
+}
+.sit-kv .sit-k {
+  font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+  text-transform: uppercase; letter-spacing: .06em; flex: none; width: 74px;
+}
+/* PROVENANCE, always visible and never loud. "crossing" / "observed" / "authored" is the difference
+   between a guess, a measurement and a decision -- worth reading, not worth shouting. */
+.sit-kv i {
+  font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+  font-style: normal; opacity: .75; margin-left: auto; flex: none;
+}
+.sit-kv .dim { color: var(--dimmer); }
+.sit-kv.was  { color: var(--dimmer); font-size: 12px; padding: 3px 0; border: 0; }
+
+.sit-head {
+  font-family: var(--mono); font-size: 10px; color: var(--dimmer);
+  text-transform: uppercase; letter-spacing: .08em; margin: 10px 0 0;
+}
+
+.sit-edit { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.sit-edit select, .sit-edit input[type=checkbox] { flex: none; }
+.sit-edit select {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line2);
+  font-family: var(--mono); font-size: 11px; padding: 4px 6px; min-width: 220px;
+}
+
+.sit-actions { display: flex; gap: 10px; margin-top: 14px; }
+.sit-actions button {
+  font-family: var(--mono); font-size: 11px; padding: 7px 14px; cursor: pointer;
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line2);
+}
+.sit-actions button:hover { background: rgba(255,255,255,.05); }
+/* TWO BUTTONS, DELIBERATELY NOT ONE PRIMARY AND ONE GHOST. A move and a correction are equally
+   valid and mean the opposite; styling one as the default would make the data's most important
+   distinction into a thing you click past. */
+.sit-actions button:first-child { border-color: var(--accent); color: var(--accent); }

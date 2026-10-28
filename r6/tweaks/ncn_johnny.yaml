@@ -1,0 +1,17 @@
+# Character.ncn_johnny -- Johnny that can be an ordinary NPC.
+#
+# Everything from Character.Silverhand (voiceTag, displayName, attitude, stats, Invulnerable) except
+# the entity template: ours is the same johnny_ep1.ent with the gamePhantomEntityComponent deleted,
+# baked by tools/make_johnny_npc.py into archive/pc/mod/ncn_johnny.archive.
+#
+# The vanilla record is left alone ON PURPOSE. Repointing Character.Silverhand would change Johnny in
+# every quest scene in the game; a new record changes only what we spawn.
+#
+# NO reactionPreset OVERRIDE. Silverhand inherits ReactionPresets.NoReaction and so does
+# Character.Panam, who reacts and follows fine in this mod -- so the preset is not what gates gaze.
+# The missing piece was ReactionManagerComponent, which this template HAS (npc/AIControl logs
+# "no ReactionManager component" for the bodies that do not).
+
+Character.ncn_johnny:
+  $base: Character.Silverhand
+  entityTemplatePath: base\ncn\characters\ncn_johnny.ent

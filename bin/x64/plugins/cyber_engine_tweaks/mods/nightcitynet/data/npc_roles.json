@@ -1,0 +1,59 @@
+{
+  "_comment": "PER-NPC ROLE OVERRIDES -- what a specific body IS, when the keyword scan in data/archetypes.json gets it wrong. Read and applied by native/src/core/ArchetypeCatalog (Describe) BEFORE any keyword matching. The value is an archetypes.json `roles[]` id, never prose: the wording is re-curated in that file and a frozen sentence here would silently stop tracking it.",
+
+  "_why": "The scan matches substrings against recordId + appearance + community, which is CDPR's data and was not written to describe a trade. It is right most of the time and cannot be right always -- Lizzie's barman ships as `wat_kab_foodshop_02`, so every keyword we could pick reads him as a food stall. There is no cleverer keyword; the record simply does not say bartender. This file is where a human says it instead.",
+
+  "_precedence": "byNpcId > byRecord > byAppearance > byCommunity > the keyword scan > the vendor-type fallback. First hit wins and STOPS -- including the vendor rule, which normally forces class=service on anyone the game will open a shop on. An override is a person overruling the engine on purpose, so nothing downstream gets to quietly correct it.",
+
+  "_keys": "Use the key that identifies the RIGHT SET of bodies. byNpcId is one named person. byRecord is every body sharing that TweakDB record -- usually what you want for a crowd role, e.g. all the bartenders at one bar. byCommunity is every body in a community entry. All three are exact string compares, and all three are printed on the [NCN][arch] log line for whoever you are aiming at, so there is no guessing which value to type.",
+
+  "_authoring": "The debug panel writes this file (NPC > Roles): aim at somebody, pick a row, Save. CET's io is sandboxed to the DEPLOYED data folder, so those edits land in the game directory and NOT in the repo -- deploy.ps1 backs the file up and names it before overwriting, same as ncn_spots.json. Copy it back over data/npc_roles.json to keep them, and commit it: this file is meant to be SHARED, which is the whole reason it is not a co-save column.",
+
+  "_note": "An id that is not in archetypes.json is DROPPED at load with a warning rather than applied -- a role nothing can render would leave the body with no trade at all, which is worse than the wrong trade.",
+
+  "$measured": "EVERY KEY BELOW IS COPIED OFF A LIVE [NCN][arch] LOG LINE, not inferred from cast.json or from a record name. The first draft of this file guessed `byRecord: Character.wat_kab_foodshop_02` for Mateo from a `spellings` entry in cast.json -- and the live read says rec= is EMPTY for him and that wat_kab_foodshop_02 is his COMMUNITY. That override could never fire, and nothing would have said so: a key that matches nothing is indistinguishable from a body the scan happened to get right. Read the log line first, every time.",
+
+  "byNpcId": {
+    "stripper": {
+      "role": "holo_joytoy",
+      "$why": "The VIP-room hologram at Lizzie's. MEASURED 2026-08-30: she resolves to npcId `stripper` via the cast record route (data/cast.json 'stripper' -> Character.q004_viproom_holo), and the keyword scan answers NOTHING for her -- role=\"\" dress=\"\" on the [NCN][vtags] line, and no [NCN][arch] line at all, because her record, appearance and community carry no trade word between them. THE WORD 'stripper' EXISTS ONLY IN HER npcId AND HER DISPLAY NAME, neither of which the scan reads: the haystack is recordId + appearance + community (ArchetypeCatalog.cpp), so the `stripper` row can never match her however well it is named.\n\nJOYTOY, NOT STRIPPER, and that is a judgement not a measurement (user's call): a stripper dances and a joytoy sells sex, and this one is a sex holo. Both rows are class=solicit, so the posture is the same either way -- the difference is the noun in the prompt.\n\nWITHOUT THIS SHE HAS NO TRADE AT ALL, and the whole solicit block in archetype.tpl -- the pitch, the hook, the crude-talk handling, the rate -- is gated on archClass. Measured before it: she read as bored and dismissive, because agency.tpl's construct paragraph was the only thing she had and its refusal half was standing alone."
+    },
+    "Character.lizzies_barman": {
+      "role": "bartender",
+      "$why": "Mateo Thiago, by the npcId his authored sheet carries. Kept as a belt to byAppearance's braces: this one only fires when the turn already has an id in hand, which is not guaranteed on a fresh aim."
+    }
+  },
+
+  "byRecord": {
+    "Character.dlc6_dtn_receptionist": {
+      "role": "concierge",
+      "$why": "THE DESK IN V'S CORPO PLAZA APARTMENT LOBBY. Read out of CDPR's own community registry (data/_npc_locations.json, baked from always_loaded_1) rather than off a live [NCN][arch] line, which is the one thing this file's $measured note says not to do -- so it is flagged here rather than passed off as measured. What makes it worth writing anyway is that the registry IS the table the engine spawns from: `Character.dlc6_dtn_receptionist` is the entry's characterRecordId, the entry name is `receptionist`, the workspot is `dlc6_apart_cct_dtn_ws_receptionist_01`, quantity 1, phase default, at (-1603.7, 358.4, 8.2) -- 2.9 m from the game's own Apartment pin. There is exactly ONE body on this record in the whole registry, which is what makes byRecord safe here.\n\nBY RECORD AND NOT BY COMMUNITY, deliberately: the entry name is the bare word `receptionist`, and 11 more registry entries across eight other records carry it -- five CorpoMan/CorpoWoman/NonBinaryMaleBody office desks, the Crystal Palace orbital desk (q306), rcr_02_reception in Rancho Coronado, and four sts_* desks including one CDPR spells `recepcionist`. A community key would put every front desk in Night City in an apartment lobby.\n\nTHE ONE THING THE REGISTRY CANNOT SAY is whether the runtime reports rec= at all: Mateo's live read came back with rec= EMPTY and his trade hiding in comm=, which is the story in $measured. If the next aim at this desk logs an empty rec=, this key needs replacing with something the read actually carries -- it does not need widening to `receptionist`."
+    }
+  },
+
+  "byAppearance": {
+    "gang__mox_ma__q004__mateo_thiago": {
+      "role": "bartender",
+      "$why": "MEASURED: appr=gang__mox_ma__q004__mateo_thiago, comm=wat_kab_foodshop_02, vend=Food, rec= (empty). His strings are a three-way argument and the scan cannot win it. The appearance carries `mox` (the gang row), the community carries `foodshop` (the foodvendor row), and vend=Food forces class=service over whichever lands -- the logged read on 08-05 was 'a member of the Mox' because foodvendor did not exist yet, and adding that row moved him to 'a food vendor'. Neither is the answer: he is the man behind the bar at Lizzie's. This appearance is his alone."
+    }
+  },
+
+  "byCommunity": {
+    "wat_kab_foodshop_02": {
+      "role": "bartender",
+      "$why": "The same body by the broader key -- everyone working that stall, not just Mateo's appearance. Harmless overlap: byAppearance is checked first, and both answer bartender."
+    },
+    "reception": {
+      "role": "concierge",
+      "$why": "THE DESK IN V'S GLEN APARTMENT LOBBY, and the clearest case in this file for why it exists. CDPR staffed that desk by reusing a Valentinos crowd record: the registry entry is `reception` on `Character.sq018_fa_valentinos`, workspot `dlc6_apart_hey_gle_ws_reception_01`, at (-1529.6, -980.1, 9.0) -- 1.0 m from the game's own Apartment pin. The keyword scan reads `valentino` off that record and calls the person behind the desk A VALENTINOS GANGER, class gang, hardened. No keyword can fix that; the record simply says something else.\n\nBY COMMUNITY AND NEVER BY RECORD: eight other bodies share that record and all eight are gang -- mourners at the sq018 funeral, smoking, crying, chatting. A record key would hand every one of them a concierge's desk. `reception` is the post, the same shape as mox_reception below, and exactly one body in the whole registry carries it.\n\nSame provenance caveat as the byRecord row above: read from the community registry, not from a live [NCN][arch] line. This key is the one that does NOT depend on rec= being populated, because comm= is the community entry name."
+    },
+    "mox_reception": {
+      "role": "greeter",
+      "$why": "Set from the debug panel in play on 2026-08-27 and recovered from the deploy backup. MEASURED that day: appr=gang__mox_wa_mox_01, comm=mox_reception, faction=TheMox -- so both axes agree she is Mox and neither says what she is DOING, which is standing at Lizzie's door. Community-wide on purpose: the reception entry is the post, not the person."
+    },
+    "q004_female_moxes": {
+      "role": "bouncer",
+      "$why": "Set from the debug panel in play on 2026-08-30, then LOST: the panel writes the deployed copy and a plain deploy.ps1 run overwrites it from the repo, so an override authored in play survives exactly until the next deploy. Recovered from npc_roles.json.bak-20260830-164613. Same failure as mox_reception above, which is twice now -- the panel says 'copy it over the repo file to keep it' and that step is the one nobody does mid-session. Community-wide: the post at Lizzie's, not one body."
+    }
+  }
+}

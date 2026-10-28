@@ -1,0 +1,5 @@
+# An always-loaded sector holding OUR worldAISpotNode for the holo body.
+# The Codeware runtime edit (Camera.lua) points vanilla's panam_holo community at it.
+streaming:
+  blocks:
+    - ncn\holo\ncn_holo_stage.streamingblock

@@ -1,0 +1,16 @@
+{
+  "_comment": [
+    "NOT an npm project. There are no dependencies, no scripts and no build step -- the panel is",
+    "plain ES modules the DLL serves as files, and adding a bundler would mean the deploy needs a",
+    "node toolchain it does not have.",
+    "",
+    "This file exists for exactly one reason: `node --check` has to know whether a .js is a module",
+    "or a script, and {\"type\":\"module\"} is how you tell it. Without it tools/check_js.ps1 reports",
+    "'import outside a module' on every file and the gate is useless.",
+    "",
+    "Do not run npm install here."
+  ],
+  "name": "nightcitynet-panel",
+  "private": true,
+  "type": "module"
+}

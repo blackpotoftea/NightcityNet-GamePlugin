@@ -1,0 +1,79 @@
+{
+  "_comment": [
+    "HOW EACH EXPRESSION ARRIVES, HOLDS AND LEAVES. Tuning, not code -- it lives here so it can be",
+    "changed without a rebuild, which it will be, repeatedly.",
+    "",
+    "attack/sustain/decay are SECONDS; peak is 0..1. sustain -1 = hold at peak until released.",
+    "",
+    "`class` is the gate on WHO MAY TRIGGER the emotion, and it is the reason this file is data:",
+    "  reaction  - a per-turn tag fires it directly. Must fall back to the mood underneath.",
+    "  display   - fires directly. `happy` and `joy` are CDPR's two smiles and both live here, but",
+    "              they are not the same expression and the difference is authored in the data:",
+    "              MEASURED on the generic set, `happy` lights 6 wrinkle tracks and its peak is",
+    "              lips_r_corner_up -- the mouth, and NO eye crease at all. `joy` lights the",
+    "              orbicularis: eye_l_oculi_squint_outer_lowerWrnkl at 0.496. That is the",
+    "              non-Duchenne social smile versus the felt one, in the shipped assets.",
+    "              `joy` was a `mood` here for a few hours and that was wrong in practice: a mood is",
+    "              only nudged, so the smile that HAS the crow's feet was the hardest one to get on",
+    "              screen while the empty one fired instantly. It keeps its slow 0.90s attack and a",
+    "              longer tail, so it still cannot snap on the way a fake smile does.",
+    "  mood      - NEVER assigned by one turn, only nudged. This is what they ARE.",
+    "  condition - the world sets these, never a line of dialogue. sustain -1: an exhausted NPC must",
+    "              not perk up because a timer elapsed.",
+    "",
+    "MEASURED, PARTLY. The RANK ORDER and the class column are confirmed against 33,278 authored",
+    "transitions in CDPR's own scene files (animFacialEmotionTransitionBaked): surprise is the fastest",
+    "on/off, nervous and disappointed the slowest, and conditions are CUT rather than blended (dead",
+    "41% Instant, aggression 19%, tiredness 16%). The absolute seconds are still literature-shaped",
+    "guesses -- CDPR's transitionDuration measures the crossfade between two 20s idle LOOPS, which is",
+    "our decay-into-mood, not our attack. See docs/facial/facial-emotion-dynamics.md, Calibration.",
+    "",
+    "A missing name falls back to `default`, which is deliberately a `reaction`: an emotion we have",
+    "never classified must always be allowed to FADE, never to become a mood an NPC is stuck in."
+  ],
+
+  "_mood": {
+    "_comment": [
+      "HOW LONG MOOD EVIDENCE LASTS. Underscore-prefixed, so it is tuning and not an emotion.",
+      "",
+      "half_life_sec is in GAME seconds, not real ones -- the player's clock pauses in menus and",
+      "runs at a different speed, and neither of those is something an NPC's mood should track.",
+      "A time skip therefore decays a mood by the hours skipped, which is the point.",
+      "",
+      "It decays the EVIDENCE, not the worn mood. A face is never undressed by time passing; a",
+      "decayed ladder just makes the current mood cheap to displace -- after a night away it goes",
+      "on the SECOND contrary tag instead of the sixth.",
+      "",
+      "3600 = one game hour. The game clock runs ~8x wall, so read every span below as GAME time:",
+      "10 game minutes keeps 89% of the evidence, ten REAL minutes keeps 40%, an 8-hour sleep",
+      "leaves 0.4%. Raise it for NPCs who hold a grudge; lower it for a livelier, reactive cast."
+    ],
+    "half_life_sec": 3600.0
+  },
+
+  "default":       { "class": "reaction",  "attack": 0.40, "sustain": 3.0, "decay": 2.5, "peak": 1.0 },
+
+  "surprise":      { "class": "reaction",  "attack": 0.12, "sustain": 0.5, "decay": 0.8, "peak": 1.0 },
+  "pain":          { "class": "reaction",  "attack": 0.15, "sustain": 1.0, "decay": 1.5, "peak": 1.0 },
+  "fear":          { "class": "reaction",  "attack": 0.20, "sustain": 2.0, "decay": 2.5, "peak": 1.0 },
+  "disgust":       { "class": "reaction",  "attack": 0.30, "sustain": 1.5, "decay": 1.8, "peak": 1.0 },
+  "interested":    { "class": "reaction",  "attack": 0.40, "sustain": 3.0, "decay": 2.0, "peak": 1.0 },
+
+  "happy":         { "class": "display",   "attack": 0.50, "sustain": 3.0, "decay": 1.8, "peak": 1.0 },
+  "joy":           { "class": "display",   "attack": 0.90, "sustain": 5.0, "decay": 3.5, "peak": 1.0 },
+
+  "aggression":    { "class": "mood",      "attack": 0.20, "sustain": 5.0, "decay": 3.5, "peak": 1.0 },
+  "anger":         { "class": "mood",      "attack": 0.25, "sustain": 4.0, "decay": 3.0, "peak": 1.0 },
+  "disinterested": { "class": "mood",      "attack": 0.60, "sustain": 4.0, "decay": 2.5, "peak": 1.0 },
+  "nervous":       { "class": "mood",      "attack": 0.80, "sustain": 8.0, "decay": 4.0, "peak": 1.0 },
+  "sadness":       { "class": "mood",      "attack": 1.20, "sustain": 6.0, "decay": 5.0, "peak": 1.0 },
+  "disappointed":  { "class": "mood",      "attack": 1.00, "sustain": 5.0, "decay": 4.0, "peak": 1.0 },
+
+  "tiredness":     { "class": "condition", "attack": 2.00, "sustain": -1,  "decay": 6.0, "peak": 0.8 },
+  "exertion":      { "class": "condition", "attack": 0.30, "sustain": -1,  "decay": 2.0, "peak": 1.0 },
+  "unconscious":   { "class": "condition", "attack": 0.10, "sustain": -1,  "decay": 1.0, "peak": 1.0 },
+  "dead":          { "class": "condition", "attack": 0.05, "sustain": -1,  "decay": 0.5, "peak": 1.0 },
+  "sex":           { "class": "condition", "attack": 0.50, "sustain": -1,  "decay": 2.0, "peak": 1.0 },
+
+  "neutral":       { "class": "mood",      "attack": 1.50, "sustain": -1,  "decay": 6.0, "peak": 0.15 }
+}

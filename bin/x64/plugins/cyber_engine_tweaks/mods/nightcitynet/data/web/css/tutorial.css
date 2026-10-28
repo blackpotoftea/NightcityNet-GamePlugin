@@ -1,0 +1,134 @@
+/* tutorial.css - the setup wizard inside the SETUP overlay (views/tutorial.js, views/setup.js) and the
+   panel tour's colours. Left: the page's controls. Right: its picture or clip. One column on a narrow
+   screen. */
+
+/* Without the wizard the cards fill the body as before; the wizard's own parts stay hidden. */
+.setup-body { flex: 1; min-height: 0; display: flex; }
+.setup-body > .setup-rows { flex: 1; }
+.tut-steps[hidden], .tut-foot[hidden], .tut-right[hidden] { display: none; }
+
+.setup-card.wizard .setup-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  overflow: auto;
+  padding: 18px 24px;
+}
+@media (max-width: 900px) { .setup-card.wizard .setup-body { grid-template-columns: minmax(0, 1fr); } }
+.setup-card.wizard .setup-rows {
+  display: flex; flex-direction: column; gap: 14px; align-items: stretch;
+  padding: 0; overflow: visible; min-width: 0;
+}
+.tut-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: .04em; }
+.tut-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; }
+
+.tut-steps {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 14px 0 0; padding: 0; list-style: none;
+}
+.tut-steps li {
+  padding: 6px 12px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dimmer);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.tut-steps li.done { color: var(--good); border-color: rgba(92, 226, 160, .25); }
+.tut-steps li.done::before { content: "\2713  "; }
+.tut-steps li.on { color: var(--text); border-color: var(--accent); }
+
+.tut-block { border: 1px solid var(--line); background: var(--card); padding: 14px 18px; }
+.tut-block h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+
+.tut-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.tut-choice, .tut-btn {
+  padding: 8px 16px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
+  color: var(--text); background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.tut-choice:hover, .tut-btn:hover:not(:disabled) { border-color: var(--accent); }
+.tut-choice.on { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.tut-btn:disabled { opacity: .45; cursor: default; }
+.tut-btn.primary { color: var(--bg); background: var(--purple); border-color: var(--purple); font-weight: 600; }
+.tut-btn.ghost { color: var(--dim); }
+/* HOLD TO SKIP on a required page: the same fill, and the same 1200 ms as setup.js HOLD_MS. */
+.tut-btn.ghost.holding {
+  color: var(--bg);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transition: background-size 1200ms linear, color 1200ms step-end;
+}
+
+.tut-features { display: flex; flex-direction: column; gap: 6px; }
+.tut-feature {
+  display: flex; flex-direction: column; gap: 4px; text-align: left;
+  padding: 10px 14px;
+  color: var(--text); background: transparent;
+  border: 1px solid var(--line); border-left-width: 3px;
+  cursor: pointer;
+}
+.tut-feature b { font-size: 13px; font-weight: 600; }
+.tut-feature span { font-size: 12px; line-height: 1.5; color: var(--dim); }
+.tut-feature:hover { border-color: var(--accent); }
+.tut-feature.on { border-color: var(--accent); background: var(--card); }
+
+.tut-check { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; cursor: pointer; }
+.tut-why { margin: 8px 0 0; max-width: 62ch; font-size: 12px; line-height: 1.6; color: var(--dim); }
+.tut-why.warn { color: var(--amber); }
+.tut-why.bad { color: var(--red); }
+
+.tut-wait { padding: 14px 18px; border: 1px dashed var(--line); font-size: 13px; color: var(--dim); }
+.tut-wait.good { border-style: solid; border-color: var(--good); color: var(--good); }
+
+.tut-right { min-width: 0; position: sticky; top: 0; }
+.tut-media { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--card); }
+.tut-caption { margin: 8px 0 0; font-size: 12px; color: var(--dim); }
+.tut-shot { position: relative; overflow: hidden; }
+.tut-shot.veiled { cursor: pointer; }
+.tut-shot.veiled .tut-media { filter: blur(10px) brightness(0.5); }
+.tut-reveal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+.tut-placeholder {
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  color: var(--dimmer);
+  font-size: 12px;
+}
+.tut-placeholder b { color: var(--dim); font-size: 13px; }
+
+.tut-slide-nav { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.tut-slide-nav .tut-btn { padding: 4px 14px; font-size: 16px; line-height: 1; }
+.tut-dots { flex: 1; display: flex; justify-content: center; gap: 6px; }
+.tut-dot { width: 9px; height: 9px; padding: 0; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+.tut-dot.on { background: var(--accent); border-color: var(--accent); }
+.tut-count { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.tut-placeholder p { margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+
+.tut-foot {
+  flex: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--line);
+}
+.tut-hint { flex: 1; font-size: 12px; color: var(--amber); }
+
+/* The tour's popover in the panel's colours, over Driver.js's own (vendor/driver.css). */
+.driver-popover.ncn-tour { background: var(--panel); color: var(--text); border: 1px solid var(--accent); border-radius: 0; }
+.driver-popover.ncn-tour .driver-popover-title { font-size: 14px; }
+.driver-popover.ncn-tour .driver-popover-description,
+.driver-popover.ncn-tour .driver-popover-progress-text { color: var(--dim); }
+.driver-popover.ncn-tour button {
+  color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 0; text-shadow: none;
+  font-family: var(--mono); font-size: 11px;
+}
+.driver-popover.ncn-tour button:hover { border-color: var(--accent); }
+/* Driver.js draws the arrow as one coloured border side; only that side is recoloured. */
+.ncn-tour .driver-popover-arrow-side-left   { border-left-color: var(--accent); }
+.ncn-tour .driver-popover-arrow-side-right  { border-right-color: var(--accent); }
+.ncn-tour .driver-popover-arrow-side-top    { border-top-color: var(--accent); }
+.ncn-tour .driver-popover-arrow-side-bottom { border-bottom-color: var(--accent); }

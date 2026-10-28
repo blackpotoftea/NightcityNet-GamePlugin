@@ -1,0 +1,1317 @@
+{
+  "_comment": "The event registry: what each event type is, who may perceive it and what each reader is told. The DLL loads it at startup (event/EventRegistry) and checks it (EventRegistry::Check). Edit it by hand; native/tests/fixtures/event_render_golden.json holds the lines each template must render. Templates are {placeholder} substitution over the payload; `derive` names a built-in. docs/design/event-bus.md S4.",
+  "types": {
+    "combat.defeated": {
+      "actor": "winner",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "dedupe": ["loser", "outcome"],
+      "labels": {
+        "by_npc": "someone else beat them and left them alive",
+        "by_v": "V beat someone and left them alive",
+        "unknown": "beaten down, and nobody saw by whom"
+      },
+      "nameGated": {
+        "loserName": "loser",
+        "winnerName": "winner"
+      },
+      "participants": ["winner", "loser"],
+      "render": {
+        "by_npc": {
+          "loser": "{winnerName} beat you in a fight and left you on the ground, alive.",
+          "other": "{winnerName} beat {loserName} in a fight and left them on the ground, alive.",
+          "winner": "You beat {loserName} in a fight and left them on the ground, alive."
+        },
+        "by_v": {
+          "loser": "V beat you in a fight and left you on the ground, alive.",
+          "other": "V beat {loserName} in a fight and left them on the ground, alive."
+        },
+        "unknown": {
+          "loser": "You were beaten down in a fight and left on the ground, alive.",
+          "other": "{loserName} was beaten down in a fight."
+        }
+      },
+      "requireId": ["loser"],
+      "title": "Beaten, left alive",
+      "visibility": "public"
+    },
+    "combat.ended": {
+      "actor": "V",
+      "channels": {
+        "ring": true
+      },
+      "labels": {
+        "": "the fight near V is over"
+      },
+      "participants": [],
+      "render": {
+        "": {
+          "other": "Nearby combat has ended."
+        }
+      },
+      "title": "A fight ended",
+      "visibility": "public"
+    },
+    "combat.recovered": {
+      "actor": "who",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "dedupe": ["who"],
+      "labels": {
+        "self": "someone who was down got back up"
+      },
+      "nameGated": {
+        "whoName": "who"
+      },
+      "participants": ["who"],
+      "render": {
+        "self": {
+          "other": "{whoName} got back on their feet.",
+          "who": "You got back on your feet."
+        }
+      },
+      "requireId": ["who"],
+      "title": "Back on their feet",
+      "visibility": "public"
+    },
+    "combat.started": {
+      "actor": "V",
+      "channels": {
+        "ring": true
+      },
+      "dedupe": [],
+      "labels": {
+        "": "a fight broke out near V"
+      },
+      "participants": [],
+      "render": {
+        "": {
+          "other": "{who} entered combat."
+        }
+      },
+      "title": "A fight started",
+      "visibility": "public"
+    },
+    "contact.shared": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "own": "they gave V their own contact",
+        "referral": "they put V in touch with someone else"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "own": {
+          "npc": "You gave V your contact so V can message you.",
+          "other": "{npcName} gave V their contact so V can message them."
+        },
+        "referral": {
+          "npc": "You put V in touch with {contactName}.",
+          "other": "{npcName} put V in touch with {contactName}."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "A contact shared with V",
+      "visibility": "public"
+    },
+    "death": {
+      "actor": "V",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "dedupe": {
+        "ifFalse": ["killerName", "outcome"],
+        "ifTrue": [["whoId", "who"]],
+        "when": "named"
+      },
+      "excludes": ["whoId"],
+      "labels": {
+        "by_npc": "someone else killed them",
+        "by_v_civilian": "V killed someone who was not fighting",
+        "by_v_finished": "V finished off someone already down",
+        "by_v_hostile": "V killed an enemy in a fight",
+        "by_v_unaware": "V killed someone who never saw it coming",
+        "unknown": "they died, and nobody saw how"
+      },
+      "nameGated": {
+        "who": "whoId"
+      },
+      "participants": [],
+      "render": {
+        "by_npc": {
+          "other": "{killerName} killed {who}."
+        },
+        "by_v_civilian": {
+          "other": "V killed {who}, who was not fighting."
+        },
+        "by_v_finished": {
+          "other": "V beat {who} down and then killed them where they lay."
+        },
+        "by_v_hostile": {
+          "other": "V killed {who} in a fight."
+        },
+        "by_v_unaware": {
+          "other": "V killed {who}, who never saw it coming."
+        },
+        "unknown": {
+          "other": "{who} was killed nearby."
+        }
+      },
+      "title": "Somebody died",
+      "visibility": "public"
+    },
+    "debug.test": {
+      "actor": "V",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "": "a test fired from the console"
+      },
+      "participants": [],
+      "render": {
+        "": {
+          "other": "{text}"
+        }
+      },
+      "title": "Test event",
+      "visibility": "public"
+    },
+    "generic": {
+      "actor": "originator",
+      "channels": {
+        "durable": true
+      },
+      "dedupe": false,
+      "labels": {
+        "": "another mod's event, of a type nobody declared"
+      },
+      "outcome": false,
+      "participants": ["originator", "target"],
+      "render": {
+        "": {
+          "originator": "{msg}",
+          "other": "{msg}",
+          "target": "{msg}"
+        }
+      },
+      "title": "Another mod's event",
+      "visibility": "public"
+    },
+    "drive.to": {
+      "actor": "driver",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "started": "set off driving V somewhere",
+        "arrived": "drove V somewhere",
+        "stopped": "drove V toward somewhere, and the car stopped short",
+        "unknown_place": "meant to drive V somewhere, and could not place it",
+        "ambiguous": "meant to drive V somewhere, and it could be more than one place",
+        "no_crossing": "meant to drive V to a corner of two streets that do not meet",
+        "no_marker": "meant to drive V to V's map marker, and V had none set",
+        "v_not_aboard": "meant to drive V somewhere, and V was not in the car",
+        "not_driving": "meant to drive V somewhere, and was not at the wheel",
+        "not_sent": "meant to drive V somewhere, and the car would not go"
+      },
+      "nameGated": {
+        "driverName": "driver"
+      },
+      "participants": ["driver"],
+      "render": {
+        "started": {
+          "driver": "You set off driving V to {place}.",
+          "other": "{driverName} set off driving V to {place}."
+        },
+        "arrived": {
+          "driver": "You drove V to {place}.",
+          "other": "{driverName} drove V to {place}."
+        },
+        "stopped": {
+          "driver": "You drove V toward {place}, and the car stopped {distM}m short.",
+          "other": "{driverName} drove V toward {place}, and the car stopped {distM}m short."
+        },
+        "unknown_place": {
+          "driver": "V asked you to drive to {place}, and you know of no such place.",
+          "other": "V asked {driverName} to drive to {place}, and there is no such place."
+        },
+        "ambiguous": {
+          "driver": "V asked you to drive to {place}, and that could be {candidates}.",
+          "other": "V asked {driverName} to drive to {place}, and that could be {candidates}."
+        },
+        "no_crossing": {
+          "driver": "V asked you to drive to {place}, and those streets do not meet.",
+          "other": "V asked {driverName} to drive to {place}, and those streets do not meet."
+        },
+        "no_marker": {
+          "driver": "V asked you to drive to the marker on V's map, and V has none set.",
+          "other": "V asked {driverName} to drive to the marker on V's map, and V has none set."
+        },
+        "v_not_aboard": {
+          "driver": "You meant to drive V to {place}, but V was not in the car.",
+          "other": "{driverName} meant to drive V to {place}, but V was not in the car."
+        },
+        "not_driving": {
+          "driver": "You meant to drive V to {place}, but you were not at the wheel.",
+          "other": "{driverName} meant to drive V to {place}, but was not at the wheel."
+        },
+        "not_sent": {
+          "driver": "You meant to drive V to {place}, but the car would not go.",
+          "other": "{driverName} meant to drive V to {place}, but the car would not go."
+        }
+      },
+      "title": "Drove V somewhere",
+      "visibility": "public"
+    },
+    "fly.to": {
+      "actor": "pilot",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "started": "set course somewhere with people aboard",
+        "arrived": "flew people somewhere",
+        "unknown_place": "was given a destination it could not place",
+        "ambiguous": "was given a destination that could be more than one place",
+        "no_crossing": "was given a corner of two streets that do not meet",
+        "no_marker": "was asked to fly to V's map marker, and V had none set",
+        "not_aboard": "was given a destination by somebody who was not aboard",
+        "not_sent": "was given a destination, and the AV would not go",
+        "stopped": "set course somewhere and did not get there"
+      },
+      "nameGated": {
+        "pilotName": "pilot"
+      },
+      "participants": ["pilot"],
+      "render": {
+        "started": {
+          "pilot": "{askerName} gave {place} as the destination, and you set course for it with {riders} aboard.",
+          "other": "An AV flown by {pilotName} set course for {place} with {riders} aboard."
+        },
+        "arrived": {
+          "pilot": "You flew {riders} to {place}.",
+          "other": "An AV flown by {pilotName} took {riders} to {place}."
+        },
+        "unknown_place": {
+          "pilot": "{askerName} gave {place} as the destination, and it is in none of your maps.",
+          "other": "{askerName} asked {pilotName} to fly to {place}, and there is no such place."
+        },
+        "ambiguous": {
+          "pilot": "{askerName} gave {place} as the destination, and that could be {candidates}.",
+          "other": "{askerName} asked {pilotName} to fly to {place}, and that could be {candidates}."
+        },
+        "no_crossing": {
+          "pilot": "{askerName} gave {place} as the destination, and those streets do not meet.",
+          "other": "{askerName} asked {pilotName} to fly to {place}, and those streets do not meet."
+        },
+        "no_marker": {
+          "pilot": "{askerName} asked to fly to the marker on V's map, and V has none set.",
+          "other": "{askerName} asked {pilotName} to fly to the marker on V's map, and V has none set."
+        },
+        "not_aboard": {
+          "pilot": "{askerName} gave {place} as a destination without being aboard.",
+          "other": "{askerName} gave {pilotName} {place} as a destination without being aboard."
+        },
+        "not_sent": {
+          "pilot": "{askerName} gave {place} as the destination, but the AV would not go: {why}.",
+          "other": "{askerName} gave {pilotName} {place} as the destination, but the AV would not go."
+        },
+        "stopped": {
+          "pilot": "You set course for {place} with {riders} aboard, and did not get there: {why}.",
+          "other": "An AV flown by {pilotName} set course for {place} and did not get there."
+        }
+      },
+      "title": "Flew V somewhere",
+      "visibility": "public"
+    },
+    "engagement.ended": {
+      "actor": "npc",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "": "the time V paid for is over"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "{line}",
+          "other": "{npcName}'s time with V ended."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "Hire ended",
+      "visibility": "private"
+    },
+    "engagement.opened": {
+      "actor": "npc",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "": "V paid for their time"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "V bought {termText} of your time for {paid} eddies.",
+          "other": "V hired {npcName} for {termText}."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "Hired by V",
+      "visibility": "private"
+    },
+    "intimacy.proposed": {
+      "actor": "actor",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "blocked": "someone wanted to, and something stood in the way",
+        "refused": "someone made a move and was turned down"
+      },
+      "nameGated": {
+        "actorName": "actor",
+        "targetName": "target"
+      },
+      "participants": ["actor", "target"],
+      "render": {
+        "blocked": {
+          "actor": "You wanted {targetName}, but {why}.",
+          "other": "{actorName} wanted {targetName}, but {why}."
+        },
+        "refused": {
+          "actor": "You made a move on {targetName}. They said no -- {why}.",
+          "other": "{actorName} made a move on {targetName} and was turned down.",
+          "target": "{actorName} made a move on you and you turned them down -- {why}."
+        }
+      },
+      "requireId": ["actor", "target"],
+      "title": "A move made",
+      "visibility": "public"
+    },
+    "map.shown": {
+      "actor": "npc",
+      "audience": "party",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "": "they marked where they are on V's map"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "You showed V on V's map where you are.",
+          "other": "{npcName} showed V on V's map where they are."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "Showed V where they are",
+      "visibility": "public"
+    },
+    "money.transfer": {
+      "actor": "payer",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "agreed_interrupted": "agreed, and the transfer did not go through",
+        "agreed_paid": "agreed to pay, and paid",
+        "agreed_short": "agreed, but could not spare the money",
+        "interrupted": "started paying, and the transfer did not go through",
+        "paid": "someone paid someone",
+        "refused": "refused to pay",
+        "short": "could not spare the money"
+      },
+      "nameGated": {
+        "payeeName": "payee",
+        "payerName": "payer"
+      },
+      "participants": ["payer", "payee"],
+      "render": {
+        "agreed_interrupted": {
+          "other": "{payerName} agreed, but the transfer of {eddies} eddies to {payeeName} didn't go through.",
+          "payee": "{payerName} agreed, but the transfer of {eddies} eddies didn't go through.",
+          "payer": "You agreed, but the transfer of {eddies} eddies to {payeeName} didn't go through."
+        },
+        "agreed_paid": {
+          "other": "{payerName} agreed and gave {payeeName} {eddies} eddies.",
+          "payee": "{payerName} agreed and gave you {eddies} eddies.",
+          "payer": "You agreed and gave {payeeName} {eddies} eddies."
+        },
+        "agreed_short": {
+          "other": "{payerName} agreed but couldn't spare {payeeName} the {eddies} eddies.",
+          "payee": "{payerName} agreed but couldn't spare the {eddies} eddies.",
+          "payer": "You agreed but couldn't spare the {eddies} eddies."
+        },
+        "interrupted": {
+          "other": "{payerName} started sending {payeeName} {eddies} eddies, but the transfer didn't go through.",
+          "payee": "{payerName} started sending you {eddies} eddies, but the transfer didn't go through.",
+          "payer": "You started sending {payeeName} {eddies} eddies, but the transfer didn't go through."
+        },
+        "paid": {
+          "other": "{payerName} gave {payeeName} {eddies} eddies.",
+          "payee": "{payerName} gave you {eddies} eddies.",
+          "payer": "You gave {payeeName} {eddies} eddies."
+        },
+        "refused": {
+          "other": "{payerName} refused to give {payeeName} the {eddies} eddies.",
+          "payee": "{payerName} refused to give you the {eddies} eddies.",
+          "payer": "You refused to give {payeeName} the {eddies} eddies."
+        },
+        "short": {
+          "other": "{payerName} couldn't spare {payeeName} the {eddies} eddies.",
+          "payee": "{payerName} couldn't spare the {eddies} eddies.",
+          "payer": "You couldn't spare the {eddies} eddies."
+        }
+      },
+      "requireId": ["payee", "payer"],
+      "title": "Money handed over",
+      "visibility": "public"
+    },
+    "move.approach": {
+      "actor": "mover",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "arrived": "walked over to someone",
+        "blocked": "meant to walk over, and could not",
+        "not_nearby": "meant to walk over, and they were not nearby"
+      },
+      "nameGated": {
+        "moverName": "mover",
+        "targetName": "target"
+      },
+      "participants": ["mover", "target"],
+      "render": {
+        "arrived": {
+          "mover": "You walked over to {targetName}.",
+          "other": "{moverName} walked over to {targetName}.",
+          "target": "{moverName} walked over to you."
+        },
+        "blocked": {
+          "mover": "You meant to walk over to {targetName}, but they are {why}.",
+          "other": "{moverName} meant to walk over to {targetName}, but they are {why}."
+        },
+        "not_nearby": {
+          "mover": "You meant to walk over to {targetName}, but they are not nearby.",
+          "other": "{moverName} meant to walk over to {targetName}, but they are not nearby."
+        }
+      },
+      "title": "Walked over to someone",
+      "visibility": "public"
+    },
+    "presence.crowded": {
+      "actor": "crowded",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "close": "V stood right up in their space",
+        "trespass": "V walked into the area they guard and stayed"
+      },
+      "nameGated": {
+        "crowdedName": "crowded"
+      },
+      "participants": [
+        "crowded"
+      ],
+      "render": {
+        "close": {
+          "crowded": "V has been standing within arm's reach of you for {seconds} seconds{weaponLine}{gunLine}.",
+          "other": "V stood right up in {crowdedName}'s space{weaponLine}."
+        },
+        "trespass": {
+          "crowded": "V walked into the area you guard{placeLine} and has stayed {seconds} seconds{weaponLine}{gunLine}.",
+          "other": "V walked into the area {crowdedName} guards{placeLine}{weaponLine}."
+        }
+      },
+      "requireId": [
+        "crowded"
+      ],
+      "title": "V got too close",
+      "visibility": "private"
+    },
+    "presence.still": {
+      "actor": "crowded",
+      "channels": {
+        "ring": true
+      },
+      "labels": {
+        "close": "V is still standing in their space",
+        "trespass": "V is still in the area they guard"
+      },
+      "nameGated": {
+        "crowdedName": "crowded"
+      },
+      "participants": [
+        "crowded"
+      ],
+      "render": {
+        "close": {
+          "crowded": "",
+          "other": "V is still standing right up in {crowdedName}'s space{weaponLine}."
+        },
+        "trespass": {
+          "crowded": "",
+          "other": "V is still in the area {crowdedName} guards{placeLine}{weaponLine}."
+        }
+      },
+      "requireId": [
+        "crowded"
+      ],
+      "title": "V is still there",
+      "visibility": "private"
+    },
+    "presence.bumped": {
+      "actor": "bumped",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "bumped": "someone kept walking into them"
+      },
+      "nameGated": {
+        "bumpedName": "bumped",
+        "bumperName": "bumper"
+      },
+      "participants": [
+        "bumper",
+        "bumped"
+      ],
+      "render": {
+        "bumped": {
+          "bumped": "{bumperName} has walked into you {count} times in the last {seconds} seconds{speedLine}.",
+          "bumper": "You kept walking into {bumpedName}{speedLine}.",
+          "other": "{bumperName} kept walking into {bumpedName}{speedLine}."
+        }
+      },
+      "requireId": [
+        "bumped"
+      ],
+      "title": "Someone kept walking into them",
+      "visibility": "private"
+    },
+    "cordon.approach": {
+      "actor": "officer",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "driving": "somebody drove at the police roadblock",
+        "onfoot": "somebody walked up to the police roadblock"
+      },
+      "nameGated": {
+        "officerName": "officer"
+      },
+      "participants": [
+        "officer"
+      ],
+      "render": {
+        "driving": {
+          "officer": "Driving at the roadblock you hold, {metres} m off: {who}.{gunLine}{reachLine}{reportLine}{matchLine}{idLine}",
+          "other": "Somebody drove at the police roadblock {officerName} holds: {who}."
+        },
+        "onfoot": {
+          "officer": "On foot at the roadblock you hold, {metres} m off: {who}{weaponLine}.{gunLine}{reachLine}{reportLine}{matchLine}{idLine}",
+          "other": "Somebody walked up to the police roadblock {officerName} holds: {who}{weaponLine}."
+        }
+      },
+      "requireId": [
+        "officer"
+      ],
+      "title": "Somebody came at the roadblock",
+      "visibility": "private"
+    },
+    "cordon.still": {
+      "actor": "officer",
+      "channels": {
+        "ring": true
+      },
+      "labels": {
+        "driving": "somebody is still at the police roadblock in a car",
+        "onfoot": "somebody is still at the police roadblock"
+      },
+      "nameGated": {
+        "officerName": "officer"
+      },
+      "participants": [
+        "officer"
+      ],
+      "render": {
+        "driving": {
+          "officer": "",
+          "other": "Still at the police roadblock {officerName} holds, in a car: {who}."
+        },
+        "onfoot": {
+          "officer": "",
+          "other": "Still at the police roadblock {officerName} holds: {who}{weaponLine}."
+        }
+      },
+      "requireId": [
+        "officer"
+      ],
+      "title": "Somebody is still at the roadblock",
+      "visibility": "private"
+    },
+    "police.stop": {
+      "actor": "officer",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "driving": "somebody drove up to a police officer",
+        "onfoot": "somebody came up to a police officer"
+      },
+      "nameGated": {
+        "officerName": "officer"
+      },
+      "participants": [
+        "officer"
+      ],
+      "render": {
+        "driving": {
+          "officer": "Driving up near you{dutyLine}, {metres} m off: {who}.{gunLine}{reachLine}{reportLine}{matchLine}{idLine}",
+          "other": "Somebody drove up to {officerName}: {who}."
+        },
+        "onfoot": {
+          "officer": "On foot near you{dutyLine}, {metres} m off: {who}{weaponLine}.{gunLine}{reachLine}{reportLine}{matchLine}{idLine}",
+          "other": "Somebody came up to {officerName}: {who}{weaponLine}."
+        }
+      },
+      "requireId": [
+        "officer"
+      ],
+      "title": "Somebody came up to the police",
+      "visibility": "private"
+    },
+    "police.still": {
+      "actor": "officer",
+      "channels": {
+        "ring": true
+      },
+      "labels": {
+        "driving": "somebody is still by a police officer in a car",
+        "onfoot": "somebody is still by a police officer"
+      },
+      "nameGated": {
+        "officerName": "officer"
+      },
+      "participants": [
+        "officer"
+      ],
+      "render": {
+        "driving": {
+          "officer": "",
+          "other": "Still by {officerName}, in a car: {who}."
+        },
+        "onfoot": {
+          "officer": "",
+          "other": "Still by {officerName}: {who}{weaponLine}."
+        }
+      },
+      "requireId": [
+        "officer"
+      ],
+      "title": "Somebody is still by the police",
+      "visibility": "private"
+    },
+    "npc.coming": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "": "they set off to go and see V"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "You set off to go and see V.",
+          "other": "{npcName} left to go and see V."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "On their way to V",
+      "visibility": "private"
+    },
+    "npc.gave_up_waiting": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "cue": {
+        "subject": "npc"
+      },
+      "labels": {
+        "": "V left them waiting and they went home"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "V told you to wait {place} and never came back, so you gave up and went about your day.",
+          "other": "{npcName} gave up waiting for V."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "Gave up waiting for V",
+      "visibility": "private"
+    },
+    "npc.slept_through": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "cue": {
+        "subject": "npc"
+      },
+      "labels": {
+        "call": "somebody rang them while they slept",
+        "text": "somebody texted them while they slept"
+      },
+      "participants": [
+        "npc"
+      ],
+      "render": {
+        "call": {
+          "npc": "{withName} rang you at {at} while you were asleep. It is {now}; you have just seen the missed call.",
+          "other": "{npcName} slept through a call from {withName}."
+        },
+        "text": {
+          "npc": "You were asleep when {withName} texted you at {at}: \"{said}\". It is {now} and you have just read it.",
+          "other": "{npcName} slept through a text from {withName}."
+        }
+      },
+      "requireId": [
+        "npc"
+      ],
+      "title": "Slept through V's text or call",
+      "visibility": "private"
+    },
+    "npc.wants": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "": "they want something from somebody"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "You decided to {how} {withName}: {what} -- {why}.",
+          "other": "{npcName} wants something from {withName}."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "Wants something from somebody",
+      "visibility": "private"
+    },
+    "npc.promise_due": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "cue": {
+        "subject": "npc"
+      },
+      "labels": {
+        "both": "something they and V agreed on is due now",
+        "by_npc": "something they promised V is due now",
+        "by_v": "something V promised them is due now"
+      },
+      "participants": ["npc"],
+      "render": {
+        "both": {
+          "npc": "You and V agreed to {promise}, and it is {clock} now -- that time has come.",
+          "other": "{npcName} and V had agreed on something for {clock}."
+        },
+        "by_npc": {
+          "npc": "You told V you would {promise}, and it is {clock} now -- that time has come.",
+          "other": "{npcName} had promised V something for {clock}."
+        },
+        "by_v": {
+          "npc": "V told you they would {promise}, and it is {clock} now -- that time has come.",
+          "other": "V had promised {npcName} something for {clock}."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "A promise came due",
+      "visibility": "private"
+    },
+    "npc.promise_missed": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "cue": {
+        "subject": "npc"
+      },
+      "labels": {
+        "both": "what they and V agreed on never happened",
+        "by_npc": "they did not do what they promised V",
+        "by_v": "V did not do what they promised them",
+        "waited": "they went to the meeting place and V never came"
+      },
+      "participants": ["npc"],
+      "render": {
+        "waited": {
+          "npc": "You went to {place} to {promise} {when}, and waited, but V never came.",
+          "other": "{npcName} waited at {place} for V, who never came."
+        },
+        "both": {
+          "npc": "You and V agreed to {promise} {when}, and it never happened.",
+          "other": "Something {npcName} and V had agreed on never happened."
+        },
+        "by_npc": {
+          "npc": "You told V you would {promise} {when}, and you never did.",
+          "other": "{npcName} did not keep a promise to V."
+        },
+        "by_v": {
+          "npc": "V told you they would {promise} {when}, and they never did.",
+          "other": "V did not keep a promise to {npcName}."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "A promise was missed",
+      "visibility": "private"
+    },
+    "phone.call": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "": "they got someone to call V"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "You got {contactName} to call V.",
+          "other": "{npcName} got {contactName} to call V."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "A call to V arranged",
+      "visibility": "public"
+    },
+    "phone.reach": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "": "they phoned or messaged someone"
+      },
+      "nameGated": {
+        "friendName": "friend",
+        "npcName": "npc"
+      },
+      "participants": ["npc", "friend"],
+      "render": {
+        "": {
+          "friend": "{npcName} reached out to you ({method}).",
+          "npc": "You reached out to {friendName} ({method}).",
+          "other": "{npcName} got on their phone."
+        }
+      },
+      "requireId": ["friend", "npc"],
+      "title": "Reached out by phone",
+      "visibility": "public"
+    },
+    "phone.sms": {
+      "actor": "npc",
+      "channels": {
+        "durable": true
+      },
+      "labels": {
+        "": "they had someone else message V",
+        "own": "they sent V a text"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "": {
+          "npc": "You had {contactName} message V.",
+          "other": "{npcName} had {contactName} message V."
+        },
+        "own": {
+          "npc": "",
+          "other": "{npcName} sent V a text."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "A text to V",
+      "visibility": "public"
+    },
+    "pose.paired": {
+      "actor": "a",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "": "two people in a pose together",
+        "begins": "two people start a scene together",
+        "ended": "two people finish what they were doing together",
+        "intimate": "two people having sex",
+        "intimate_begins": "two people start having sex",
+        "intimate_ended": "two people finish having sex"
+      },
+      "nameGated": {
+        "aName": "a",
+        "bName": "b"
+      },
+      "participants": ["a", "b"],
+      "render": {
+        "": {
+          "a": "You and {bName} are {what}.",
+          "b": "You and {aName} are {what}.",
+          "other": "{aName} and {bName} are {what}."
+        },
+        "begins": {
+          "a": "You and {bName} start {what}.",
+          "b": "You and {aName} start {what}.",
+          "other": "{aName} and {bName} start {what}."
+        },
+        "ended": {
+          "a": "You and {bName} finished {what}.",
+          "b": "You and {aName} finished {what}.",
+          "other": "{aName} and {bName} finished {what}."
+        },
+        "intimate": {
+          "a": "You are having sex with {bName} ({what}).",
+          "b": "{aName} is having sex with you ({what}).",
+          "other": "{aName} is having sex with {bName} ({what})."
+        },
+        "intimate_begins": {
+          "a": "You start having sex with {bName} ({what}).",
+          "b": "{aName} starts having sex with you ({what}).",
+          "other": "{aName} starts having sex with {bName} ({what})."
+        },
+        "intimate_ended": {
+          "a": "You and {bName} finished having sex.",
+          "b": "You and {aName} finished having sex.",
+          "other": "{aName} and {bName} finished having sex."
+        }
+      },
+      "title": "Two people in a pose",
+      "visibility": "public"
+    },
+    "pose.service": {
+      "actor": "actor",
+      "labels": {
+        "": "a pose held for the holo camera, seen by nobody"
+      },
+      "participants": ["actor"],
+      "render": {
+        "": {
+          "other": ""
+        }
+      },
+      "title": "Pose for the camera",
+      "visibility": "private"
+    },
+    "pose.started": {
+      "actor": "actor",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "": "they started a pose or an animation"
+      },
+      "nameGated": {
+        "actorName": "actor"
+      },
+      "participants": ["actor"],
+      "render": {
+        "": {
+          "actor": "You started {what}.",
+          "other": "{actorName} started {what}."
+        }
+      },
+      "title": "Started an animation",
+      "visibility": "public"
+    },
+    "social.dress": {
+      "actor": "npc",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "labels": {
+        "changed": "they changed what they are wearing",
+        "redress": "they put their clothes back on",
+        "undress": "they took their clothes off"
+      },
+      "nameGated": {
+        "npcName": "npc"
+      },
+      "participants": ["npc"],
+      "render": {
+        "changed": {
+          "npc": "You changed what you are wearing.",
+          "other": "{npcName} changed what they are wearing."
+        },
+        "redress": {
+          "npc": "You put your clothes back on.",
+          "other": "{npcName} put their clothes back on."
+        },
+        "undress": {
+          "npc": "You took your clothes off.",
+          "other": "{npcName} took their clothes off."
+        }
+      },
+      "requireId": ["npc"],
+      "title": "Clothes on or off",
+      "visibility": "public"
+    },
+    "trade.give": {
+      "actor": "giver",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "derive": ["qtySuffix"],
+      "labels": {
+        "given": "they gave V something for nothing",
+        "no_stock": "V asked, and they had none to give"
+      },
+      "nameGated": {
+        "giverName": "giver"
+      },
+      "participants": ["giver"],
+      "render": {
+        "given": {
+          "giver": "You gave V {item}{qtySuffix} for nothing.",
+          "other": "{giverName} gave V {item}{qtySuffix} for nothing."
+        },
+        "no_stock": {
+          "giver": "V asked you for \"{want}\"; you have none to give.",
+          "other": "V asked {giverName} for \"{want}\"; they had none to give."
+        }
+      },
+      "requireId": ["giver"],
+      "title": "Given to V for free",
+      "visibility": "public"
+    },
+    "trade.sell": {
+      "actor": "vendor",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "derive": ["qtySuffix"],
+      "labels": {
+        "ambiguous": "V asked for something they could not tell apart",
+        "balance_unknown": "the deal did not go through (V's balance unreadable)",
+        "declined": "V decided not to buy",
+        "goods_failed": "V paid, the goods could not be handed over, V was refunded",
+        "no_card": "a price was quoted and the deal went nowhere",
+        "no_stock": "V asked for something they do not stock",
+        "payment_short": "V agreed, but could not cover the price",
+        "sold": "V bought something",
+        "unaffordable": "V could not afford it"
+      },
+      "nameGated": {
+        "vendorName": "vendor"
+      },
+      "participants": ["vendor"],
+      "render": {
+        "ambiguous": {
+          "other": "V asked {vendorName} for \"{want}\", and they could not tell which one V meant.",
+          "vendor": "V asked for \"{want}\"; you carry more than one thing by that name and do not know which they mean."
+        },
+        "balance_unknown": {
+          "other": "V wanted {item} off {vendorName}, and the deal did not go through.",
+          "vendor": "V wanted {item}, and the deal did not go through. You never got as far as the money."
+        },
+        "declined": {
+          "other": "V decided against buying {item} off {vendorName} for {eddies} eddies.",
+          "vendor": "V decided against buying {item} for {eddies} eddies."
+        },
+        "goods_failed": {
+          "other": "{vendorName} could not find {item} to hand over and gave V their {eddies} eddies back.",
+          "vendor": "You could not find {item} to hand over, so you gave V their {eddies} eddies back."
+        },
+        "no_card": {
+          "other": "{vendorName} quoted V {eddies} eddies for {item}, and the deal went nowhere.",
+          "vendor": "You quoted V {eddies} eddies for {item}, and the deal went nowhere."
+        },
+        "no_stock": {
+          "other": "V asked {vendorName} for \"{want}\"; they do not stock it.",
+          "vendor": "V asked for \"{want}\"; you do not stock it."
+        },
+        "payment_short": {
+          "other": "V agreed to buy {item} off {vendorName} but could not cover the {eddies} eddies.",
+          "vendor": "V agreed to buy {item} but could not cover the {eddies} eddies."
+        },
+        "sold": {
+          "other": "V bought {item}{qtySuffix} from {vendorName} for {eddies} eddies.",
+          "vendor": "V bought {item}{qtySuffix} from you for {eddies} eddies."
+        },
+        "unaffordable": {
+          "other": "V wanted {item} off {vendorName} for {eddies} eddies but could not afford it.",
+          "vendor": "V wanted {item} for {eddies} eddies but could not afford it."
+        }
+      },
+      "requireId": ["vendor"],
+      "title": "V buys from a vendor",
+      "visibility": "public"
+    },
+    "vehicle.ride": {
+      "actor": "rider",
+      "channels": {
+        "durable": true,
+        "ring": true
+      },
+      "dedupe": ["rider", "outcome"],
+      "labels": {
+        "in": "they got into a vehicle",
+        "out": "they got out of a vehicle"
+      },
+      "nameGated": {
+        "riderName": "rider"
+      },
+      "participants": ["rider"],
+      "render": {
+        "in": {
+          "other": "{riderName} got into {what}.",
+          "rider": "You got into {what}."
+        },
+        "out": {
+          "other": "{riderName} got out of {what}.",
+          "rider": "You got out of {what}."
+        }
+      },
+      "requireId": ["rider"],
+      "title": "In or out of a vehicle",
+      "visibility": "public"
+    },
+    "holdup.started": {
+      "actor": "robber",
+      "channels": {"durable": true, "ring": true},
+      "labels": {
+        "held": "someone pointed a gun at someone, close"
+      },
+      "nameGated": {
+        "robberName": "robber",
+        "victimName": "victim"
+      },
+      "participants": ["robber", "victim"],
+      "render": {
+        "held": {
+          "other": "{robberName} pointed a gun at {victimName}.",
+          "robber": "You pointed a gun at {victimName}.",
+          "victim": "{robberName} is pointing a gun at you."
+        }
+      },
+      "requireId": ["robber", "victim"],
+      "title": "Held up at gunpoint",
+      "visibility": "public"
+    },
+    "holdup.ended": {
+      "actor": "robber",
+      "channels": {"durable": true, "ring": true},
+      "labels": {
+        "fought": "a hold-up that came to a fight",
+        "gave_item": "they handed something over at gunpoint",
+        "paid": "they handed eddies over at gunpoint",
+        "ran": "they ran from the gun",
+        "refused_let_go": "let go with nothing",
+        "shot": "the robber fired during the hold-up",
+        "timeout": "a hold-up that went on and on",
+        "walked_away": "the robber walked off from a hold-up"
+      },
+      "nameGated": {
+        "robberName": "robber",
+        "victimName": "victim"
+      },
+      "participants": ["robber", "victim"],
+      "render": {
+        "fought": {
+          "other": "{robberName} held {victimName} at gunpoint, and it came to a fight.",
+          "robber": "You held {victimName} at gunpoint, and it came to a fight.",
+          "victim": "{robberName} held you at gunpoint, and it came to a fight."
+        },
+        "gave_item": {
+          "other": "{robberName} robbed {victimName} at gunpoint and took {item}.",
+          "robber": "You robbed {victimName} at gunpoint and took {item}.",
+          "victim": "{robberName} robbed you at gunpoint; you handed over {item}."
+        },
+        "paid": {
+          "other": "{robberName} robbed {victimName} at gunpoint and took {eddies} eddies.",
+          "robber": "You robbed {victimName} at gunpoint and took {eddies} eddies.",
+          "victim": "{robberName} robbed you at gunpoint; you handed over {eddies} eddies."
+        },
+        "ran": {
+          "other": "{victimName} ran from {robberName}'s gun.",
+          "robber": "{victimName} ran from your gun.",
+          "victim": "{robberName} held you at gunpoint, and you ran for it."
+        },
+        "refused_let_go": {
+          "other": "{robberName} held {victimName} at gunpoint and let them go with nothing.",
+          "robber": "You held {victimName} at gunpoint and let them go with nothing.",
+          "victim": "{robberName} held you at gunpoint, and let you go with nothing."
+        },
+        "shot": {
+          "other": "{robberName} held {victimName} at gunpoint and fired.",
+          "robber": "You held {victimName} at gunpoint and fired.",
+          "victim": "{robberName} held you at gunpoint and fired."
+        },
+        "timeout": {
+          "other": "{robberName} held {victimName} at gunpoint for a long while, then let it go.",
+          "robber": "You held {victimName} at gunpoint for a long while, then let it go.",
+          "victim": "{robberName} held you at gunpoint for a long while, then let it go."
+        },
+        "walked_away": {
+          "other": "{robberName} held {victimName} at gunpoint, then walked off.",
+          "robber": "You held {victimName} at gunpoint, then walked off.",
+          "victim": "{robberName} held you at gunpoint, then walked off."
+        }
+      },
+      "requireId": ["robber", "victim"],
+      "title": "A hold-up ended",
+      "visibility": "public"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$doc": "docs/design/npc-routines.md, \"leave → travel → arrival\". The mirror of `leave`.",
+  "$why": "A journey ends with a DOT SITTING ON ITS DESTINATION. Until this unit existed that was the end of the arc -- somebody left, crossed the city, and stayed a fix on a map for ever. `leave` walks them out of a place; this walks them into one; neither decides whether they exist, because that is `travel`'s.",
+  "id": "arrival",
+  "$fired_by": "NOT the debug panel or the GM, and that is the point: this is fired by the JOURNEY ENDING (Locator.OnJourneyEnd -> RoutineTravel, gated on Locator.ARRIVED so a cancelled trip does not start somebody's evening at the bar). Firing it by hand would materialise somebody at a destination they never travelled to.",
+  "fired_by": [
+    "travel"
+  ],
+  "$when": "The same two guards every unit here carries, and NOT `presence: live` -- the whole point is that they are a dot when this starts. Requiring a body would refuse exactly the case it exists for.",
+  "when": {
+    "all": [
+      {
+        "not": {
+          "in_combat": true,
+          "of": "npc"
+        }
+      },
+      {
+        "not": {
+          "scene_active": true
+        }
+      }
+    ]
+  },
+  "$exit": "The world taking them ends it, same as its peers.",
+  "exit": {
+    "any": [
+      {
+        "in_combat": true,
+        "of": "npc"
+      },
+      {
+        "scene_active": true
+      }
+    ]
+  },
+  "on_fail": "skip",
+  "steps": [
+    {
+      "id": "appear",
+      "$why": "GIVE THEM A BODY AGAIN, at the goal that was travelled to. npc/Embodiment is idempotent, so somebody who already has one passes through having had nothing done to them -- which is what happens when V was standing at the destination and the body never went away.",
+      "$req": "None. The refusals that matter -- no destination on this firing, a body the world owns, a spawn the engine refused outright -- are the executor's to name, because only it knows which applied. A requirement here could only re-ask a worse version of the same question.",
+      "$hold": "Short. The step ends when the executor reports; this is the backstop for a spawn that never streams in, which Embodiment already gives up on and says so.",
+      "intent": "materialise",
+      "hold": 5,
+      "unlock": []
+    }
+  ],
+  "$one_step": "ONE STEP, and the `materialise` in it is a STAND-IN that is due to be removed -- see npc-virtual-entity.md 5a (tracker C2f). Whether somebody has a body is a standing question about V's vicinity, asked every tick for everybody; it is not something arriving decides. This step spawns them AT the goal, which is both too eager (a body where nobody is looking) and not eager enough (no body when V is standing beside a traveller who has not finished). When 5a lands, this unit records that the destination is reached and the proximity rule answers the rest.",
+  "$mirror": "`leave` ends at the edge still embodied; this begins at the destination as a dot. Between them `travel` owns both transitions, so neither of these two ever changes whether somebody exists."
+}

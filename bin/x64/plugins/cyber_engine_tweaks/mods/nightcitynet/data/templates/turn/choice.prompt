@@ -1,0 +1,12 @@
+{# choice.prompt — which vanilla dialogue choice V meant, as chat messages through SkyrimNet's prompt service.
+   Rendered by conversation/ChoiceService when Jev is unsure; docs/design/voice-picks-vanilla-choice.md §3.3. #}
+[ system ]
+[ raw ]
+{% include "turn/choice.system.tpl" %}
+[ end raw ]
+[ end system ]
+[ user ]
+[ raw ]
+{% include "turn/choice.user.tpl" %}
+[ end raw ]
+[ end user ]

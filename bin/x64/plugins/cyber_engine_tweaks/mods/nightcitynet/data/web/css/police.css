@@ -1,0 +1,12 @@
+/* police.css — the AI tab's Police pane. Colour only on who owns crimes and on what could not be read. */
+
+.pol-row      { font-family: var(--mono); font-size: 12px; padding: 2px 0; }
+.pol-ours     { color: var(--accent); font-weight: 600; }
+.pol-vanilla  { color: var(--amber); font-weight: 600; }
+.pol-warn     { color: #d0555f; }
+
+.pol-report       { border-top: 1px solid var(--dimmer); padding: 6px 0; }
+.pol-report:first-child { border-top: none; }
+.pol-report-head  { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.pol-record       { font-family: var(--mono); font-size: 11px; padding: 2px 0 2px 14px; }
+.pol-witness      { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-left: 14px; }

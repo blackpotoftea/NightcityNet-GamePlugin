@@ -1,0 +1,27 @@
+{
+  "_comment": "The story calendar: docs/design/npc-time-awareness.md §3a. calendar day = engine day + every jump reached so far. Jumps only go forward. A row fires when any of its trigger facts is set; its moment is the engine time we recorded when the fact flipped, or, for a save that set it before we were watching, the latest succeeded stamp of the fallback quests.",
+  "epoch": "2076-10-10",
+  "rows": [
+    {
+      "id": "montage",
+      "what": "six months later: V's first wake-up in the apartment",
+      "triggers": ["q001_wakeup_scene_done"],
+      "fallback": ["q001_intro"],
+      "months": 6
+    },
+    {
+      "id": "heist_cab",
+      "what": "The Heist starts in the cab; the night the Kujira arrives (Saburo's diary shard)",
+      "triggers": ["q005_cab_ride_starts"],
+      "fallback": ["q003_maelstrom", "q004_braindance"],
+      "floor": "2077-05-01"
+    },
+    {
+      "id": "coma",
+      "what": "V's first wake-up in the apartment after The Heist: some weeks later",
+      "triggers": ["q101_v_room_stanley_start"],
+      "fallback": ["q005_heist"],
+      "days": 14
+    }
+  ]
+}

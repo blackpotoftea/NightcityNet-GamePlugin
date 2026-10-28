@@ -1,0 +1,13 @@
+{# events.prompt — arrangements and intentions out of a conversation, as chat messages, through
+   SkyrimNet's prompt service (docs/design/context-port.md §6.7). The text is events.system.tpl and
+   events.user.tpl; each sits in [ raw ], so a transcript line shaped like a marker stays words. #}
+[ system ]
+[ raw ]
+{% include "memory/events.system.tpl" %}
+[ end raw ]
+[ end system ]
+[ user ]
+[ raw ]
+{% include "memory/events.user.tpl" %}
+[ end raw ]
+[ end user ]

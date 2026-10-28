@@ -1,0 +1,101 @@
+{
+  "_comment": "WHAT AN NPC IS DOING, not who she is. CDPR files its 3,217 garment meshes under 33 sets that answer identity -- citizen class, corp, which gang -- and nothing in the game groups clothes by occasion. These categories are that missing axis, and they are OURS: curated depot globs, not something read out of the archives. NCNDressCategory unions a category's patterns through NCN_MeshFind, keeps only garments cut for the NPC's own body type, and takes ONE per slot+layer. Slot counts below are measured wa meshes on the reference install (a 3,025-archive load order); ma/other body types resolve through the same patterns because no body-type token appears in them. Edit freely -- a category is a taste judgement about what belongs together, and it is data so it can be argued with without touching code.",
+  "_comment_coverage": "Two of these are deliberately partial and it is NOT a gap: beach is t1-only because a swimsuit IS the whole garment, and home has no shoes because you are barefoot indoors. The real limit is VARIETY -- beach is 5 meshes and home is 4, so every NPC sent to the beach will look much alike, while street has 287 and will not repeat. There is no sleepwear category because the game ships no pyjama, sleep or towel garment at all (measured: 0 each); an NPC in bed has to come from an authored appearance variant instead.",
+  "_comment_classify": "THE SAME AXIS READ THE OTHER WAY. `patterns` dress a body INTO a category; `words` read WHICH category an existing look is for, from the garment words of its components (native ncn::body::OutfitTypeOf, over a template row the game read -- or the tests' native/tests/data/wardrobe_snapshot.json). A part that carries its mesh path is filed by `patterns` FIRST: a depot-folder vote outranks any single word. Weight per word; the highest total wins, `_classify.order` breaks ties (earlier wins), `fallback` takes a look with garments and no signal. `outer_strong` are words that mean an outer layer is on -- with one present the underwear words stop counting, because a bra under a jacket is a jacket. `name_words` read the APPEARANCE NAME, which carries what vanilla authors knew and the garments do not ('apartment', 'shower'). `underwear`, `sleep` and `nude` exist for classification only: nothing dresses into them (they are chunk-mask intents and authored variants), so they carry no patterns. Whole-token match, never substring. A wrong reading is a one-line edit here.",
+  "_classify": {
+    "order": ["nude", "underwear", "sleep", "beach", "business", "night_out", "work", "home", "street"],
+    "fallback": "street",
+    "outer_strong": ["dress", "gown", "skirt", "pants", "jeans", "sweatpants", "shirt", "tshirt", "tee", "blouse", "jacket", "coat", "bolero", "blazer", "suit", "hoodie", "jumpsuit", "overalls", "robe", "bathrobe", "tracksuit", "kimono", "corset", "bikini", "swimsuit"],
+    "name_words": {
+      "apartment": ["home", 3], "shower": ["home", 2], "casual": ["home", 2], "relaxed": ["home", 2], "lounge": ["home", 2],
+      "overalls": ["work", 2], "uniform": ["work", 2], "jail": ["work", 1],
+      "formal": ["night_out", 2],
+      "nude": ["nude", 3], "naked": ["nude", 3],
+      "underwear": ["underwear", 3], "lingerie": ["underwear", 3],
+      "sleep": ["sleep", 3], "pajama": ["sleep", 3],
+      "swim": ["beach", 3], "bikini": ["beach", 1]
+    }
+  },
+  "categories": {
+    "street": {
+      "label": "everyday street clothes",
+      "patterns": ["base\\characters\\garment\\citizen_casual\\*.mesh"],
+      "measured_wa": 287,
+      "slots": "t1:44 t2:45 l1:35 s1:30 h1:41 i1:55 g1:4 l0:16",
+      "words": {"jeans": 2, "sneakers": 2, "converse": 2, "hoodie": 2, "bomber": 2, "tshirt": 1, "tee": 1, "crop": 1, "denim": 1, "cargo": 1, "boots": 1, "boot": 1, "military": 1, "sunglasses": 1, "beanie": 1, "leather": 1, "vest": 1, "tank": 1, "shorts": 1, "skirt": 1, "jacket": 1, "shirt": 1, "pants": 1, "shoes": 1, "shoe": 1, "sandals": 1, "sandal": 1, "tights": 1, "gloves": 1, "belt": 1}
+    },
+    "night_out": {
+      "label": "dressed up for the evening",
+      "patterns": [
+        "base\\characters\\garment\\citizen_formal\\*.mesh",
+        "base\\characters\\garment\\citizen_fashion\\*.mesh"
+      ],
+      "measured_wa": 49,
+      "slots": "t1:19 t2:11 l1:4 s1:8 i1:7",
+      "words": {"dress": 2, "gown": 2, "heels": 2, "heel": 2, "highheel": 2, "stiletto": 2, "corset": 2, "sheer": 2, "transparent": 2, "fishnet": 3, "bolero": 1, "sequin": 1, "sequins": 1, "choker": 1, "necklace": 1, "glamour": 1, "golden": 1, "fur": 1, "cocktail": 1, "mini": 1, "clutch": 1, "lace": 1, "satin": 1, "velvet": 1, "stockings": 1},
+      "_words_note": "earrings and generic jewellery deliberately carry no weight: Panam's DEFAULT wears earrings, and with them counted every everyday look drifted to a night out."
+    },
+    "business": {
+      "label": "corporate, business-formal",
+      "patterns": [
+        "base\\characters\\garment\\corp_arasaka\\*.mesh",
+        "base\\characters\\garment\\corp_militech\\*.mesh"
+      ],
+      "measured_wa": 43,
+      "slots": "t2:11 l1:3 s1:7 i1:12 h1:4 h2:2 g1:1 a0:3",
+      "words": {"suit": 6, "corporate": 6, "blazer": 6, "office": 2, "arasaka": 2, "militech": 2, "tie": 1, "pencil": 1, "oxford": 1, "loafer": 1, "loafers": 1, "briefcase": 1, "formal": 1},
+      "_words_note": "6 because a corporate DRESS with heels is business, and dress + heels alone score 4 for the evening; business precedes night_out in the order so the tie goes to the specific word."
+    },
+    "work": {
+      "label": "on shift, service or municipal",
+      "patterns": [
+        "base\\characters\\garment\\citizen_service\\*.mesh",
+        "base\\characters\\garment\\citizen_municipal\\*.mesh"
+      ],
+      "measured_wa": 35,
+      "slots": "t1:5 t2:14 l1:3 s1:2 g1:4 h1:4 h2:1 i1:2",
+      "words": {"harness": 3, "holster": 3, "holstered": 3, "kneepads": 2, "kneepad": 2, "uniform": 2, "apron": 2, "overalls": 2, "coveralls": 2, "gun": 1, "pistol": 1, "revolver": 1, "tactical": 1, "toolbelt": 1, "tech": 1, "suspenders": 1, "badge": 1, "utility": 1},
+      "_words_note": "a holster or a harness is worn FOR something, so it outweighs the four ordinary garments around it (jacket, skirt, sandals, tights score 1 each for street)."
+    },
+    "home": {
+      "label": "relaxing indoors",
+      "patterns": [
+        "base\\characters\\garment\\*bathrobe*.mesh",
+        "base\\characters\\garment\\*tracksuit*.mesh"
+      ],
+      "measured_wa": 4,
+      "slots": "t2:2 l1:2",
+      "note": "no shoes on purpose -- barefoot indoors. Only 4 meshes, so it repeats.",
+      "words": {"sweatpants": 2, "tracksuit": 2, "bathrobe": 2, "robe": 2, "slippers": 2, "flop": 1, "lounge": 1, "loungewear": 1, "socks": 1, "oversized": 1}
+    },
+    "beach": {
+      "label": "swimwear",
+      "patterns": [
+        "base\\characters\\garment\\*swim*.mesh",
+        "base\\characters\\garment\\*bikini*.mesh"
+      ],
+      "measured_wa": 5,
+      "slots": "t1:5",
+      "note": "t1 only, correctly -- a swimsuit is one piece and the legs stay bare. 5 meshes.",
+      "words": {"swimsuit": 2, "swim": 2, "trunks": 2, "swimwear": 2, "boardshorts": 2, "sarong": 2, "bikini": 1}
+    },
+    "underwear": {
+      "label": "underwear, nothing over it",
+      "patterns": [],
+      "note": "classification only -- reached by the chunk-mask intents, never dressed into.",
+      "words": {"bra": 2, "panties": 2, "thong": 2, "pasties": 2, "lingerie": 2, "underwear": 2, "garter": 1, "undies": 1, "briefs": 1, "boxers": 1, "nipple": 1, "micro": 1}
+    },
+    "sleep": {
+      "label": "what they sleep in",
+      "patterns": [],
+      "note": "classification only -- the game ships no sleep garment; an authored variant is the only source.",
+      "words": {"pajama": 2, "pajamas": 2, "pyjama": 2, "nightgown": 2, "nightie": 2, "nightwear": 2, "nightshirt": 2, "sleep": 2}
+    },
+    "nude": {
+      "label": "nothing on at all",
+      "patterns": [],
+      "note": "classification only -- a look with no garment component reads as nude.",
+      "words": {}
+    }
+  }
+}

@@ -1,0 +1,13 @@
+name: presence_still_trespass
+description: "V is still in the area they guard"
+eventCriteria:
+  eventType: "presence.still"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "trespass" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (V walked into the area you guard{{ event_json.placeLine }} and has stayed {{ event_json.seconds }} seconds{{ event_json.weaponLine }}{{ event_json.gunLine }}{{ event_json.stillLine }}.)
+nightcitynet:
+  who: ["crowded"]

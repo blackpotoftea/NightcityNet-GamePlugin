@@ -1,0 +1,11 @@
+{
+ "_note": "Mouths a scene holds, not speech. Each variant is viseme phones (facial/Viseme.cpp's table) and how much of each; a set re-picks a variant every repick_s, never the same one twice. Read by facial/MouthHold. docs/design/mouth-hold.md.",
+ "open": {
+  "repick_s": [2.5, 5.0],
+  "variants": [
+   { "AA": 1.0, "IY": 0.30 },
+   { "AA": 1.0, "IY": 0.45 },
+   { "AA": 1.0, "IY": 0.60 }
+  ]
+ }
+}

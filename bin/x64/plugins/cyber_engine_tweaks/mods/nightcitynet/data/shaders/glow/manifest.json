@@ -1,0 +1,1978 @@
+[
+ {
+  "hash": "1256642afccf1dd0392f767ae934800f",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "35bb880c1f69b4ddb9293730c1546b0e",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "50a36b372da887c1690eb795716707e3",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "6a20fe72bb7866812e8ad29f2f4c50fb",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "b38820fc15e040b7248ce89982caafe2",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "bb96e94118412820421ffe1de5ae68b7",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "bd93f68bf048edba402fe75d62f405ba",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "f01054de84001e646704662d583ff8af",
+  "group": "neon",
+  "kind": "emission",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "lights_integrate"
+  ]
+ },
+ {
+  "hash": "0e78639f74c8d529b02b8d9829ed9713",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "27ea4d59c18fe33ae0b0dd6d20e3af04",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "3d8dfefb8abecce6c35d90f9731dedcd",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "6dbcea0527aec1ff14d6be56e9f9c97f",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "97ca517e6f1696e8ca8ba6dbc939eec2",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "9e28c27dbe84dec5d1e0dbac1ee34aed",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "c0c1bae771c41e3305ce3477dd1600f4",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "f88f7b1b210c7e5f37f7c725cf92a474",
+  "group": "windows",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "04ebf3db2076e95d5333948f26fc0a33",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "067c4bd4bb7e7bdbd594563c5baa6e09",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "0c630ec04c6d7cf8270a2fc5207f2e14",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "13e963cef6431a097754fde81ad8b527",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "239fe6998e090539df5451a68949674a",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "262adb6c529dff06350fb8051f09aa7a",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "282d13d6a2f6edc9a31d977c6d4c31ef",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "28b95cbf7750183a359fc76a4af9bb8f",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "34fb0b5f3f505882c9cd3e31e8ca453e",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "4456576ce60e03c0736e9efb198444bc",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "473fca5c7252cb6376ced3eccdffd83b",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "4bca3409c40e359eeaa0780c1bfba21e",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "51e19634df42805b0fa1ceb357d53912",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "5506d593026e1fcf1cdb2290b378a2b7",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "57b271b6b0ceb7b89a20e9fafdd65046",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "5c793423a53eb1b46c76faf2db03e8c1",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "600e27fd51018adce500194de40942ea",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "6027e4958db115453048188ea24852f8",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "6083f4b23ef9d17a589a566b9c429005",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "63e879cb0eb151601c52f616f0dea42d",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "674576ebe693184d421876b0fc8fd4d4",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "6fd6b102b0f8a808abb2d0464ecd836c",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "77a7033057c3543b3a513d9378043aca",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "7dfbcebee011f80ef36de4ba2c2b17ad",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "81cf5ddac5a44659b15bde7f911b9c2c",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "830adb07dd4e92c625070c822ddcef01",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "83ae7d6c98b003bccec86c29b88385c0",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "84ec6cfd45061b998fffdec0f461e523",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "89fa73a787a0a06db2808b80ffc21f1f",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "8d5686e596580daef935e0f1fbd4b2bd",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "8fc29fc25c875daf6bbb4a05c8106a19",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "93d5b56f84f34e2a2441e3769d40a04b",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "97b114334fa0bbbd4e50b64a2970954c",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "98f2d279cc1e7f1baa7b7911295992a0",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "9c2b312430e585e2bf2ae722c503c102",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "a3d353fd91745c47cd00fabf70d95750",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "a52f547cf9035b5a8dc28a561ef88bca",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "b873997bc50e88e84a8d81dd82b56357",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "b9d6d77f49a246bc48944224ccbb34c8",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "bbdbcd60a44a220881220401ae7e942f",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "c8b75c7559f9f8f2862a235bfc195e3e",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "d580208f3619d04d1411a968d64cbe78",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "d80a5966efb1d2a2e0701a759611f9eb",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "ed7677213a71965a732a5425cf2805b7",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "ee3929ba3bf1f2011aedf299b10ad4fa",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "f08e3bc9c4d0081620e7e220140e704f",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "0dbf4c66d9b59e4b02820a13cb3fabd7",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "11486742b0eedb85947327b9bb3f4ebd",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "130f52302ef760aeacd684ba8aecc3cf",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "200c09dec83c6034bb650887eb2b3eae",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "21424d14ec1f8d44279f0645616cae77",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "23ef9a5800bcb5199e0e80c4c06905b3",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "29bca00d5b9a21ef54482dd341db8cdb",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "2f28aa3f8488a673baead0c98636ad7d",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "3e15f9850e75fbc6852ced5b7ef5dee8",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "6d0329fcab8a042438d97e87e95e3ec8",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "7923faee6ccf4e5e945f5ce07c1281d7",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "90609f6bd738d9d8a74398f505f98cdd",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "a9cb912a4591519c6d6e929fd9121b26",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "c0ca9a770705ff648720efba5f35626a",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "e06123e1417c8d8822b3e6d3051544a9",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "f06f3edf9935cd284c92fcf095879bfa",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "f0a3dffb3169208d4400120ec4ea2b0d",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "006e35438b6420ea05b6365613f20bd4",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "2fc8cc6a9bd67e8780d3d3566e2cfc97",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "316d05a47f9eb561a758f1b7f38c44d1",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "872728316306284d87a54702a3f99c58",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "d6d40ad30043915db4f74c42742bcb64",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "e45f4f60ef7aba733fbb727bd0058ec4",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "f01ca9cc685d9772a33078b2efaadba6",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "f5bc1fb3b135f019d35edc8dea99aabc",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "111fa34e489357104cff3d86fa870b8e",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "25ddddecee83af6cff5afc77ab6290ad",
+  "group": "ads",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "325b513bb5d268afed73b3bde0c93822",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "37de2f138b865d9ee20adc36a690097c",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "51508d1159bfb7ceef4c7df5c38b8313",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "5f4fa60fe41486bd1669eb182ce24a76",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "674c0b3d212e53aebd8d4f4cb3989776",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "74748d2f98445b45fd3d7c04dee32ab0",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "95a4569b9c48a92d26f6da11a6a17bef",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "d58efbe31de69280dc5704083af959f5",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "f0929783779347d9dfdb148dba13ae72",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "fe11c3f55baf77bf7747f01f6b17f60f",
+  "group": "ads",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "0c80c89ea27c38e929e8fbf957548158",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "1bcaf0ac724196c2967c7a96ed025627",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "52cd3eb23bc061813be32c82f61d215d",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "6081f897faef141fb29248575892c1e9",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "92623c70498c1963462a2f73120db325",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "97ca12b4f2e7f6a15d9109b707eb999b",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "b240a26b535699b916f8abea59f57ea4",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "d0eb53ff17be9305231b753b118ebaf4",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "0f559d4bdcb2cea8d78669763edafe64",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "1b7ffb9043787156928ad17fcaae731b",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent",
+   "transparent_depth_write"
+  ]
+ },
+ {
+  "hash": "2443a053d37ce7f512d9ab7de6e57fe0",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "4ae7ae5948bd3056358c9efc525ee474",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "4fb78038922513071ba0e7c2e1b331ff",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent",
+   "transparent_depth_write"
+  ]
+ },
+ {
+  "hash": "5af858d1edf2b45b87e2587b9eee31cd",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "5b8ee92698cb24ad53418d23ee355fa1",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "6454c08964590de4c298257e8ca3d37f",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "7247448eb1959e93cdedc52f4158c0a1",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent",
+   "transparent_depth_write"
+  ]
+ },
+ {
+  "hash": "75bb2f1ffe6b4a7e0f1bba0ef7534b3e",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent",
+   "transparent_depth_write"
+  ]
+ },
+ {
+  "hash": "7ea30efc94d1fa367ef1e0a71ab4b269",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "821e39b1d0b4b7985286b273eb3b6311",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "8410ecce84b9bcdb490c48b327c0078f",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "848e99aee8ef2f7113d67761297b22f2",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "8b6c73bf55a829cd06d44e599a977503",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "929f934c1182346dba56cd63f2d448da",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "9f9a85c8503f981116a88ca2be3b45e0",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent",
+   "transparent_depth_write"
+  ]
+ },
+ {
+  "hash": "a6b96a5ca7d68cf1c893fe9b582b88bc",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "bf0b76f8ce5bcaf0bc1043b444e95611",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "ce63e217bc3e613e466f3023c60c50cd",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "cfe1f074105baa5148148439a2aad7fc",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent",
+   "transparent_depth_write"
+  ]
+ },
+ {
+  "hash": "e979d25587ad0d4fc19c5c0013271827",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "f2eca2021c350046e8715f8072295747",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "f4abbae91aeb95008f5171f9561d7667",
+  "group": "holo",
+  "kind": "scale",
+  "reg": 13,
+  "variants": 1,
+  "passes": [
+   "transparent"
+  ]
+ },
+ {
+  "hash": "13d75fd6528075d2feaba694f13500b5",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "3426082c4574d4c282d9afb1ce88bb18",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "3bf37eaa569a3c3c9b8d9ff84a32aa35",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "437ff75be1f04c66151bd2a7fb4dfe5e",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "4bc6287dae6bc92b138bd330f0969d23",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "55d7773a59b87f359148f3fb4f1f49da",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "9066947910cfdef526b14fb9111a499c",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "a841880ba9575e12a25e09617c9ce892",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "b660ac00f1131b3562df4929c1b1e990",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "b6da10a4f00ff497ac1c8dbf70ada66f",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "bea9e79f02b531594c712ec1ebd6d10e",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "c4038ef2809123210a7bddc2b67a431b",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "c7d2e74a15b9342ced82c5dd8fbf8c73",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "ee69c23c8da84e6f9667dbb76cc68939",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "620e8fc00f42111df327782eaabf0954",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "7539dd7bc14505d7e17745c957cf02d8",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "84f1150968a470570b9c084be3b64f1c",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "dbc8e49d654d23a615ae9e79f7fceb5c",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_velbuff_regular"
+  ]
+ },
+ {
+  "hash": "0f8306ecefeaa603d6750e32eaa1b6ba",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "1630adb21a756596912b0bed0d196f2c",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "2008099be681d5874e0bc51abb9e86c0",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "2989ce7256b4cd2f6cc39c8af90441b5",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "39136c3a353db0f085ef0b06022ba197",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "63c62295e7476382dfda89dabb1f4cdf",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "6475533e1a5455ffecd3bf0e0807e02c",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "6ffb836742ec78464c4770329025b686",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "74d70575b3e523d762d1f056eaa640ad",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "780b4fcae9d90bb850edf32d375b7430",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "7eca2095bbbce5a3ca2c269591e63309",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "ac48edb787572d3c71cd17a19243f24e",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "b18c9944b396b627efbe7de67e1d1b14",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "b333d8dd06a65e54c3aaaf879b57a0ab",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "c3e12ac3f98b1366b0cf28474c26fa34",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "d0fe732f4b1cb306a9dd7ff20cd5d091",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "e5c12513ba315c59b1e0315a1dd09cd0",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "ed641e37306e301160cfbce46aa80726",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "f91d73dba48f6ad55b804d0f6126cd00",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "ff67fc63bcb7ba2c0a9a1fe84c60e908",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "post_gbuffer"
+  ]
+ },
+ {
+  "hash": "0cce85290250e2b199e10da112c0275f",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "5ac92973781ad7568185fea75772e122",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "c55d34260a37d76ecfb5a559076ce31c",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "d0691d4e9b9bcbdb17d86557221f3f16",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "2f4605074ca92d843f5bb4f4a750a428",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "40832982212d4290b9dbc25e9976e74d",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "6d39ca5b4d57487550cca588e12f62f8",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "930856743d9b2d6e0edbe9f7c4928817",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "c0398127b63e35594842b0b02d96e8b2",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "cbe7f70547e1f4107a735f3e588d3f03",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "d4bb0ea18d3c5384093bde088b94ac3f",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "ee4dc4d986be0c1bd2b919c0443b635c",
+  "group": "neon",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "1b606ab700efaf3b43a058fd9f789425",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "74a15f2f1720c58f870a895aca75a961",
+  "group": "ads",
+  "kind": "byte",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "gbuffer_regular"
+  ]
+ },
+ {
+  "hash": "0a5d28f38b0b225a9ede9dc576a9a504",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "143552c5bb903c0a6fc01313ff0bec89",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "1bf845e1613696961ad670eba980d577",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "212aad55d456d319ee846066fb8358be",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "4b3403c20a1452a0e45eb7167cefccfc",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "5748d0e638604cbc7aa4fffa4d16fd4d",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "599fd532d7730975718cdaf5780e584d",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "5fe11342618f8af4dec37d744f368adb",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "78c3d28f9d82295e2e24b918f0254569",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "95b41b5ba7a814363932820fe0099e3e",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "b5ea3f6c3d88baaf51ea9f4f59b4a297",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "dbe7e6937cae1ad1da582199195eb740",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "f0cc7f5973518f1423d058182ad1fc97",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ },
+ {
+  "hash": "f6a1db92d08efa8cdfc02d9d79929d41",
+  "group": "neon",
+  "kind": "scale",
+  "reg": 12,
+  "variants": 1,
+  "passes": [
+   "highlights"
+  ]
+ }
+]

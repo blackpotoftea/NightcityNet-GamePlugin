@@ -1,0 +1,123 @@
+/* story.css — the NPC pane's world-state section, and the relationship graph folded below it.
+   docs/design/story-graph.md §3. */
+
+/* The card SCROLLS now: the world state is as tall as a person's ladders, and the graph sits under
+   it in a closed <details>. Beats world.css's `.r-body { overflow: hidden }`. */
+.q-detail .db-body.r-body.s-body { display: block; overflow-y: auto; }
+
+.r-graphbox { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+.r-graphsum {
+  cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--dim); padding: 4px 2px;
+}
+.r-graphsum:hover { color: var(--text); }
+/* A fixed frame once open: the tree is measured into it, and a content-sized box moved it. */
+.r-graphbox[open] .r-canvas { height: 460px; flex: none; margin-top: 8px; }
+.r-graphbox[open] .r-ledger.open { max-height: 340px; }
+
+.s-world { display: flex; flex-direction: column; gap: 8px; }
+.s-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.s-dim { color: var(--dimmer); font-family: var(--mono); font-size: 11px; }
+.s-note { color: var(--amber); font-family: var(--mono); font-size: 11px; }
+.s-empty { color: var(--dim); font-style: italic; padding: 8px 0; }
+.s-btn {
+  font-family: var(--mono); font-size: 10px; color: var(--dim); background: transparent;
+  border: 1px solid var(--line); border-radius: 3px; padding: 2px 7px; cursor: pointer;
+}
+.s-btn:hover { color: var(--text); border-color: var(--dim); }
+.s-base { font-family: var(--mono); font-size: 11px; background: var(--card); color: var(--text); border: 1px solid var(--line); }
+
+.s-head {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--dimmer);
+  margin-top: 6px; text-transform: uppercase;
+}
+.s-gate { padding: 6px 10px; border-radius: 4px; background: rgba(255,255,255,.03); border-left: 3px solid var(--dimmer); }
+.s-gate.s-met   { border-left-color: var(--good); }
+.s-gate.s-unmet { border-left-color: var(--red); }
+
+.s-ladder { border: 1px solid var(--line2); border-radius: 6px; padding: 6px 10px; }
+.s-ladder.s-moved { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset; }
+.s-lhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.s-dim-name { font-family: var(--mono); font-size: 12px; color: var(--text); }
+.s-kind { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.s-status { font-family: var(--mono); font-size: 10px; padding: 0 5px; border-radius: 3px; background: rgba(255,255,255,.05); }
+.s-resolved { color: var(--good); }
+.s-nothing, .s-silent { color: var(--dimmer); }
+.s-withheld, .s-dropped { color: var(--red); }
+.s-movedtag { font-family: var(--mono); font-size: 10px; color: var(--amber); }
+
+.s-rung { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 2px 0; color: var(--dim); }
+.s-rung.s-win { color: var(--text); }
+.s-mark { width: 1em; color: var(--good); font-family: var(--mono); }
+.s-prose { flex: 1 1 280px; min-width: 0; }
+/* A spoiler is a VIEW, never a filter: the prose is on the page, blurred until asked for. */
+.s-veil { filter: blur(4px); cursor: pointer; }
+.s-reason { font-family: var(--mono); font-size: 10px; color: var(--amber); }
+
+.s-chip, .s-group { font-family: var(--mono); font-size: 11px; }
+.s-chip { padding: 0 5px; border-radius: 3px; border: 1px solid var(--line); white-space: nowrap; }
+.s-chip.s-true  { border-color: var(--good); }
+.s-chip.s-false { border-color: var(--line); opacity: .75; }
+.s-chip.s-neg   { border-style: dashed; }
+.s-always { color: var(--dimmer); }
+.s-bad { color: var(--red); }
+.s-fact { cursor: pointer; color: var(--accent); }
+.s-fact:hover { text-decoration: underline; }
+.s-op { color: var(--dim); }
+.s-live { color: var(--dimmer); cursor: pointer; }
+.s-live.s-over { color: var(--amber); }
+
+.s-factcard, .s-oppanel, .s-form { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.s-factbox { height: 320px; overflow: auto; }
+.s-edit { display: inline-flex; gap: 3px; }
+.s-text { width: 100%; min-height: 70px; background: var(--card); color: var(--text); border: 1px solid var(--line); }
+.s-out { white-space: pre-wrap; font-family: var(--mono); font-size: 11px; color: var(--dim); max-height: 300px; overflow: auto; }
+.s-finding { font-family: var(--mono); font-size: 11px; }
+.s-finding.s-error { color: var(--red); }
+.s-finding.s-warn  { color: var(--amber); }
+
+/* ---- list | graph ------------------------------------------------------------------------------ */
+.s-switch { display: inline-flex; }
+.s-view { border-radius: 0; }
+.s-view:first-child { border-radius: 3px 0 0 3px; }
+.s-view:last-child  { border-radius: 0 3px 3px 0; border-left: 0; }
+.s-view.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+
+.s-graphbox { overflow: auto; border: 1px solid var(--line2); border-radius: 6px; padding: 6px; }
+.s-graph { display: block; }
+.s-graph text { font-family: var(--mono); font-size: 11px; fill: var(--dim); }
+
+.sg-e { fill: none; stroke: var(--dimmer); stroke-width: 1.2; }
+.sg-e.sg-true  { stroke: var(--good); stroke-width: 1.6; }
+.sg-e.sg-false { stroke-dasharray: 4 3; opacity: .7; }
+.sg-e.sg-out   { stroke: var(--line); stroke-width: 1; }
+.sg-mark { fill: var(--dim); }
+
+.sg-box { fill: rgba(255,255,255,.025); stroke: var(--line); }
+.sg-ladder.sg-moved .sg-box { stroke: var(--amber); stroke-width: 2; }
+.sg-gatebox .sg-box { fill: rgba(92,216,226,.05); }
+.sg-stripe.sg-met   { fill: var(--good); }
+.sg-stripe.sg-unmet { fill: var(--red); }
+.sg-head { cursor: pointer; }
+.sg-hit { fill: transparent; }
+.s-graph .sg-title  { fill: var(--text); }
+.s-graph .sg-status { fill: var(--dimmer); font-size: 10px; }
+.s-graph .sg-marker { fill: var(--good); }
+.s-graph .sg-row.sg-win { fill: var(--text); }
+.s-graph .sg-row.sg-unreached { opacity: .55; }
+.s-graph .sg-none { fill: var(--dimmer); font-style: italic; }
+.s-graph .sg-veil { filter: blur(3px); cursor: pointer; }
+
+.sg-fact { cursor: pointer; }
+.sg-fact .sg-dot { stroke: var(--accent); stroke-width: 1.5; fill: var(--bg); }
+.sg-fact.sg-set .sg-dot { fill: var(--accent); }
+.sg-fact.sg-over .sg-dot { stroke: var(--amber); fill: var(--amber); }
+.s-graph .sg-factname { fill: var(--accent); }
+.s-graph .sg-fact.sg-unset .sg-factname { fill: var(--dim); }
+.sg-junction circle { fill: var(--card); stroke: var(--dim); }
+.sg-junction.sg-true circle { stroke: var(--good); }
+.s-graph .sg-junction text { font-size: 10px; fill: var(--text); }
+.sg-person circle { fill: var(--card); stroke: var(--purple); stroke-width: 1.5; }
+.sg-person.sg-self circle { fill: var(--purple); }
+.sg-person.sg-other { cursor: pointer; }
+.s-graph .sg-person text { fill: var(--text); }

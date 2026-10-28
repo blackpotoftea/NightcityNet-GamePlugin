@@ -1,0 +1,64 @@
+{
+  "$note": "Per AV record: the occupant slots a passenger may take, and the fix written onto each slot at spawn so a body sits in it (docs/design/av-flight.md §3). body = the rig a slot's quest workspot animates (the Excalibur's are q113's: Hanako, Helman, Takemura); another body T-poses there (a man in Hanako's seat, 2026-10-13); absent = any. exitSide = the side whose doors open. yaw = the slot's rotation about +Z in degrees, offset = its position on its bone; both absolute, and absent = as shipped. Values: docs/research/av-seating-and-flight.md §3. measured = seen seated right in game; false = read offline only. sound = the prefix of its names in data/sfx_sounds.json (docs/design/av-sound.md §3); absent = silent. thrusters = its template's thruster effects while it hovers and while it flies, read from each .ent; absent = none lit.",
+  "avs": {
+    "Vehicle.av_rayfield_excalibur": {
+      "measured": true,
+      "v": "seat_back_left",
+      "exitSide": "left",
+      "sound": "av.excalibur",
+      "thrusters": { "hover": "thrusters_low", "fly": "thrusters" },
+      "doorStep": [-1.67, -0.68, -0.48],
+      "seats": [
+        { "slot": "seat_front_left",  "offset": [0, -0.25, -0.33], "passenger": true, "body": "woman" },
+        { "slot": "seat_front_right", "offset": [0, -0.25, -0.33], "passenger": true, "body": "man" },
+        { "slot": "seat_back_left",   "offset": [0,  0.25, -0.33] },
+        { "slot": "seat_back_right",  "offset": [0,  0.25, -0.33], "passenger": true, "body": "man" }
+      ]
+    },
+    "Vehicle.q000_arasaka_lux_av": {
+      "measured": true,
+      "v": "seat_back_left",
+      "exitSide": "left",
+      "sound": "av.excalibur",
+      "thrusters": { "hover": "thrusters_low", "fly": "thrusters" },
+      "seats": [
+        { "slot": "seat_front_left",  "offset": [0, -0.25, -0.33], "passenger": true, "body": "woman" },
+        { "slot": "seat_front_right", "offset": [0, -0.25, -0.33], "passenger": true, "body": "man" },
+        { "slot": "seat_back_left" },
+        { "slot": "seat_back_right",  "offset": [0,  0.25, -0.33], "passenger": true, "body": "man" }
+      ]
+    },
+    "Vehicle.av_militech_manticore": {
+      "measured": true,
+      "sound": "av.manticore",
+      "thrusters": { "hover": "thrusters", "fly": "thrusters" },
+      "seats": [
+        { "slot": "seat_front_left",  "yaw": 90 },
+        { "slot": "seat_front_right", "yaw": 270, "passenger": true },
+        { "slot": "seat_back_left",   "yaw": 90,  "passenger": true },
+        { "slot": "seat_back_right",  "yaw": 270, "passenger": true }
+      ]
+    },
+    "Vehicle.av_zetatech_atlus": {
+      "measured": true,
+      "sound": "av.atlus",
+      "thrusters": { "hover": "thrusters", "fly": "thrusters" },
+      "seats": [
+        { "slot": "passenger_seat_a", "passenger": true },
+        { "slot": "passenger_seat_b", "passenger": true },
+        { "slot": "passenger_seat_c", "passenger": true },
+        { "slot": "passenger_seat_d", "passenger": true },
+        { "slot": "passenger_seat_e", "passenger": true }
+      ]
+    },
+    "Vehicle.av_zetatech_valgus": {
+      "measured": false,
+      "sound": "av.excalibur",
+      "thrusters": { "hover": "thruster", "fly": "thruster" },
+      "seats": [
+        { "slot": "seat_front_left" },
+        { "slot": "seat_front_right", "passenger": true }
+      ]
+    }
+  }
+}

@@ -1,0 +1,549 @@
+{
+  "_comment_overview": "NightCityNet's shipped defaults (see docs/architecture/02-contracts.md section 8). Every update replaces this file, so do not edit it: what you change lives in r6\\config\\nightcitynet\\config.user.json, written by the panel and holding only the keys you set, with the same names as here (docs/design/config-user-file.md). config_version is the user file's ladder: it moves when a key renames, moves or changes unit. All paths are relative to data/.",
+  "config_version": 3,
+  "_comment_content": "What the mod may put on screen, one switch per class; all off = stream-safe. adult_content: sex scenes and undressing -- the Intimate and Undress verbs and every `intimate` pose are kept off the model's action list and refused if asked for anyway (model tag, hotkey, console or panel button); no look in the nude or underwear category is ever put on, so Change Outfit and a shower play clothed. Switching it off does not end a scene already running. ContentConfig in native/src/core/Config.h.",
+  "content": {
+    "adult_content": false
+  },
+  "_comment_personal_space": "Cops, guards and gangers who would start a fight only because V stands close (a restricted area, a comfort zone) warn V instead: they talk, draw, aim, and only then fight. enabled false: the game's own escalation everywhere, nothing of ours holds it. Applies on change; one of the panel's FEATURES. docs/design/personal-space.md.",
+  "personal_space": {
+    "enabled": true
+  },
+  "_comment_weather": "Our weather model and the sky it drives. enabled false: the model stops and the game's own weather cycle comes back. Applies on change; one of the panel's FEATURES. docs/design/weather-native-api.md.",
+  "weather": {
+    "enabled": true
+  },
+  "_comment_police": "Our police own crimes: reports, calls and the NCPD force, instead of the game's stars. enabled false: vanilla's police. Applies on change; one of the panel's FEATURES. docs/design/police-dispatch.md.",
+  "police": {
+    "enabled": false
+  },
+  "_comment_gaze": "NPC heads and eyes: who an NPC looks at, glances and reactions. enabled false: no look of ours reaches any head, the game's own looks only. Applies on change; one of the panel's FEATURES. docs/design/npc-attention.md.",
+  "gaze": {
+    "enabled": true
+  },
+  "_comment_holdup": "Hold-ups: V's gun on a civilian who put their hands up holds them -- they answer V, hand over what they carry, and run once V is done, then phone the police. enabled false: the game's surrender alone. Applies on change; one of the panel's FEATURES. docs/design/holdup-robbery.md.",
+  "holdup": {
+    "enabled": true
+  },
+  "_comment_reach_wake": "People V has a number for text or call now and then when they have not heard from V for a while: one pass a game hour picks at most one person who is due (by how close they are and how they feel), never 23:00-09:00, and the game master decides whether, how and what. enabled false: they only get in touch when something happens to them. Applies on change; one of the panel's FEATURES. docs/design/reach-wake.md.",
+  "reach_wake": {
+    "enabled": true
+  },
+  "_comment_sleep_hours": "People sleep: a window drawn from their work and home hours (the cast 01:00-08:00 until one is authored), and never while they are dead, away, near V or seen this hour. A text to somebody asleep lands with no reply and a call rings out; once they are up the game master has them text or call back. enabled false: nobody is ever asleep. Applies on change; one of the panel's FEATURES. docs/design/npc-sleep-phone.md.",
+  "sleep_hours": {
+    "enabled": true
+  },
+  "_comment_clothes_as_items": "A copy of ours wears its clothes as real items in its slots: they can be taken off, handed to V and swapped on the inventory screen, and a change comes back after a load. enabled false: the clothes are drawn on the copy's look and none of that works. Off until the route is finished; applies to the next spawn and the next click. One of the panel's FEATURES. docs/design/generic-npc.md §9.7, copy-clothes-screen.md.",
+  "clothes_as_items": {
+    "enabled": false
+  },
+  "_comment_news": "Our news: police calls, severe weather and newsworthy gigs (data/news/gig_news.json) written up by the model and read on N54 in the anchor's cloned voice, on the TVs near V, after vanilla's segment opener; breaking news cuts in and vanilla picks up where it stopped. enabled false: the game's own news only. Applies on change. One of the panel's FEATURES. docs/design/news-service.md.",
+  "news": {
+    "enabled": true
+  },
+  "_comment_jobs_with_v": "Every turn, in person or on the phone, is told the open quests its speaker gave V (at most three) and V's next step in each, from the journal. enabled false: nobody knows what V is still doing for them. Applies on change; one of the panel's FEATURES. docs/design/quest-completion-journal.md §9.",
+  "jobs_with_v": {
+    "enabled": true
+  },
+  "_comment_target_dot": "A small white dot over whoever would answer if V pressed the talk key now: the person V looks at, else the last partner still here, else the only person here. Nothing when the key would pick one of several at random. enabled false: no dot. Applies on change; one of the panel's FEATURES. docs/design/target-dot.md.",
+  "target_dot": {
+    "enabled": true
+  },
+  "_comment_performance_capture": "Every frame over 50 ms in play is kept IN MEMORY with what ran in it: which of our ticks took over 1 ms, the slowest game-thread task, our Lua's share, the events 5 frames either side, RAM, VRAM and V's position. The last 200, shown in Debug -> Performance Metrics and carried by its Save zip; nothing is written to disk on its own and nothing leaves the PC. Off: only the always-on 10 s frame ring. Measured cost of the timing it adds: below the frame's noise. Applies on change; one of the panel's FEATURES. docs/design/frame-trace.md §11.",
+  "performance_capture": {
+    "enabled": false
+  },
+  "_comment_llm": "LLM backend. api_url: OpenRouter=https://openrouter.ai/api/v1, Ollama=http://localhost:11434/v1, LM Studio=http://localhost:1234/v1, OpenAI=https://api.openai.com/v1. Leave api_key blank for local models. timeout_sec: how long one LLM call may go without receiving anything before it fails, for every model here (chat, background, persona, gm, resolver, addressee); the typed decision fast path keeps its own 5 s and falls back to chat. Raise it for a slow local or reasoning model; it is also how long quitting the game can hang on a provider that stopped answering.",
+  "_comment_models": "OpenRouter (verified): anthropic/claude-sonnet-4, anthropic/claude-opus-5, anthropic/claude-sonnet-5, anthropic/claude-fable-5, openai/gpt-4o-mini, meta-llama/llama-3.3-70b-instruct. Model IDs change - a 404 'No endpoints found' means the id is stale. Local (Ollama): llama3.2.",
+  "_comment_background_jobs": "background_model is the FALLBACK for six calls, not the model for all six: summary (the rolling conversation summary), consolidate (writes memories, STRICT JSON), facts (STRICT JSON), rank (memorability), events, affect. Each has its own llm.<job>_model and llm.<job>_request_overrides. EMPTY MEANS INHERIT -- <job>_model falls back to background_model, which falls back to model, so leaving all six blank is exactly the old behaviour. Split them because they are not the same problem and do not want the same model: MEASURED 2026-08-14, google/gemma-4-31b-it summarises as well as gemini-3.5-flash (80% vs 82% name carry over 30 chained rounds, 0 empty either way) at a FOURTEENTH of the price and never refuses this mod's content (0 real refusals over 399 flagged turns) -- and scores 57/69 with 9 regressions on the game master, which is why gm_model is its own key too. consolidate and facts are the two that must return parseable JSON or NOTHING IS STORED, and the failure is silent: it happens on a timer, off the hot path, with nobody watching. Do not point those at a new model without running tools/rollup_probe.py and native/out/test_memory_live.exe <config> facts first. The <job>_request_overrides blocks follow the MODEL, not the client: null (absent) inherits background_request_overrides when the job's model is empty, and {} when it is set, letting OpenAiStreamClient::ModelShapeFor decide -- a request block shaped for one model posted to another is the documented HTTP 400 (OpenRouter answers gemini 400 for reasoning:{enabled:false}), and here it kills memory silently. The boot log prints only the jobs that DIVERGE from background_model. docs/research/chat-model-comparison.md",
+  "_comment_request_shape": "ONE BODY NO LONGER FITS EVERY MODEL. Anthropic REMOVED the sampling parameters on Opus 4.7 and later (claude-opus-5, claude-opus-4.7/4.8, claude-sonnet-5, claude-fable-5, claude-mythos), so there is no `temperature` to set on them - the contract is OMISSION. OpenAiStreamClient::ModelShapeFor knows that list and drops the key, logging one line per client each time the host is built, so switching llm.model to a Claude 5 needs NO other edit. MEASURED 2026-07-31 against OpenRouter, because the failure is quieter than expected: sending temperature does NOT error there. OpenRouter answers 200 and does not hand the parameter to a provider that cannot take it - send provider.require_parameters=true and claude-sonnet-5 answers 404 'No endpoints found that can handle the requested parameters', which is how you see which params a model really takes. An explicit null is NOT rejected either (200, also measured); we erase the key rather than send null because erasure is the form that is correct on every gateway. So on OpenRouter the parameter was a silent no-op, not an outage - but Anthropic's own reference documents it as rejected, which is what a gateway that does not sanitise will do, and a temperature you believe is set and is not is worse than one you never sent. The `request_overrides` blocks override all of it for a model this build has not heard of: llm.request_overrides (chat), llm.background_request_overrides, llm.persona_request_overrides, and one per job. (Named `extra` / `<job>_extra` before 2026-10-08; deploy moves a tuned old one across and the old name is still read.) They merge into the request body LAST, so they beat the built-in list. A null VALUE DROPS the key: {\"temperature\": null} is how you say do-not-send. INHERITANCE FOLLOWS THE MODEL, not the client: an unset persona_request_overrides takes background_request_overrides when persona_model is set, and llm.request_overrides when it is empty and persona therefore runs the chat model - which is the shipped path, since no persona_model is shipped. An explicit {} means no extras. THINKING is the other half and it is NOT handled here: Opus 5 runs adaptive thinking with no reasoning field, and max_tokens covers thinking AND content, so a reply that hits the cap comes back EMPTY instead of truncated. On the roleplay shape it does not bind - 18/18 samples finished on stop at the 256 cap across both models and three reasoning settings, opus-5 spending 19-45 reasoning tokens and sonnet-5 zero - so nothing is pinned. Watch the log for 'finish_reason=length' and set llm.request_overrides {\"reasoning\":{\"enabled\":false}} if it ever does. NOTE the knock-on: the background and persona calls that set temperature deliberately (SqliteMemoryStore's 0.0 for affect/facts/rank, PersonaForge's 0.9) silently lose it on a Claude 5 - and because persona follows the chat model, setting llm.model alone is enough to do that. docs/design/model-request-shape.md",
+  "_comment_token_caps": "EVERY max_tokens, in one block. reply = the spoken answer (the only one with a latency cost). summary/consolidate/rank/facts = the four background calls on background_model. The background four are HEADROOM, not length targets: on OpenRouter max_tokens caps thinking AND content, so a reasoning model starved here returns '' or JSON that stops mid-key - which does not degrade into a shorter answer, it fails to parse and nothing is stored. Legacy llm.max_tokens / memory.consolidate_tokens are still read as defaults for reply/consolidate. MEASURED 2026-07-31 on google/gemini-3.5-flash: at 8000 the CONSOLIDATE call returned an empty string 7 times out of 10, and at 4000 the other three failed 2 in 8 - while the 256-cap chat reply never failed once. Consolidate has the longest prompt (the whole conversation) so it thinks the most, and thinking comes out of this same budget. Do NOT 'fix' that by disabling reasoning: OpenRouter answers gemini HTTP 400 for that parameter, which kills memory outright. Headroom is the fix; a cap is a ceiling, not a spend.",
+  "_comment_resolver": "llm.resolver_model picks an ACTION'S ARGUMENT once the verb is decided -- which food, which look, which of anything a Lua provider offers (docs/design/action-arguments.md). EMPTY FALLS BACK TO llm.model, persona's rule and not the game master's: ranking an option against a character and a relationship is the judgement the cheap models were measured failing at, and the GM's answer is a name and a topic while this one is a choice about who somebody is. Not shipped as a key on purpose -- deploy.ps1 PRESERVES the destination config, so an existing install would never gain it, and the fallback is what makes that harmless. Set it only after a measured bake-off. resolver_request_overrides follows the MODEL like the other three: unset with no resolver_model inherits llm.request_overrides, because that IS the chat model. The call is off the reply path entirely: it fires the moment the [ACTION:] tag is parsed and lands while the NPC is still speaking, so its only latency cost is being late, never blocking.",
+  "_comment_tts": "tts.backend names WHO SPEAKS, one at a time, chosen on the panel's first-boot screen or here: 'none' = text-only, 'http' = any server speaking the OpenAI audio API, local or otherwise (the http block), 'inworld' = cloned character voices (inworld.api_key), 'elevenlabs' = the same through ElevenLabs (elevenlabs.api_key). Each service keeps its OWN block and its own key, so switching never overwrites a credential, and the fallback voice for an uncloned NPC lives in that block as default_voice / default_voice_male. Per-character voices are the clones on your Inworld account, which the game reads at startup and makes as it meets each character, from their own lines (voices.auto); a voice you attach by hand in the panel is kept in data/voice_choices.json. | SAMPLING DIALS: EVERY SPEECH BACKEND TAKES A `request_overrides` OBJECT, merged into its request LAST so it beats anything we assume. It is how you reach the sampling dials, because the dials belong to the engine and not to us: a field per knob in our config is a field per vendor, and the one you want is always the one we have not added yet. Inworld takes temperature; ElevenLabs nests its under voice_settings (stability, similarity_boost, style, use_speaker_boost); a local server behind the http block takes whatever it implements - Chatterbox reads temperature, exaggeration and cfg_weight. A NULL VALUE ERASES the key rather than sending null, which is the only form correct on every service: {\"temperature\": null} means do-not-send. Same rule and the same merge as llm.request_overrides (contracts/Json.h). Examples - inworld.request_overrides: {\"temperature\": 1.1}; elevenlabs.request_overrides: {\"voice_settings\": {\"stability\": 0.4, \"similarity_boost\": 0.8}}; http.request_overrides: {\"temperature\": 0.7, \"exaggeration\": 0.5, \"cfg_weight\": 0.3}. The player wiki's Request overrides page has more. Nothing validates these against the service - a key it does not know is usually ignored, occasionally a 400, and the log line for the failed request is where you will see it.",
+  "_comment_phone": "The game's own texts -> NPC memory (docs/design/sms-incoming.md). ingest_live: hear a vanilla text the moment it lands and write it into that NPC's event log -- a store write, no LLM -- so the next turn on any channel has it in the window. ingest_on_load: on session activation, sweep every rostered contact's thread through the judge (LLM calls, one per batch of 12) into memories, newest ingest_cap messages per conversation; the panel's INGEST button is the uncapped form. Both ON: an NPC who cannot read their own texts is the defect (Stout, 2026-09-06). no_reply: contact ids that must never answer a text even though they have a profile -- and, because the roster is the gate for both, whose texts are neither heard nor backfilled either.",
+  "phone": {
+    "ingest_live": true,
+    "ingest_on_load": true,
+    "ingest_cap": 24,
+    "no_reply": []
+  },
+  "llm": {
+    "api_url": "https://openrouter.ai/api/v1",
+    "api_key": "",
+    "timeout_sec": 60,
+    "model": "google/gemma-4-31b-it",
+    "background_model": "google/gemma-4-31b-it",
+    "summary_model": "google/gemma-4-31b-it",
+    "consolidate_model": "",
+    "facts_model": "",
+    "rank_model": "",
+    "events_model": "",
+    "affect_model": "",
+    "gm_model": "",
+    "vision_model": "google/gemini-3.5-flash",
+    "_comment_provider": "GATEWAY ROUTING, ONE KEY FOR EVERY CLIENT (OpenRouter's `provider` object). Merged into every request UNDER that job's own <job>_request_overrides, so a job block naming `provider` still wins -- and REPLACES this one whole, not key by key, so copy sort/ignore into it too. Empty = nothing sent; the shipped block is the policy measured below. MEASURED 2026-09-01 on google/gemma-4-31b-it, 16 endpoints: p50 spans 123 ms (ModelRun) to 916 ms (CoreWeave) and p90 spans 374 ms to 7017 ms, at four different quantizations. TWO TRAPS. (1) `sort` ranks on p50 and the TAIL is what a player feels: Phala's median is a respectable 665 ms and its p90 is 4924 ms, so sorting alone routes you straight into the thing you were avoiding -- tail protection lives in `ignore`, not in `sort`. Venice is ignored for what it SAID, not how fast: on 2026-09-15 it served a chat turn 512 tokens of one word repeated, 43 s, and the line never reached the player. (2) A QUANTIZATION FLOOR IS A ROUTING DECISION, and it was routing the player straight into the tail. `quantizations: [fp8, bf16, fp16]` on the chat block excluded the only two endpoints with 99%+ uptime -- ModelRun (99.92%, the fastest p50 measured) and DeepInfra's fp4 -- because both are fp4. MEASURED 2026-09-15 over one day of brain logs: chat was served 16x by Venice, 12x by DeepInfra fp8, 4x by Novita (83% uptime, 504s) and 1x by SiliconFlow (64% uptime, 504s), while ModelRun served 91 BACKGROUND calls and not one chat turn -- the jobs nobody waits on got the good endpoint. So the floor is gone and `ignore` carries the whole policy: everything below 99% uptime is named there. Re-read the uptime table (GET /api/v1/models/<model>/endpoints, fields uptime_last_1d + status) before changing this list; the numbers move. NEVER `only` plus allow_fallbacks:false on a live game -- that is how a session ends with no endpoint and a 404 that reads like a bad API key. The boot log prints this block when it is set, and every LLM response log now names the provider that actually served it. docs/modules/llm-client.md.",
+    "provider": {
+      "sort": "latency",
+      "ignore": ["CoreWeave", "Phala", "Venice", "Novita", "SiliconFlow", "SambaNova", "Chutes", "Together", "Crusoe", "Parasail"]
+    },
+    "request_overrides": {},
+    "background_request_overrides": {},
+    "persona_request_overrides": null,
+    "resolver_request_overrides": null,
+    "summary_request_overrides": null,
+    "consolidate_request_overrides": null,
+    "facts_request_overrides": null,
+    "rank_request_overrides": null,
+    "events_request_overrides": null,
+    "affect_request_overrides": null,
+    "gm_request_overrides": null,
+    "addressee_request_overrides": null,
+    "vision_request_overrides": null,
+    "temperature": 0.8,
+    "token_caps": {
+      "reply": 512,
+      "summary": 12000,
+      "consolidate": 24000,
+      "rank": 8000,
+      "facts": 8000,
+      "events": 8000,
+      "gm": 8000,
+      "resolve": 8000,
+      "vision": 3000
+    }
+  },
+  "tts": {
+    "backend": "inworld",
+    "_comment_phoneme_timestamps": "true = ask the TTS for MEASURED per-phoneme timing and drive the face from it (real forced alignment) instead of our duration model. Against a backend where asking costs latency, the FIRST sentence of a turn skips it - that sentence sets time-to-first-audio. A backend whose timing is free is asked on every sentence, the first included; Inworld's was measured free (+12 ms median over 40 pairs, 2026-10-21). This key is a WANT: the effective answer is it AND the backend's own Caps(), and the startup log says which side refused. docs/design/tts-provider-abstraction.md S4, S13.1.",
+    "phoneme_timestamps": true,
+    "_comment_keep_audio": "Keep each synthesized clip in data/tts_out after it has played. TRUE IS WHAT THE MOD HAS ALWAYS DONE - this key only makes it a choice. It cannot mean 'never write': the file IS how the audio reaches playback, so false means DELETE EACH CLIP once its sound is finished with - per clip, not per turn, because a turn the player interrupts never reaches its end. A recorded vocal pack is never touched. Set false only if you do not want the audio accumulating; the speech trace's rows will then point at files that are gone. docs/design/speech-trace.md 6.2.",
+    "keep_audio": true,
+    "_comment_player_voice": "Speak accepted typed input directly as V using the voice selected at character creation. No LLM rewrite and no voice override. On by default; microphone/STT is unaffected. The first time V speaks, V's voice is cloned from V's own game line -- one custom voice on your Inworld account, and that first line waits for it.",
+    "player_voice": true,
+    "_comment_audio_keep": "How many clips data/tts_out may hold, pruned OLDEST FIRST at startup only (pruning while a voice sounds would delete the file being decoded). Only files we named (spk_*) are ever considered. 0 = never prune. This exists because clip names stopped recycling: they used to restart at spk_0 every launch and silently overwrite the previous session's audio, which bounded the folder by accident and destroyed the evidence at the same time. 2000 is a STARTING GUESS - measure a session's clip count and size before trusting it.",
+    "audio_keep": 2000,
+    "_comment_carry_delivery": "Re-attach a turn's delivery direction ([strained, barely a whisper] and the like) to the sentences AFTER the first, and only when the body is in a state the register named - downed, wounded, drunk, asleep, blind or berserk. A turn is ONE TTS REQUEST PER SENTENCE and the request carries nothing but the text, so a manner written at the top of the line dies with sentence 0: measured on a downed companion, 71% of the audio the player heard went out with no direction on it at all, which is why she sounded fine while bleeding on the pavement. Deliberately NOT city-wide - ordinary talk does not want one manner stapled to a whole paragraph, and 98% of turns have no register. false restores the old behaviour exactly. docs/design/condition-delivery.md.",
+    "carry_delivery": true
+  },
+  "_comment_inworld": "The Inworld account, selected with tts.backend: \"inworld\". BOTH URLs are stated here on purpose: endpoint is where a line is spoken, api_base is where voices are listed, cloned and deleted, and the two are separate settings because a local server standing in for Inworld (a bridge over a local model) has to be reachable at both. A key the code reads but the file does not state is a key nobody can change - it answers from a compiled default that points at somebody's cloud, which is why tools/test_deploy_config.ps1 now asserts every URL default is present here. default_voice / default_voice_male are the stock voiceIds an uncloned body speaks with, per sex - without the male one every uncloned NPC, which is most of the city, answers in default_voice and half of Night City sounds like a woman. Stock voices are Inworld's own: they cost nothing and take no clone slot, and the id IS the name (python tools/inworld_voices.py lists them). An UNREADABLE sex takes default_voice. These two MOVED here from tts.default_inworld_voice* on 2026-09-17 because a voiceId belongs to the service that issued it; a user file still holding the old names has them moved here by the ladder (config_version 2). THREE ESCAPE HATCHES, one per request this service takes: request_overrides (speaking a line), clone_request_overrides (making a voice), preview_request_overrides (auditioning one). Each merges into that request LAST and a null ERASES a key, top level only - so turning background-noise removal off is \"audioProcessingConfig\": null, not removeBackgroundNoise: false. Replacing displayName or tags in clone_request_overrides costs you a voice slot every session: the next start re-adopts our clone by name AND tag, and a renamed one is never found again. timeout_sec: how long one spoken line may take before it fails.",
+  "inworld": {
+    "api_key": "",
+    "endpoint": "https://api.inworld.ai/tts/v1/voice",
+    "api_base": "https://api.inworld.ai",
+    "model": "inworld-tts-2",
+    "default_voice": "Ashley",
+    "default_voice_male": "Edward",
+    "timeout_sec": 30,
+    "request_overrides": {},
+    "clone_request_overrides": {},
+    "preview_request_overrides": {}
+  },
+  "_comment_elevenlabs": "The OTHER voice service, selected with tts.backend: \"elevenlabs\". Its own block and its own api_key because it is its own account - switching services must never mean pasting one credential over another. SHIPPED EMPTY BUT PRESENT: the panel's key screen writes into keys that already exist and refuses to invent a section, so a block that is absent here is a key nobody can save. model decides two CAPABILITIES and not just quality: eleven_v4_turbo (the default, as SkyrimNet's) and eleven_v3 perform [laugh]-style audio tags and take 5,000 characters a request, eleven_multilingual_v2 performs none and takes 10,000, eleven_flash_v2_5 takes 40,000 - a tag an engine cannot perform is a word it says out loud. default_voice / default_voice_male are ElevenLabs voiceIds (opaque strings, not names) for bodies nobody has cloned. account_cap is the PLAN's custom-voice slots, read off the plan because the API reports entitlement nowhere; 0 means 'did not say' and the shared voices.account_cap answers instead. THREE ESCAPE HATCHES, one per request: request_overrides (speaking, JSON - voice_settings lives here), preview_request_overrides (auditioning, JSON), clone_request_overrides (making a voice). clone_request_overrides is NOT JSON: that endpoint takes FORM FIELDS, so a string rides verbatim, anything else is dumped into one part, and a null REMOVES the field rather than a JSON key - \"remove_background_noise\": null stops us sending it. Replacing name or labels costs a voice slot every session: the next start re-adopts our clone by name AND label, and a renamed one is bought again. timeout_sec: how long one spoken line may take before it fails. docs/design/tts-provider-abstraction.md S15.",
+  "_comment_http": "ANY SERVER SPEAKING THE OpenAI AUDIO API, selected with tts.backend: \"http\" - audio.cpp is what this was built against and deliberately not the only thing that fits. POST {api_base}/v1/audio/speech takes {model, input, voice} and answers WAV bytes; GET {api_base}/v1/models lists what is loaded and GET {api_base}/v1/audio/voices?model=<id> what it can speak with. model is REQUIRED and has no default, because guessing an id yields a 404 that reads like the server being down. api_key is optional and empty is normal - a local server takes none, so the setup page never demands one. voice_dir is the server's own reference folder as a path WE can write: set it and giving somebody a voice is a file write that is never re-sent, leave it empty and every request carries its reference inline (the server caps that at 5 MB). delivery_tags and max_text_chars are stated because the API cannot be asked: a tag the model cannot perform is a word it says out loud, and one it can perform is stripped before it arrives. clones is stated for the same reason and matters more. PROOF OF CONCEPT, not a supported mode: a fixed-voice server cannot give anyone their own voice, so V and every character speak in presets and nobody sounds like themselves - it works, it is tested, and it will not be extended. A FIXED-VOICE server (Kokoro, Piper) has its own voice list and refuses every other name, so set it false and nothing is adopted - V and the cast speak in default_voice / default_voice_male instead of in a name only we know, which the server answers with 'Voice not found' on every single line. A voice listing cannot settle this for us, because audio.cpp lists presets AND clones. crowd_voices / crowd_voices_male are that server's own voice ids, and they are what stops a crowded room being two voices: the pool is normally read off an account, a local server has no account, and /v1/audio/voices carries ids with no sex - so which of the two lists an id is in IS its sex. Picked as pool[sex][hash(npcId) % n], the same rule as the Inworld pool. Empty leaves the crowd on default_voice. docs/design/tts-provider-abstraction.md S16. timeout_sec: how long one spoken line may take before it fails; a GPU answers in seconds, the same model on CPU can take minutes.",
+  "http": {
+    "api_base": "http://127.0.0.1:8080",
+    "api_key": "",
+    "model": "",
+    "default_voice": "",
+    "default_voice_male": "",
+    "clones": true,
+    "crowd_voices": [],
+    "crowd_voices_male": [],
+    "voice_dir": "",
+    "delivery_tags": false,
+    "max_text_chars": 0,
+    "timeout_sec": 180,
+    "request_overrides": {}
+  },
+  "_comment_pocket": "POCKET TTS ON THIS PC, selected with tts.backend: \"pocket\" - SkyrimNet's engine running a local model that clones a voice from a few seconds of reference audio. No account, no key, no per-line cost; it uses the CPU. Its files (about 440 MB) download into data/models the first time it is chosen, and NPCs speak in subtitles until they are there. A person's voice is a reference WAV in data/voices/pocket/<key>.wav, written by the same clone step Inworld uses (voices.auto). default_voice / default_voice_male are KEYS, not provider ids: a WAV in that folder, else a vo_sources voice built from the game's own lines - which needs voices.vo_permission \"yes\". They ship as two crowd voices so the uncloned city does not sound like the cast. The model's own dials (language, FP32/INT8, temperature) are in data/stt/PocketTTS.yaml, which the engine writes. timeout_sec: how long one line may take before it is dropped. docs/design/tts-provider-abstraction.md S17.",
+  "pocket": {
+    "default_voice": "ritawheeler",
+    "default_voice_male": "sheriff",
+    "timeout_sec": 120
+  },
+  "elevenlabs": {
+    "api_key": "",
+    "api_base": "https://api.elevenlabs.io",
+    "model": "eleven_v4_turbo",
+    "default_voice": "",
+    "default_voice_male": "",
+    "account_cap": 0,
+    "timeout_sec": 30,
+    "request_overrides": {},
+    "clone_request_overrides": {},
+    "preview_request_overrides": {}
+  },
+  "_comment_stt": "V's MICROPHONE: hold the TalkMic key, speak, release. backend: \"none\" (off, the default) | \"cloud\" (any service speaking the OpenAI transcription API: POST {api_base}/audio/transcriptions) | \"local\" (SkyrimNet's engine, whisper on this PC: its DLLs ship in red4ext/plugins/nightcitynet/stt/; the model goes in data/models/ by hand until it ships; local_model picks data/models/ggml-<local_model>.bin, default small.en, which heard 94.6% of names). ON cloud, V's AUDIO LEAVES YOUR MACHINE for api_base. Default is OpenAI gpt-4o-transcribe ($0.006/min): measured 2026-09-26 with tools/stt_eval.py it heard 98.6% of Night City names with the prompt, gpt-4o-mini-transcribe ($0.003/min) 89.2%, at the same ~700 ms. Groq (api_base https://api.groq.com/openai/v1, model whisper-large-v3-turbo) honours the prompt too and is untested here. OpenRouter IGNORES the prompt (measured) and answered in 3 s median - do not use it for the microphone. api_key empty = llm.api_key, but ONLY when api_base and llm.api_url are the same host - a key is never sent to a service it was not issued by. language \"\" lets the service detect it. timeout_sec bounds one line on cloud; local has no network wait to bound. device is a recording device's name as the setup page lists it; \"\" (or one no longer plugged in) is the Windows default - pick and CHECK one on the setup page, which records from it and shows what came back. silence_rms: a clip quieter than this (RMS, 0..1) is treated as silence and never sent, because transcription models invent words ('Thank you.') on silence. Too high and quiet speech is dropped as 'Didn't catch that'; too low and room noise gets sent. The log prints every clip's rms ('[stt] ... at rms X'), and the setup page's check prints yours: set it between a silent check and your quietest line. Measured on one ReSpeaker: speech 0.043-0.203. duck_voices: while the mic key is held, NPC voices drop to duck_gain (0..1) so speakers do not leak our own TTS into the recording. Off by default: with headphones nothing leaks and the dip only cuts the NPC off. Turn it on if you play on speakers. docs/design/mic-input.md.",
+  "stt": {
+    "backend": "none",
+    "api_base": "https://api.openai.com/v1",
+    "api_key": "",
+    "model": "gpt-4o-transcribe",
+    "language": "en",
+    "timeout_sec": 30,
+    "device": "",
+    "silence_rms": 0.004,
+    "local_model": "small.en",
+    "duck_voices": false,
+    "duck_gain": 0.2
+  },
+  "_comment_memory": "recent_events: SHORT-TERM window, events always injected. consolidate_every: events before a memory-writing LLM call MID-conversation. consolidate_on_end_min: at a conversation END we distil whatever is pending instead of waiting for that quota (a short chat would otherwise store nothing until some later conversation tops it up); this is the floor below which the end pass is skipped, and 0 disables memory consolidation there. Experimental event observation has only events_enabled: periodic observation reuses the existing batch cadence, while conversation end remains its own event boundary. recall_*: LONG-TERM. A memory is only recalled if it is ABOUT what V said (min_relevance is a GATE, not a weight) - importance and recency then rank the candidates. forget_*_days: how long a VERBATIM line survives, in GAME days, and only after it has been distilled into a memory - relationship first (a familiar NPC or anyone closer forgets nothing, an acquaintance keeps 30 days), then kind of line (overheard beside them vs said to them). 0 keeps a tier forever. max_overheard_per_body caps the newest overheard lines held for a body V has never spoken to, which the day horizons cannot bound on their own. See docs/modules/memory.md.",
+  "_comment_facts": "facts_enabled: run the post-rollup fact extractor (a 3rd background LLM call on the background_model; watch '[memory] facts <id>: N -> ...' in the brain log). facts_graph_mirror: ALSO write extracted facts to the LadybugDB graph, which keeps set-valued facts (two siblings) that the SQLite table loses, and co-saves them. facts_read_graph: Facts() reads the graph instead of npc_facts -- flip to true only after the extraction log looks right, since it changes what NPCs know. See docs/design/fact-store.md.",
+  "memory": {
+    "conversation_tokens": 4000,
+    "rollup_tokens": 1000,
+    "summary_tokens": 400,
+    "recent_events": 12,
+    "consolidate_every": 12,
+    "consolidate_ambient_every": 60,
+    "consolidate_on_end_min": 2,
+    "disposition_enabled": true,
+    "familiarity_aware_at": 2,
+    "familiarity_acquaintance_at": 5,
+    "familiarity_familiar_at": 12,
+    "forget_overheard_days": 2,
+    "forget_spoken_days": 7,
+    "forget_acquaintance_days": 30,
+    "max_overheard_per_body": 16,
+    "recall_limit": 4,
+    "recall_floor": 0.15,
+    "min_relevance": 0.05,
+    "min_evidence": 9.0,
+    "weight_relevance": 1.0,
+    "weight_importance": 0.7,
+    "weight_recency": 0.4,
+    "recency_halflife_h": 72.0,
+    "witness_limit": 3,
+    "facts_enabled": true,
+    "facts_graph_mirror": true,
+    "facts_read_graph": false,
+    "events_enabled": true
+  },
+  "_comment_identity": "record_route: off | shadow | on. Who a body IS, for the characters who have a TweakDB Character record but no personal voiceTag and no authored profile -- Sandra Dorsett's class, whose voice is a shared open-world bank. Without it they key on anon_<eid>, session junk, so they are strangers every single time. cast.json maps 391 records to a person, and the route is consulted after every authored-profile probe and BEFORE a bare personal voiceTag: a profile is a person's claim, the cast is a derivation, and a tag is only a spelling -- `Theo` was Theo Price's tag and Aymeric Cassel's alias. SHADOW computes the answer, decides nothing, and reports it as `wouldBe=` on the [NCN][id] line wherever it disagrees -- use it to review the route before trusting it. ON since 2026-08-29, and verified: Sue Glover resolved through it (`via=record (cast)`), a body that was a stranger every previous session. The join is on the record's TweakDBID NUMBER, not its name -- the name needs a debug-name pool this build does not carry, so it is empty on every body. The risk is not symmetric: anon_ is harmless, but a WRONG record id writes into a real character's memory, facts, affect and voice at once -- sq011_patricia sat in the bake as Character.Nancy for months, which is what shadow mode exists to catch. docs/design/npc-identity-resolution.md S6.",
+  "identity": {
+    "record_route": "on"
+  },
+  "_comment_calendar": "The clock and the story date beside the minimap. Ours replaces the game's clock there, which cannot be reformatted: the engine rewrites it every minute. date_format: wd, d mon yyyy = Sat, 12 Jun 2077 | d mon yyyy = 12 Jun 2077 | mon d, yyyy = Jun 12, 2077 | dd.mm.yyyy = 12.06.2077 | mm/dd/yyyy = 06/12/2077 | yyyy-mm-dd = 2077-06-12. show_time false leaves only the date. hour_format: 24h = 23:14, 12h = 11:14 PM. Before the story date is known only the time shows, and with the time off the game's own clock stands in. A hidden minimap hides all of it. docs/design/npc-time-awareness.md S4f.",
+  "calendar": {
+    "date_format": "wd, d mon yyyy",
+    "_options_date_format": ["wd, d mon yyyy", "d mon yyyy", "mon d, yyyy", "dd.mm.yyyy", "mm/dd/yyyy", "yyyy-mm-dd"],
+    "show_time": true,
+    "hour_format": "24h",
+    "_options_hour_format": ["24h", "12h"]
+  },
+  "_comment_perception": "Two SENSES, two RANGES (they are not the same question). sight_range_m: how far an NPC is aware of who is around them -- the prompt's Nearby list, LOS-filtered -- applied LUA-SIDE as the proximity-scan radius. hearing_range_m: EARSHOT. Sound is omnidirectional and not occluded like sight, which is why hearing is a plain distance and much shorter than sight -- and that is why it is applied LUA-SIDE, off the pre-raycast body list, at the moment something is said (ctx.heard, ContextBuilder): native has no geometry, so all it could do was narrow a list the SIGHT rule had already narrowed, which deleted a listener standing behind a partition. ONE PLACE, ONE MOMENT. Native reads this key nowhere now -- it used to apply it again at prompt-build time to decide whose stored lines could still be shown, which deleted a departed speaker's half of an exchange while keeping V's half, so a witness was handed a question with no answer in it. Whether she heard it is settled when it happens; whether the speaker is still standing there is a different fact and does not unmake the memory. See docs/design/event-visibility.md S7. acquaintance_range_m: a THIRD question -- seeing someone is not being someone who knows their name. Two people in the same trade this close count as the same corner (two joytoys on one strip, two cops on one block) and use each other's names; the same trade across the district does not. Sharing a community entry (a camp, a bar's crew) beats it and ignores distance. Everyone else reads as what they LOOK like -- Panam walking through Jig-Jig is a woman in a jacket to the people working it. unattended_vehicle_range_m / _max: a FOURTH question -- what is PARKED around them. Not V's car (that line is separate and unconditional), but anybody's, standing still with nobody in or on it: an unattended bike at the kerb is a fact about the street, the same kind as the crowd count, and it survives the turn that mentions it. Moving traffic is never included -- it is gone by the next turn, so the sentence goes stale inside the reply that says it. SHORTER than sight on purpose: a vehicle worth mentioning is one you are standing beside, and at 25m on a Night City street this line is never empty, which reads as wallpaper. Range 0 switches it off. docs/design/nearby-vehicles.md",
+  "perception": {
+    "sight_range_m": 25,
+    "hearing_range_m": 6,
+    "acquaintance_range_m": 25,
+    "unattended_vehicle_range_m": 15,
+    "unattended_vehicle_max": 10
+  },
+  "_comment_intimacy": "HOW A PAIRED SCENE GOES. docs/design/intimacy-system.md. The RATES live in data/anim_library.json 'intimacy' -- they are facts about the animation set. Everything HERE is a tuning knob, read at runtime, so changing one never needs a DLL rebuild. time_to_peak_s is the constant the whole model is tuned by: seconds from 0 to climax at stim 1.0 and speed 1.0. max_dt_s is the one that is not a preference -- CET hands us the real frame delta, and across a loading screen that is seconds, so without the clamp one frame after a load delivers a whole scene's worth of arousal (in game: 'it climaxed the moment I came back'). end_on: first_climax | all_climax | manual. THE FACE: 'sex' and 'exertion' are real emotions in the shipped facial sets (data/facial/emotions/*.ncnemo), so nothing has to be authored. It is applied as the emotion FLOOR -- the mood underneath -- so a spoken line's own emotion still reads on top: somebody can be amused, or annoyed, while aroused. face_step is how far arousal must move before the face is redriven; these are not per-frame events. Intimacy OWNS the floor for the length of a scene and CLEARS it at the end, because the slot has no owner and no getter -- a story mood set before a scene is lost at the end of one, and the alternative is leaving a face weighted forever.",
+  "intimacy": {
+    "time_to_peak_s": 55,
+    "strokes_per_s": 1.4,
+    "global_mul": 1.0,
+    "decay": 0.02,
+    "decay_grace_s": 3,
+    "post_climax": 0.15,
+    "post_climax_max": 0.6,
+    "refractory_s": 20,
+    "refractory_mul": 0.25,
+    "foreplay_min": 0.25,
+    "foreplay_max": 0.45,
+    "afterglow_s": 10,
+    "max_scene_s": 100,
+    "end_on": "all_climax",
+    "auto_stop": true,
+    "max_dt_s": 0.5,
+    "face": true,
+    "face_emotion": "sex",
+    "climax_emotion": "",
+    "face_step": 0.05,
+    "face_hold_s": 2.5,
+    "eyes": true,
+    "eye_droop_max": 0.55,
+    "eye_roll_s": 1.5
+  },
+  "_comment_addressee": "WHO A LINE IS SPOKEN TO. docs/design/addressee-resolution.md. log_gate is SCAFFOLDING and asks nothing: at the end of EVERY reply it runs the gate that would decide whether a second, cheap LLM call is worth making, and writes one line to nightcitynet-brain.log naming the rung that reply reached -- '[addressee] tagged|no-roster|closed|OPEN for <name> -- <detail>'. tagged = the model wrote a [TO:] and nothing was dropped; no-roster = nobody nearby (a phone turn carries none); closed = people here, none named in what was said; OPEN = a second call would have been worth making. Nothing else changes -- no call, no event, no behaviour. It exists to check ONE number in a played session: OPEN over ALL FOUR is 5.0% (35 of 699) when measured by replaying the trace, and a figure taken off logged turns is not a figure taken off play -- which is why every rung is logged and not just the last two. Turn it on, play, `grep -c` the four verdicts, turn it off. classifier: MAKE THE SECOND CALL. When a reply carried no [TO:] and the gate opens, ask a cheap model who it was spoken to; if it names somebody standing there, that person's head is turned to and they answer. ON by default. It is the only setting here that can make an NPC speak who was not going to, and it spends tokens on ~1 turn in 20. The call is SPAWNED: `done` never waits for it, and the answer arrives as an `addressee` event keyed on the person rather than the turn, because the turn row is gone by then. Model: llm.addressee_model (empty falls back to background_model); cap: llm.token_caps.addressee. Measured 42/42 on tools/next_speaker_eval.py's 14 scenes -- but that is a hand-written key, so watch the log before trusting it in play.",
+  "addressee": {
+    "log_gate": true,
+    "classifier": true
+  },
+  "_comment_choice_pick": "V TALKING THROUGH A VANILLA DIALOGUE MENU -- which choice V said, and none when V said something of their own. docs/design/voice-picks-vanilla-choice.md §3. Stage 1 takes a row when word_floor of its words were said (1.0: all of them, since one word swapped is another line), said_floor of V's words are in it, and no other row is within word_margin. Anything else goes to Jev, then the chat model, shown scene_lines lines of the scene. There is no similarity stage: MiniLM scored near misses above paraphrases. test_choice_pick reads these numbers. enabled false: the talk keys do over a vanilla menu what they did before. Applies on change; one of the panel's FEATURES.",
+  "choice_pick": {
+    "enabled": true,
+    "word_floor": 1.0,
+    "said_floor": 0.8,
+    "word_margin": 0.3,
+    "scene_lines": 4
+  },
+  "_comment_gm": "THE GAME MASTER -- should anybody act unpoked, and who. docs/design/game-master.md. ON by default. It is the one feature that can annoy a player without ever erroring: set enabled false to silence it. EVERY DURATION NAMES ITS CLOCK, because the two are not interchangeable and the mistake is invisible once made: *_real_sec is the player's patience (a sleep must not fake a lull), *_game_sec is a world fact (standing in a bar for an hour). interval_real_sec is what paces the model call; the Lua side polls at a fixed 1 Hz and asks. max_calls_per_hour is a CEILING, not a pacer -- hitting it is a logged refusal, because a GM that has quietly gone mute must not be indistinguishable from one with nothing to say.",
+  "gm": {
+    "enabled": true,
+    "interval_real_sec": 20,
+    "max_calls_per_hour": 200,
+    "cooldown_real_sec": 300,
+    "refused_cooldown_real_sec": 1800,
+    "_comment_in_flight_hold_real_sec": "WHAT A DISPATCH COSTS BEFORE A WORD IS SAID. cooldown_real_sec is payment for having SPOKEN and is charged when the first line actually comes out; this is only the brake that stops the loop commissioning the same speaker twice while the first attempt is still running. They used to be the same number, charged at the decision -- so a turn that produced silence (slow, cancelled, superseded) bought the full 300s. Measured 2026-08-04: one such turn suppressed an NPC for three minutes and cost them their reaction to what V was doing in front of them. Raise it if you see a speaker double-commissioned; lowering it below a turn's time-to-first-word re-opens that door.",
+    "in_flight_hold_real_sec": 30,
+    "global_cooldown_real_sec": 120,
+    "idle_game_sec": 3600,
+    "max_candidates": 8,
+    "scene_lines": 6,
+    "scene_max_age_sec": 900,
+    "max_summaries": 4
+  },
+  "_comment_spacing": "HOW CLOSE A FOLLOWER STANDS, picked from where V is and what V is doing rather than one global number. distance = the standoff in metres; tolerance = the dead zone around it (the engine takes it as deadZoneRadius, so they stop re-closing between distance-tolerance and distance+tolerance); movement = walk|run|sprint; warp_behind = where the catch-up teleport puts them (defaults to distance+1 so a rescue can never land them closer than they were told to hold); allow_warp = may we relocate them at all; beside = may a stroll put them at V's shoulder instead of behind (move_beside below). PLACE picks the base profile (home / interior_small / interior / outdoor), LOCOMOTION and CROWD modify it, COMBAT overrides it outright. small_room_m2 is the region floor area below which an interior counts as cramped; crowd_dense is how many visible bodies make a room a crowd. In a cramped place locomotion is IGNORED -- a follow distance wider than the room puts them through a wall. There is deliberately NO sprint profile: an NPC cannot match V's sprint (measured -- they fall 5m further behind every 2s while already sprinting flat out), so a wider distance during a sprint is a number nobody can act on; sprinting inherits the place and the catch-up teleport is what handles it. settle_seconds is the floor between two sends: a player moves erratically and every command resets the follower's path, so sending on every twitch means they never finish one. Resolved on an engine EDGE (PlayerPuppet's own locomotion/combat callbacks), not on a timer.",
+  "spacing": {
+    "small_room_m2": 40.0,
+    "crowd_dense": 8,
+    "settle_seconds": 2.0,
+    "home": {
+      "distance": 1.8,
+      "tolerance": 0.1,
+      "movement": "walk"
+    },
+    "interior_small": {
+      "distance": 1.8,
+      "tolerance": 0.1,
+      "movement": "walk"
+    },
+    "interior": {
+      "distance": 2.5,
+      "tolerance": 1.0,
+      "movement": "run",
+      "beside": true
+    },
+    "outdoor": {
+      "distance": 3.5,
+      "tolerance": 1.5,
+      "movement": "run",
+      "beside": true
+    },
+    "outdoor_still": {
+      "distance": 2.5,
+      "tolerance": 1.0,
+      "movement": "run",
+      "beside": true
+    },
+    "crowd": {
+      "distance": 1.5,
+      "tolerance": 0.6,
+      "movement": "walk"
+    },
+    "combat": {
+      "distance": 4.0,
+      "tolerance": 1.5,
+      "movement": "run",
+      "allow_warp": false
+    },
+    "stealth": {
+      "distance": 2.0,
+      "tolerance": 0.8,
+      "movement": "walk",
+      "allow_warp": false,
+      "beside": true
+    }
+  },
+  "_comment_move_beside": "A follower at V's shoulder while V moves, at any speed, aimed where V is going (docs/design/move-beside.md). On above `in_speed` m/s (crouched `in_speed_crouched`) held `in_hold_s`; handed back to the follow command only when V settles (below `out_speed` for `out_hold_s`), she is a floor off V (`floor_gap` m), or stuck (under `measure_min_mps` for `stuck_s` with her slot over `stuck_m` away) -- never on V's speed or climb. Two points: the slot, level with V and straight out to her side at her own sideways distance (`keep_min_m`-`keep_max_m`, else the profile distance, never under `floor_m`), and the goal, the slot carried V's speed x `lead_s` (at least `goal_min_m`) along V's travel. She walks on ONE move order: its destination is moved to the goal every tick; a new order (without the start animation) goes out only on a gait change, a refused steer, or when she has stood `stall_s` under hers (it ended or was taken); a lost or stalled one never sooner than `resend_min_s` after the last. Two gaits, walk and sprint -- a move order's run is a walk out of combat: walk up to `walk_top_mps` of V's speed (behind, the pace's below once her fastest walk cannot gain `walk_gain_mps` on V or she is over `sprint_behind_m` back), sprint above; up at once, down only once it has been `gait_hyst_mps` under the top for `gait_hold_s`; never off her own speed. Her clock: wanted = V's speed + her distance behind the slot along V's travel / `catch_up_s` (within -`corr_down_frac` x V's speed and +`corr_up_mps`), over the gait's speed (`walk_mps`/`crouched_mps`/`sprint_mps`) x her stride for that gait, read off her speed at the clock in force (over `trim_tau_s`, from `trim_after_s` after a send, within `trim_min`-`trim_max`), within `scale_min`-`scale_max`, eased over `scale_tau_s` at most `scale_up_per_s` up and `scale_down_per_s` down. Behind (`behind_on_m` along, off under `behind_off_m`) the slot's heading catches up faster. Her own measured speed (`measure_tau_s`, a step over `jump_mps` dropped as a teleport) tells a stall and her stride; it never picks her gait.",
+  "move_beside": {
+    "in_speed": 0.6,
+    "in_speed_crouched": 0.4,
+    "in_hold_s": 0.5,
+    "out_speed": 0.3,
+    "out_hold_s": 1.0,
+    "floor_gap": 2.5,
+    "stuck_s": 3.0,
+    "stuck_m": 3.0,
+    "heading_min_speed": 0.35,
+    "heading_tau_s": 0.35,
+    "heading_keep_s": 2.5,
+    "spot_tau_in_place_s": 3.3,
+    "spot_tau_catch_up_s": 0.5,
+    "floor_m": 0.8,
+    "keep_min_m": 1.2,
+    "keep_max_m": 5.0,
+    "lead_s": 1.5,
+    "goal_min_m": 2.0,
+    "arrive_m": 0.35,
+    "swap_gain_m": 0.6,
+    "behind_on_m": 3.0,
+    "behind_off_m": 1.0,
+    "catch_up_s": 2.5,
+    "corr_up_mps": 2.0,
+    "corr_down_frac": 0.15,
+    "trim_tau_s": 3.0,
+    "trim_after_s": 1.5,
+    "trim_min": 0.6,
+    "trim_max": 1.6,
+    "scale_min": 0.45,
+    "scale_max": 2.0,
+    "scale_tau_s": 0.25,
+    "scale_up_per_s": 0.8,
+    "scale_down_per_s": 1.6,
+    "scale_deadband": 0.03,
+    "walk_top_mps": 2.7,
+    "gait_hyst_mps": 0.4,
+    "gait_hold_s": 1.5,
+    "walk_gain_mps": 0.5,
+    "sprint_behind_m": 8.0,
+    "walk_mps": 1.73,
+    "crouched_mps": 1.38,
+    "sprint_mps": 4.8,
+    "measure_tau_s": 0.5,
+    "measure_min_mps": 0.3,
+    "jump_mps": 12.0,
+    "stall_s": 2.0,
+    "resend_min_s": 1.0
+  },
+  "_comment_stance": "Conversation-owned follower positions, held by the DLL's tick:stance (docs/design/stance-native.md). ON by default. A follower in the conversation stands on a slot `distance` m from V while V stays within `leave_m` of where the holds were taken; V walking past that lets them go and the follow resumes. V shuffling or turning in place does not. `silence` is how long a group lasts with no caption, no NPC exchange, no chat box open and no turn generating. `deadband`: a held body this far off its slot gets one correction. `range`: a member farther than this is not in the circle.",
+  "stance": {
+    "enabled": true,
+    "distance": 1.8,
+    "deadband": 0.5,
+    "silence": 8.0,
+    "range": 6.0,
+    "leave_m": 1.5
+  },
+  "_comment_down": "A COMPANION WHO GOES DOWN STAYS DOWN -- the body is kept, the roster row is kept, and nothing rebuilds them while they lie there (docs/design/companion-downed.md). auto_recover stands them up again once V is out of combat and they have been down recover_after_s REAL seconds. ON by default, and meant to be turned OFF once healing is something the player does deliberately. IT ONLY REACHES THE DOWNS THE GAME HANDS OUT -- a plain `Defeated` or `Unconscious`, which never expire. The panel's Down button applies `DefeatedWithRecover`, the one whose removal the engine knows how to animate, and that one ends on the ENGINE's clock (~40s) whatever auto_recover or recover_after_s say. So turning this off makes `Get up` the only way back for a companion the game floored, and changes nothing about a body you put down yourself. stop_ragdoll takes the body OUT of ragdoll on the way up: going down toggles the ragdoll on (NPCPuppet.swift:3248) and OnResurrected never toggles it back, so without it the body lies where physics left it while the engine reports it active and taking commands. Turn it off to test whether that step is what stops a follower following afterwards. crowd_permadeath: a PROMOTED follower (a crowd body V kept) can die for good -- off, they are unkillable while following; on, a death removes them and nothing brings them back. Story NPCs never die either way (docs/design/kept-with-v.md §6).",
+  "down": {
+    "auto_recover": true,
+    "recover_after_s": 15.0,
+    "stop_ragdoll": true,
+    "crowd_permadeath": false
+  },
+  "_comment_wait": "A COMPANION TOLD TO WAIT stays with V until a deadline, then gives up and goes back to their routine. timeout_hours is in GAME hours, so sleeping or skipping time counts. A deadline the NPC says in dialogue ('I'll wait an hour') wins over it. forever: a wait with no spoken deadline never runs out. docs/design/kept-with-v.md §4.",
+  "wait": {
+    "timeout_hours": 2.0,
+    "forever": false
+  },
+  "_comment_latency": "worker_threads: how many turns may GENERATE at once (clamped 1-8). A worker holds a turn for its whole life - the LLM stream, then a synthesis round-trip per sentence - so this, not audio.max_parallel_voices, decides whether two NPCs can answer simultaneously. At 2 a third conversation waited for one of the first two to finish speaking. Each one in flight is a live LLM request and a TTS bill; 1 = strictly serial. persona_wait_ms: how long the first reply to a stranger waits for their persona sheet, still being written, before answering from the default one (logged as '[persona] ... waited N ms at send'). 0 never waits; the sheet is used from the next reply once it lands. Lower it when your LLM writes sheets slower than this.",
+  "latency": {
+    "sentence_min_chars": 12,
+    "worker_threads": 8,
+    "persona_wait_ms": 8000
+  },
+  "_comment_dialogue_filters": "dialogue_dedup_window: seconds to suppress an identical repeated line (kills repeating ads/barks; 0 disables). dialogue_blacklist: comma-separated speaker names to drop from LLM context (case-insensitive substring), e.g. 'Announcer, Advertisement, Radio'. Read the [NCN][dlg] console prints to find the speaker names to add.",
+  "_comment_conversation": "WHEN A CONVERSATION IS OVER. Ending one records the interaction (the familiarity count) and flushes the background work -- memory + fact consolidation and the diary rollup -- which otherwise waits for a next turn that may never come. follower_idle_seconds: a companion never walks away, so silence is her only ending. leave_metres: a bystander ends by the two of you drifting apart. sms_idle_seconds: 0 = off, and off is right -- the thread pane's close hook is the real signal, so a timer here can only fire early while V sits reading. end_on_time_skip: sleeping or waiting is hours passing, and nothing survives it.",
+  "conversation": {
+    "follower_idle_seconds": 60,
+    "leave_metres": 12,
+    "sms_idle_seconds": 0,
+    "end_on_time_skip": true,
+    "_comment_npc_reply_max_beats": "A BACKSTOP, NOT THE DESIGN. When an NPC's line is addressed to another NPC, that NPC answers (cet/turn/Reply.lua) -- and their reply is aimed back, which is the same edge that started it, so the trigger regenerates itself and needs a bound. Reaching this logs 'backstop N/N', which is a bug report about the real stopping rule, not the system working.",
+    "npc_reply_max_beats": 5,
+    "_comment_refuse_non_human": "A drone, a mech, an android or an animal never holds a turn: V gets 'A drone doesn't talk.', the game master cannot make it speak, an NPC cannot get a reply from it -- unless somebody wrote it a character file in data/characters. It stays perceived: counted, described and named like any other body. The type is the record's CharacterType, and a record the game cannot type is left alone. false = off. turn/Gates.lua CannotAnswerBlocks; docs/design/non-human-talk.md.",
+    "refuse_non_human": true
+  },
+  "ui": {
+    "_comment_subtitle_seconds": "REMOVED 2026-08-05, because it never did anything. init.lua read ui.subtitle_seconds into a local, printed 'subtitle_seconds = 7' as though it had taken effect, and no code ever used the value -- so the panel offered a knob that reported success and changed nothing. Kept as a comment rather than silently deleted: the INTENT is worth having, it just needs a decision first. The reading-time hold is 1.5s + words/2.5, clamped to [3, 14] for speech and [1.2, 4] for narration, so this number could mean the ceiling, the floor, or a final linger on the LAST line of a reply, and each reads differently in play. To bring it back: pick one, wire it in turn/Subtitles.lua where those clamps are named constants, add the key here, and cet/tests/test_subtitles.lua will show you what moved.",
+    "show_narration": true,
+    "_comment_subtitle_player_input": "Echo V's submitted typed input and mic transcript onto the centre-screen HUD. Off by default because typed text was already visible in the input box. Live-switchable from the debug menu's Talk > Subtitles section.",
+    "subtitle_player_input": false,
+    "_comment_inventory_screen": "The NPC inventory screen behind the choice hub's Gear leaf (docs/design/npc-equipment-panel.md). false = the leaf is not offered and the hub's own Inventory / Give weapon tree stands in.",
+    "inventory_screen": true,
+    "input_x": 0,
+    "input_y": 350,
+    "_comment_input_w": "The chat box's size in px. input_x/input_y are its offset from screen centre (+y down), clamped to 960/540. All four are tuned live from the debug menu's Internals > Input box layout, which saves them here on release.",
+    "input_w": 770,
+    "input_h": 88,
+    "_comment_input_pause": "true = the world stops while the chat box is open: time dilation 0, as the game's own tutorial popups, plus the clock (TimeSystem.SetPausedState, AMM's Pause Time Progression). false = the world stays live behind the box, so you can watch who you are talking to.",
+    "input_pause": false,
+    "money_card_x": 80,
+    "money_card_y": 0,
+    "_comment_transfer_bar_seconds": "How long the game's own HUD progress bar runs for a money transfer, in seconds. The bar IS the transfer: the eddies move when it completes, and a transfer interrupted part-way pays nothing (npc/Actions.lua, phone/ProgressBar.lua). Applies to every direction V's own wallet is in -- an NPC's request that V approved, an NPC paying V, and the debug menu's direct gives. Only an NPC-to-NPC transfer settles at once, and so does any transfer that cannot get the bar (a quickhack upload owns it, or the HUD is down): losing the animation must never lose the transaction. Tune it live from the debug menu's Dev panel, 'HUD transfer bar' -- this key is only the value it boots with.",
+    "transfer_bar_seconds": 2.5,
+    "dialogue_turns": 15,
+    "scene_suppress_tier": 3,
+    "follow_enabled": true,
+    "_comment_johnny_appears_when_named": "Opening a line with Johnny's name (\"Johnny, ...\", \"hey Johnny\") brings him when he is not there, once Playing for Time is over. false = his name reaches him only while he is already standing there; the TalkJohnny and TalkJohnnyMic keys still bring him. The debug window's Johnny tab writes this. docs/design/johnny-conjure.md",
+    "johnny_appears_when_named": true,
+    "_comment_elevator_ride": "Followers ride the lift with V instead of being left on the floor it departed from. The engine carries a MOUNTED body on a moving platform and carries nothing that merely stands on one, so a rider is mounted to the lift entity for the length of the visit -- the same thing CDPR's own questElevator_ManageNPCAttachment does 47 times across 23 scenes. ON by default since 2026-09-14. It shipped OFF because the mount rests on one call (IMountingFacility.Mount with an empty slot) that no script in the game makes, so it was unproven until it had run in a real cabin. It has -- set this false to turn it off. Switchable live from the debug menu's NPC control panel, which is also where the construct probe lives. docs/design/npc-elevator-ride.md",
+    "elevator_ride": true,
+    "dialogue_dedup_window": 90,
+    "dialogue_blacklist": "ad_",
+    "bark_mute_conversation": true,
+    "bark_mute_carried": true,
+    "bark_mute_bystanders": true,
+    "bark_census": false,
+    "log_trace": true,
+    "log_trace_console": false
+  },
+  "_comment_barks": "THEIR OWN VANILLA ONE-LINERS. Two different noises: a crowd NPC restarts a greeting every ~7.5s at anyone standing in front of them, and pressing F at one plays a brush-off ('what do you want?'). We stop both at the source -- no audio, no subtitle, nothing captured into the LLM context -- by overriding the greeting loop's own function, setting the game's own stim-block flag, and taking away the vanilla Talk interaction. TWO TIERS, two lifetimes. bark_mute_conversation: the person V is talking to, from the first turn until the conversation ends. bark_mute_carried: any durable companion, always -- they have our name and voice, so a vanilla 'hey' out of that body is the wrong person speaking. NOTE: while muted, that NPC has no vanilla Talk prompt -- our own hotkey is how you speak to them. bark_mute_bystanders: widen the first tier to everyone standing near a live conversation -- on by default. Two flags are written on the body and both die with it; a 600s expiry backs up the release. bark_census logs every reaction to the brain log (data/nightcitynet-brain.log). docs/research/crowd-bark-suppression.md",
+  "_comment_log": "LOGGING, and it is TWO blocks because the two sides apply differently. HERE: level = the floor for the NATIVE log (data/nightcitynet-brain.log), info|warn|error -- info logs everything, which is right by default because the last line before an uncatchable CTD is the evidence. tags = the SECOND axis, because the floor cannot answer 'I am reading this log for one thing': everything the brain says routinely is Info, so raising the floor deletes the log rather than quietening it. It filters on the '[tag]' prefix the lines already carry -- 'all' (default), 'none'/'off', or an allow-list like 'facial,voice' ('db' takes all five stores at once). Only Info is filtered and an UNTAGGED line never is, so this can hide neither a failure nor the startup spine that says why a load died. `perf` is OPT-IN and is NOT part of 'all': it is measurement rather than events, so tags='perf' is the performance flag on its own and 'all,perf' is everything plus it. UNDER ui (a Lua reload, not a DLL one): log_trace writes the file-only diagnostic lines to data/nightcitynet-lua.log at all; log_trace_console ALSO puts them back in the CET console, for when you are hunting one specific thing and want it on screen. Neither touches print() -- news always goes to both.",
+  "log": {
+    "level": "info",
+    "tags": "all"
+  },
+  "_comment_trace": "One JSON line per COMPLETED turn -> data/turns.jsonl: the structured inputs (profile, ctx, memory block, history, what was recalled), the EXACT rendered prompt, the reply, and the timings. This is the eval corpus -- tools/turns.py reads it, and `turns.py export` turns real play into eval cases, so the harnesses stop being limited to situations somebody thought to hand-author. Written AFTER the reply is delivered, so it costs the player nothing. Local file, nothing uploads it. The live file rotates at max_mb and keep generations survive behind it (turns.jsonl.1 .. .3, oldest is the highest number), so the corpus is the last keep+1 files -- 4 x 50 MB = 200 MB worst case. enabled defaults to TRUE when the block is absent; tools/turns.py reads every generation as one stream.",
+  "_comment_trace_speech": "ONE ROW PER SPOKEN LINE -> data/speech.jsonl: the phone timeline with ABSOLUTE timing, the voice, the clip on disk, and what playback made of it (the voiced span, which exists nowhere else). Read it with python tools/speech.py. ON by default. `enabled` writes one row per TURN, this writes TWO PER SENTENCE. It shares max_mb/keep - one rotation policy - but rotation is PER FILE, so with it on the worst-case disk is 400 MB at the defaults. docs/design/speech-trace.md",
+  "trace": {
+    "enabled": true,
+    "max_mb": 50,
+    "keep": 3,
+    "speech": true
+  },
+  "_comment_audio_sfx": "BODY SOUNDS during intimate scenes, separate from speech. WE SHIP NO AUDIO: sfx_pack_roots points at a sound pack you already have on disk (OSSO is the one the adapters in data/sfx_packs/ are written for), and EMPTY MEANS LOOK BESIDE US: any sibling mod folder carrying its own ncn_sfx_pack.json is found automatically, which is how a pack ships without anyone editing a path. Set a root here only for a pack kept somewhere else. Finding no pack at all is silent and not a fault -- we ship no audio -- but note that finding one DOES turn the contact measuring on. A list because a pack may live in the game folder or under a mod manager; a bare string works too. Loaded and warmed once at startup on a worker thread, so it costs no frame. sfx_volume is its own fader and deliberately NOT audio.volume -- that one sits at 2.5 to lift a quiet TTS source, and a recorded pack riding it would sit ~8 dB over speech. It also turns moans and climaxes, which audio.volume does not reach at all. Both are levelled first to one reference, with a take's peak kept under -1 dBFS, so sfx_volume is the one knob that should need turning. There is deliberately NO wet/impact threshold key: one global number meant one cue won at every pace, which is half of why the first version sounded like noise. That choice is authored per act as min_ms/max_ms bands in data/sfx_acts.json instead. docs/design/intimacy-sound.md §5.3.3.",
+  "audio": {
+    "volume": 2.5,
+    "min_distance": 2.0,
+    "max_distance": 40.0,
+    "rolloff": 1.0,
+    "sfx_volume": 1.0,
+    "sfx_pack_roots": [],
+    "max_parallel_voices": 8
+  },
+  "_comment_web": "The browser debug panel: an HTTP server on its own thread inside the DLL, serving web/ at http://127.0.0.1:<port>/. Open it on a second monitor or a phone instead of alt-tabbing to the CET overlay -- and unlike the ImGui menu it keeps working during cutscenes and load screens, because it never touches the render thread. port: 8477 avoids SkyrimNet's 8080, which is already taken on this machine. bind: loopback means nothing off this PC can reach it; set '0.0.0.0' to reach a phone on the LAN, and then a token is MANDATORY -- the server REFUSES to start on a non-loopback bind with an empty token, because this serves prompts, memory and (redacted) config to whatever can open the port. token is preserved across deploys by the same rule that keeps the api_keys. static_dir: relative -> data/web (deployed); an ABSOLUTE path is used verbatim, which is how you point it at the repo's web/ folder and edit the page with F5 instead of a redeploy. wiki_dir: the player wiki's pages, shown at /wiki/, by the same rule -- relative -> data/wiki (deployed), absolute -> verbatim, so pointing it at the repo's data\\wiki shows an edited page on F5 (docs/design/doc-wiki.md). Design: docs/design/web-debug-menu.md.",
+  "web": {
+    "enabled": true,
+    "bind": "127.0.0.1",
+    "port": 8477,
+    "token": "",
+    "static_dir": "web",
+    "wiki_dir": "wiki"
+  },
+  "_comment_tutorial": "The panel's setup wizard (web/views/tutorial.js, inside SETUP): only the player's answers, never whether a step is done -- that is read off the live settings each time. done: the wizard was finished or closed, so the panel opens normally; set false to see it at the next panel load. step: the furthest step reached, 7 once the last page was answered. adult_ok: the age question, \"\" = not asked yet; \"no\" also keeps content.adult_content off. input: how the player talks to NPCs, typing (type), the microphone (mic) or both. menu_hint: show the \"to configure NightCityNet visit the panel\" box from game start, in the menu and in game, until its DON'T SHOW THIS AGAIN tick box is ticked, which sets it false, and it is the only key here the game reads (at load). docs/design/first-run-tutorial.md.",
+  "tutorial": {
+    "done": false,
+    "step": 0,
+    "adult_ok": "",
+    "_options_adult_ok": ["", "yes", "no"],
+    "input": "",
+    "_options_input": ["", "type", "mic", "both"],
+    "menu_hint": true
+  },
+  "_comment_telemetry": "Anonymous, aggregate signal from NightCityNet players who chose to share it, sent through SkyrimNet's engine (docs/design/telemetry.md; not wired yet, so nothing is sent). enabled: the once-per-launch ping (build, hardware, is there a newer version). metrics_enabled: per-minute totals for the AI, voice and microphone, never a prompt, a line or a path. consent: the player's answer on the setup's Settings page, \"\" = not asked yet; only that page can write it (POST /api/telemetry/consent), and it sets metrics_enabled with it; the settings tab can write neither.",
+  "telemetry": {
+    "enabled": true,
+    "metrics_enabled": false,
+    "consent": "",
+    "_options_consent": ["", "yes", "no"]
+  },
+  "_comment_redfs": "Reading the player's own .archive depot at runtime (the RedFS buttons in the debug panel's Probes section). A .mesh does not carry its own path -- the game holds a 64-bit FNV1a hash and the string is gone -- so hash->name is a dictionary lookup. RedFS fills that dictionary two ways: from the CR2W import tables of every file it reads (free, whole-depot, and the only source that knows a path a mod invented), or from a path list on disk (path_list). DISABLED ON PURPOSE, and it stays that way: the only list that works is WolvenKit's usedhashes.kark, which ships as an embedded assembly resource -- not loose on disk in an installed WolvenKit -- so pointing at it means depending on a WolvenKit SOURCE CHECKOUT that no user has. Measured 2026-08-19 offline against the real depot: import learning alone builds 619,976 paths and names 47 of 60 vanilla body meshes; the 13 misses are meshes no .app or .ent references, which is to say meshes nobody wears. (An older note here said 10 of 77 -- that was measured under a build that taught imports only inside the archive filter, fixed since, and it also claimed RedFS 'cannot name a body REPLACER'. It can, WITH a list: a replacer sits at a vanilla path, so it carries the vanilla hash and the list names it. Import learning alone cannot, which is what that claim was really about.) Empty = the load is skipped and the scan reports bare hashes for what it cannot name. Relative paths resolve under data\\, absolute are used verbatim. Read ONCE, lazily, on the first RedFS button press, never during a turn.",
+  "_comment_redfs_build_cache": "build_cache_on_boot reads every archive the path cache has not read yet, on the depot's own worker, as soon as the mount is up -- which is what fills the hash->name cache described above. It used to happen ONLY inside the debug panel's body scan, so a fresh install answered with bare hashes until somebody pressed a button they had no reason to press, and an archive a newly installed mod added stayed unnamed forever. Costs nothing on a warm cache: with every archive already marked it returns before reading a file. Costs MINUTES of background disk on a cold one (a fresh install, or after adding mods), and the log says so while it runs. Saves its progress every 60 seconds, so being killed mid-run costs a minute of re-reading rather than the whole thing. Never blocks the game thread and never delays the depot: the mount publishes first, so voice lines and mesh reads are live while this is still going. Its log is its own file, data/nightcitynet-redfs.log. Set false to go back to filling the cache only when a body scan runs.",
+  "redfs": {
+    "path_list": "",
+    "build_cache_on_boot": true
+  },
+  "_comment_voices": "Managing the CLONED VOICES themselves, from the panel's Voices tab. Our clones are read off the account at startup and filed by their names and tags: `cyberpunk` is the cast (never evicted) and `ncn-dynamic` a bounded LRU of clones made on demand while playing; a voice you attach by hand is kept in data/voice_choices.json. samples_dir is needed for exactly ONE operation, the Voices tab's clone from WAV files; the game's own clones (voices.auto, V's, the NPC tab's) read the game's lines directly and never need it. Listing, attaching a voice that is already on the account, previewing, promoting and deleting all work without it, because the Inworld account already knows what has been cloned. It is EMPTY by default on purpose: the samples are 191 files of the game's own extracted VO, personal use only, and they must never be copied into the deployed mod (deploy.ps1 does not touch them). To use that clone, set it to an ABSOLUTE path pointing at wherever your extraction output already lives, e.g. <drive>:\\cp2077\\voices_v2\\wav -- it is used verbatim, nothing is copied, and the DLL reads the file only when you press clone. dynamic_cap is the pool ceiling; reaching it deletes the least-recently-used clone. account_cap is what we BELIEVE the whole account holds -- Inworld's API reports no quota, so free slots are only ever this number minus the clones the listing returned (stock voices are Inworld's and cost nothing). Read it off YOUR PLAN, not the API: Inworld's BASIC plan states 100 custom voices, and anything else cloned on the same account counts against the same number. Do NOT set this above the plan: a cap that is too high reports headroom that does not exist and the clone then fails mid-turn, on an NPC who is waiting to speak. remote_writes false makes the whole API read-only -- browse and inspect, never clone or delete -- which is what you want on a panel bound to the LAN, since a clone spends a real API call and a slot on your account. The delete guards (never a stock voice, never a *_en_us Skyrim voice, never the cast without force) are in the code, not here. Design: docs/design/voice-management-api.md. wem_decoder picks how one of the GAME's .wem lines becomes audio: \"in-process\" (default -- decoded inside NightCityNet.dll, no vgmstream install needed at all) or \"spawn\" (the old vgmstream-cli path, which then requires vgmstream_exe). The default is not about the ~28 ms: under Mod Organizer, usvfs hooks CreateProcessW inside the game and launches its own usvfs_proxy for every child we start, which puts TWO console windows on screen per decoded clip -- they belong to usvfs_proxy, not to our child, so no flag we pass can hide them. Nothing is spawned in-process, so there is nothing to hook. Set it to \"spawn\" to go back. clone_wait_ms: how long a reply waits for an NPC's voice to finish cloning before it speaks in a stock voice; 0 never waits.",
+  "_comment_voices_auto": "CLONING A VOICE WITHOUT BEING ASKED, and what plays while it happens. Everything below needs voices.vo_permission \"yes\" first: without it nobody is cloned and no clone speaks. auto: the first time V speaks to a NAMED cast member with no cloned voice, clone one from the game's own VO lines and HOLD the reply until it is ready, so their first word is in their own voice. ON by default: a clone belongs to the account that made it, so on anybody else's key this is how the cast gets theirs -- each clone is a real API call and one custom-voice slot on YOUR Inworld account. Set false and no cast member is cloned: they then speak with the clones already on your account, a voice attached by hand, or the stock pool below. V's own voice is not gated here -- tts.player_voice is its switch, and V is cloned from their own lines the first time V speaks. clone_wait_ms is a DEADLINE, not a budget: a clone measured 6.4-10.8 s on two runs of the SAME request, so past this the turn speaks in the pooled stock voice, the clone keeps running, and the NEXT turn is theirs. (A pre-warm on approach, which would hide the wait entirely, is designed and NOT built -- there is no key for it because there is nothing behind one.) The CROWD speaks from the stock pool: Inworld's own voices, which cost NO slot, read from your account's listing once at startup and picked as pool[sex][hash(npcId) % n] -- keyed on npcId and never on voiceTag, because a crowd voiceTag is an appearance prefix shared by many bodies and pooling by it would give four people in one room one voice. There is no key for it: until the listing lands, or if it fails, the crowd speaks in the service's own default_voice / default_voice_male. Design: docs/design/dynamic-voice-pool.md",
+  "_comment_voices_vo_permission": "vo_permission: the player's answer to 'do you have permission to use the game's own voice lines', asked on the setup's Settings page. \"yes\" = the cast and V are cloned from the game's VO (voices.auto and tts.player_voice then decide when). \"no\" or \"\" (not asked yet) = NO cloned voice speaks, including clones already on your account: every NPC speaks from the voice service's stock pool and V in its default_voice / default_voice_male, and nothing is cloned, not even from the panel. Only the Settings page and the Voices tab can write it (POST /api/voices/vo-permission); the settings tab cannot. Design: docs/design/vo-permission.md",
+  "voices": {
+    "vo_permission": "",
+    "auto": true,
+    "clone_wait_ms": 15000,
+    "dynamic_cap": 60,
+    "account_cap": 100,
+    "remote_writes": true,
+    "wem_decoder": "in-process",
+    "vo_lang": "en-us",
+    "vgmstream_sha256": ""
+  },
+  "_comment_locator": "Where the frame budget goes if it goes anywhere. The locator sweeps the streamed NPC set to keep track of where people are. scan_range_m limits how many bodies each sweep touches (0 = unlimited, which is the engine's default and returns EVERY streamed NPC -- 105-123 on a busy street). sweep_seconds is how often. On a slower machine, lower the range or raise the period.",
+  "locator": {
+    "scan_range_m": 200.0,
+    "sweep_seconds": 2.0
+  }
+}

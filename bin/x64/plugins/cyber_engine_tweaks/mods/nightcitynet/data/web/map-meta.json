@@ -1,0 +1,47 @@
+{
+  "_comment": [
+    "Projection for web/map.svg. World -> SVG is svgX = wx - x0, svgY = y1 - wy (SVG's Y grows down, the world's grows north).",
+    "EMITTED BY tools/render_map_svg.py --web, together with map.svg. Do not hand-edit, and never copy one without the other.",
+    "Non-road strokes are SCREEN PIXELS with vector-effect=non-scaling-stroke. ROADS are different: their stroke-width is the road's real width in METRES and they carry no vector-effect, so they scale with the zoom. data-w repeats the number; the viewer floors it at a minimum screen size so the network is still visible at city scale.",
+    "Layers are <g id='l-*' data-layer='*'>. Roads carry data-road=major|mid|minor, so a viewer can thin the map at low zoom without a re-render.",
+    "l-road nests <g data-level='N'> for N=-2..4, ascending: that is the deck the road is on, and painting them in order is what makes an overpass read as passing over. Inside a level, data-pass='c' is the casing and 'f' the fill -- data-w is the FILL width on both, data-c the casing's metres per side, because they must be floored together or the casing outgrows its fill."
+  ],
+  "source": "tools/render_map_svg.py --web",
+  "map": "data/city_road_map.json",
+  "stamp": "da6ac8ba5a",
+  "designWidth": 1800,
+  "strokeUnits": "px",
+  "textUnits": "world",
+  "x0": -5188.2,
+  "y0": -7426.5,
+  "x1": 6025.9,
+  "y1": 4641.8,
+  "spanX": 11214.1,
+  "spanY": 12068.3,
+  "layers": [
+    "green",
+    "water",
+    "stream",
+    "building",
+    "cliff",
+    "rail",
+    "monorail",
+    "district",
+    "road",
+    "arrow",
+    "walk",
+    "metro",
+    "label",
+    "district-label"
+  ],
+  "roadClasses": [
+    "major",
+    "mid",
+    "minor"
+  ],
+  "attribution": {
+    "geometry": "Contains information from Night City Navigator (https://nightcitynavigator.com/), available under the ODbL.",
+    "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "note": "Derived database. See third_party/nightcitynavigator/ATTRIBUTION.md."
+  }
+}

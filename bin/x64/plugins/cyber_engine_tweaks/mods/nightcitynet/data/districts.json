@@ -1,0 +1,165 @@
+{
+  "$comment": [
+    "WEALTH TIER PER SUB-DISTRICT -- the only judgement in the home picker.",
+    "Design: docs/design/npc-home-and-work.md (4, 4.0, 4.1).",
+    "",
+    "ONE CANONICAL NAME, AN ALIAS SET. `name` is what we call it in prose; `aliases` is every string",
+    "this district answers to, from every source that names it. The bake joins EXACTLY against that",
+    "set and must fail LOUDLY on a row that matches nothing -- never a silent skip.",
+    "",
+    "WHY AN ALIAS SET AND NOT ONE FOREIGN KEY. The sources disagree on spelling, and the automatic",
+    "joins that look like they would fix that are all measured wrong (4.1):",
+    "  difflib          'Northside' -> 'North Oak'      a POOR Watson district onto a RICH Westbrook one",
+    "  point-in-polygon 'coastview loc area' -> Dogtown  its own centre sits inside Dogtown's ring",
+    "  MiniLM cosine    all 16 correct, but Northside clears North Oak by only 0.079, both above the",
+    "                   0.45 floor -- the ranking is the only thing holding it and one new district",
+    "                   can reorder it silently.",
+    "So the aliases are authored. It is eighteen rows, verified once. Same lesson as npcid-is-four-keys.",
+    "",
+    "ALIAS SOURCES, in the order they appear in each list:",
+    "  1. gamedataDistrict enum name  -- cp2077-scripts/orphans.swift:4717. The game's own id, and",
+    "     what Place.GetDistrictEnumName()/GetLocationId() hand back at runtime (leaf forms like",
+    "     `Kabuki_LizziesBar` prefix-match the district).",
+    "  2. worldLocationAreaNode label -- poi_grid.bin kind `district`. Carries a COORDINATE, which is",
+    "     how West Wind Estate is located at all (it has no OSM polygon).",
+    "  3. OSM admin_level-9 relation  -- data/map_layers.json, the polygon the containment test uses.",
+    "  4. how a person says it        -- for a runtime lookup, never for the bake join.",
+    "",
+    "`gloss` IS NOT DECORATION. It is what a runtime vector lookup matches against. Measured on bare",
+    "names with no gloss: 'the corpo district' resolved to Northside Industrial District at 0.549 --",
+    "ABOVE the 0.45 floor, so the gate passed a rich district answering as a poor one. You cannot",
+    "embed a slug (usearch-vector-search.md 6a).",
+    "",
+    "TWO ROWS HAVE NO OSM POLYGON and that is not an error:",
+    "  West Wind Estate -- the survey does not draw it; the area node locates it.",
+    "  Badlands         -- it IS the absence of a level-8 ring. `outside` says so; there is nothing",
+    "                      to draw. Its places come from the area nodes and the curated boxes in",
+    "                      regions.json/places.json (1.4), not from a polygon."
+  ],
+
+  "tiers": ["rich", "normal", "poor", "lawless"],
+
+  "majors": {
+    "$note": "gamedataDistrict has these as members too (CityCenter=33, Watson=128, ...). Used for the commute weighting in 5.2 and for prose when no sub-district answers.",
+    "City Center":   { "enum": "CityCenter",   "osm": "City Center" },
+    "Watson":        { "enum": "Watson",       "osm": "Watson" },
+    "Westbrook":     { "enum": "Westbrook",    "osm": "Westbrook" },
+    "Heywood":       { "enum": "Heywood",      "osm": "Heywood" },
+    "Santo Domingo": { "enum": "SantoDomingo", "osm": "Santo Domingo" },
+    "Pacifica":      { "enum": "Pacifica",     "osm": "Pacifica" },
+    "Badlands":      { "enum": "Badlands",     "osm": null }
+  },
+
+  "districts": [
+    { "name": "Corpo Plaza", "major": "City Center", "tier": "rich",
+      "gloss": "the corporate core -- Arasaka's tower, glass and plazas, private security on every corner",
+      "aliases": ["CorpoPlaza", "corpo plaza loc area", "Corporate Plaza", "the corpo district", "corpo plaza"] },
+
+    { "name": "Downtown", "major": "City Center", "tier": "rich",
+      "gloss": "office towers and expensive frontage, the part of the city that photographs well",
+      "aliases": ["Downtown", "downtown loc area", "Downtown", "downtown"] },
+
+    { "name": "Northside", "major": "Watson", "tier": "poor",
+      "gloss": "Watson's industrial edge -- docks, warehouses, Maelstrom, the cheapest rent in the city",
+      "aliases": ["Northside", "northside loc area", "Northside Industrial District", "the industrial district", "north side"] },
+
+    { "name": "Little China", "major": "Watson", "tier": "normal",
+      "gloss": "dense megabuilding living stacked over market streets; where most of Watson actually lives",
+      "aliases": ["LittleChina", "little china loc area", "Little China", "little china"] },
+
+    { "name": "Arasaka Waterfront", "major": "Watson", "tier": "normal",
+      "gloss": "the docks and Konpeki Plaza -- corporate frontage bolted onto a working port",
+      "aliases": ["ArasakaWaterfront", "arasaka waterfront loc area", "Arasaka Waterfront", "the waterfront", "the docks"] },
+
+    { "name": "Kabuki", "major": "Watson", "tier": "poor",
+      "gloss": "the market, the ripperdocs nobody licenses, Tyger Claws turf and cheap rooms above it",
+      "aliases": ["Kabuki", "kabuki loc area", "Kabuki", "kabuki market"] },
+
+    { "name": "North Oaks", "major": "Westbrook", "tier": "rich",
+      "gloss": "old money up in the hills -- gated estates, clean air, a long way above the smog",
+      "aliases": ["NorthOaks", "north oaks loc area", "North Oak", "the hills", "north oak"] },
+
+    { "name": "Japan Town", "major": "Westbrook", "tier": "normal",
+      "gloss": "neon, nightlife and Tyger Claws money; Jig-Jig Street and the clubs around it",
+      "aliases": ["JapanTown", "japan town loc area", "Japantown", "japantown", "jig-jig street"] },
+
+    { "name": "Charter Hill", "major": "Westbrook", "tier": "rich",
+      "gloss": "comfortable corporate housing on the slope -- expensive, dull, and safe",
+      "aliases": ["CharterHill", "charter hill loc area", "Charter Hill", "charter hill"] },
+
+    { "name": "Wellsprings", "major": "Heywood", "tier": "rich",
+      "gloss": "the smart half of Heywood -- towers, Embers, people who have made it out of the Glen",
+      "aliases": ["Wellsprings", "wellsprings loc area", "Wellsprings", "wellsprings"] },
+
+    { "name": "The Glen", "major": "Heywood", "tier": "rich",
+      "gloss": "Heywood's respectable middle -- decent blocks, Valentinos at the edges, V's old flat",
+      "aliases": ["Glen", "glen loc area", "The Glen", "the glen"] },
+
+    { "name": "Vista Del Rey", "major": "Heywood", "tier": "normal",
+      "gloss": "working Heywood -- El Coyote Cojo, Valentinos turf, families who have been here generations",
+      "aliases": ["VistaDelRey", "vista del rey loc area", "Vista del Ray", "vista del rey"] },
+
+    { "name": "Arroyo", "major": "Santo Domingo", "tier": "poor",
+      "gloss": "factory Santo Domingo -- shift work, 6th Street, and housing thrown up beside the plants",
+      "aliases": ["Arroyo", "arroyo loc area", "Arroyo", "arroyo"] },
+
+    { "name": "Rancho Coronado", "major": "Santo Domingo", "tier": "poor",
+      "gloss": "cheap suburban sprawl gone to seed -- 6th Street patrols and the dump housing behind them",
+      "aliases": ["RanchoCoronado", "rancho coronado loc area", "Rancho Coronado", "rancho coronado", "the rancho"] },
+
+    { "name": "CoastView", "major": "Pacifica", "tier": "lawless",
+      "gloss": "abandoned Pacifica resort build -- the Grand Imperial Mall, Voodoo Boys, and no NCPD",
+      "aliases": ["Coastview", "coastview loc area", "Coast View", "coastview", "pacifica"] },
+
+    { "name": "Dogtown", "major": "Pacifica", "tier": "lawless",
+      "gloss": "Kurt Hansen's walled-off strip of Pacifica -- Barghest checkpoints instead of police",
+      "aliases": ["Dogtown", null, "Dogtown", "dogtown"] },
+
+    { "name": "West Wind Estate", "major": "Pacifica", "tier": "lawless",
+      "$note": "No OSM polygon -- alias 3 is null on purpose. The area node is the only thing that locates it (1.3).",
+      "gloss": "the half-finished Pacifica housing project nobody ever moved into",
+      "aliases": ["WestWindEstate", "west wind estate loc area", null, "west wind"] },
+
+    { "name": "Badlands", "major": "Badlands", "tier": "lawless",
+      "$note": "No polygon of any kind. `outside` means: outside every level-8 ring. Places out here are named by the area nodes and the curated boxes, not by containment (1.4, 1.5).",
+      "outside": true,
+      "gloss": "outside the city entirely -- dust, nomad camps, dead towns and the long roads between them",
+      "aliases": ["Badlands", null, null, "the badlands", "out past the city"] }
+  ],
+
+  "badlandsAnchors": {
+    "$note": [
+      "NAMED PLACES OUT THERE. The Badlands has no street grid and about twenty places total, which",
+      "is the desert rather than a gap in our data -- 3 of 2,615 fasttravel POIs are outside the city",
+      "and two of those are quest rigging (1.5). Do not go looking for more.",
+      "`enum` is gamedataDistrict (orphans.swift:4717); `area` is the worldLocationAreaNode label in",
+      "poi_grid.bin, which is where the COORDINATE comes from; `region` is a curated box key in",
+      "data/regions.json. A row needs at least one of `area` or `region` to be locatable at all.",
+      "Rows with neither are listed so the enum coverage is visible, and are NOT drawable homes."
+    ],
+    "places": [
+      { "name": "Rocky Ridge",         "enum": "Badlands_RockyRidge",          "area": "rocky ridge" },
+      { "name": "Red Peaks",           "enum": "Badlands_RedPeaks",            "area": "red peaks" },
+      { "name": "Jackson Plains",      "enum": "Badlands_JacksonPlains",       "area": "jackson plains" },
+      { "name": "Biotechnica Flats",   "enum": "Badlands_BiotechnicaFlats",    "area": "biotechnica flats" },
+      { "name": "Rattlesnake Creek",   "enum": "Badlands_RattlesnakeCreek",    "area": "rattlesnake creek" },
+      { "name": "Sierra Sonora",       "enum": "Badlands_SierraSonora",        "area": "sierra sonora" },
+      { "name": "Vasquez Pass",        "enum": "Badlands_VasquezPass",         "area": "vasquez pass" },
+      { "name": "North Sunrise Oil Field", "enum": "Badlands_NorthSunriseOilField", "area": "north sunrise oil field" },
+      { "name": "the border crossing", "enum": "Badlands_SoCalBorderCrossing",  "area": "q000 nomad tr border crossing loc area" },
+      { "name": "the roadhouse town",  "enum": null,                            "area": "q000 nomad tr roadhouse town location area" },
+      { "name": "the Yucca garage",    "enum": "Badlands_YuccaGarage",         "region": "Districts.YuccaGarage" },
+      { "name": "the trailer park",    "enum": "SouthBadlands_TrailerPark",    "region": "Districts.TrailerPark" },
+      { "name": "Edgewood Farm",       "enum": "SouthBadlands_EdgewoodFarm",   "region": "Districts.EdgewoodFarm" },
+      { "name": "the poppy farm",      "enum": "SouthBadlands_PoppyFarm",      "region": "Districts.PoppyFarm" },
+      { "name": "the lake house at Laguna Bend", "enum": "LagunaBend_LakeHut", "region": "Districts.LakeHut" },
+      { "name": "Laguna Bend",         "enum": "Badlands_LagunaBend",          "area": null, "region": null },
+      { "name": "the spaceport",       "enum": "Badlands_Spaceport",           "area": null, "region": null },
+      { "name": "Dry Creek",           "enum": "Badlands_DryCreek",            "area": null, "region": null },
+      { "name": "Santa Clara",         "enum": "Badlands_SantaClara",          "area": null, "region": null },
+      { "name": "Yucca",               "enum": "Badlands_Yucca",               "area": null, "region": null },
+      { "name": "the Yucca radio tower", "enum": "Badlands_YuccaRadioTower",   "area": null, "region": null },
+      { "name": "Morro Rock",          "enum": "MorroRock",                    "area": null, "region": null }
+    ]
+  }
+}

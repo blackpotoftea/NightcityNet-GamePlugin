@@ -1,0 +1,44 @@
+{
+  "$doc": "Quests in which the GIVER pays V for work already done. The journal cannot tell these from jobs, so they are authored; each row cites its source. docs/design/job-context.md §3.2. `for` is from the giver's side; `paysFor` is the quest id it pays for, when there is one quest.",
+  "sq_q001_wakako": {
+    "paysFor": "q001_intro",
+    "for": "pulling your client Sandra Dorsett out of the Scavengers' den alive",
+    "reward": "€$3,380, and a free Tattoo: Tyger Claws Dermal Imprint waiting for V at Cassius Ryder's ripperdoc clinic in Watson",
+    "src": "wiki The Gig: infobox reward_eb 3380, reward_item; walkthrough"
+  },
+  "westbrook_reward": {
+    "for": "every gig of yours in Westbrook",
+    "reward": "the Byakko katana, left in the stash in V's apartment",
+    "src": "wiki Professional Widow: infobox reward_item; walkthrough"
+  },
+  "watson_reward": {
+    "for": "every gig of yours in Watson",
+    "reward": "the Axolotl cyberware implant, left in the stash in V's apartment",
+    "src": "wiki Last Call: infobox reward_item; walkthrough"
+  },
+  "city_center_reward": {
+    "for": "every gig of yours in City Center",
+    "reward": "a Quadra Type-66 \"BULITT\", waiting in the garage at Megabuilding H10",
+    "src": "wiki Gas Gas Gas: walkthrough"
+  },
+  "heywood_reward": {
+    "for": "every gig of yours in Heywood",
+    "reward": "the Liberty pistol Seraph, left in the stash in V's apartment",
+    "src": "wiki God Bless This Mess: infobox reward_item; walkthrough"
+  },
+  "santo_domingo_reward": {
+    "for": "every gig of yours in Santo Domingo",
+    "reward": "the M2038 Tactician Bloody Maria, left in the stash in V's apartment",
+    "src": "wiki Ride Captain Ride: infobox reward_item; walkthrough"
+  },
+  "badlands_reward": {
+    "for": "every gig of yours in the Badlands",
+    "reward": "a Thorton Mackinaw \"Saguaro\", waiting in the garage at Megabuilding H10",
+    "src": "wiki Every Grain of Sand: infobox reward_item; walkthrough"
+  },
+  "combat_zone_reward": {
+    "for": "every gig of yours in Pacifica and Dogtown",
+    "reward": "a Quadra Sport R-7 \"Sterling\", parked outside the Heavy Hearts Club",
+    "src": "wiki Hi Ho Silver Lining: infobox reward_item; walkthrough"
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "_comment": "OUR placed interaction points -- our own file/format, unrelated to NIF. action = an anim_library id, x/y/z = world coordinate, yaw = facing (deg). Base-game apartment spots below were extracted from the vanilla dlc6_apart_ch_* marker nodes (WolvenKit dump of the always_loaded sectors) -- these are the game's OWN sleep/shower/sit interaction markers for V's apartments/safehouses. Edit + 'Reload manifest' to reload.",
+  "spots": [
+    {
+      "action": "shower",
+      "x": -1508.876,
+      "y": 2227.567,
+      "z": 23.578,
+      "yaw": 35.0,
+      "label": "shower apt (-1509,2228) [dlc6_apart_ch_shower_start]"
+    },
+    {
+      "action": "shower",
+      "x": -897.438,
+      "y": 1865.654,
+      "z": 43.625,
+      "yaw": -68.0,
+      "label": "shower apt (-897,1866) [dlc6_apart_ch_shower_start]"
+    },
+    {
+      "action": "shower",
+      "x": -778.584,
+      "y": 972.65,
+      "z": 29.588,
+      "yaw": -171.4,
+      "label": "shower apt (-779,973) [dlc6_apart_ch_shower_start]"
+    },
+    {
+      "action": "shower",
+      "x": 136.897,
+      "y": 1094.193,
+      "z": 204.324,
+      "yaw": -154.2,
+      "label": "shower apt (137,1094) [dlc6_apart_ch_shower_start]"
+    },
+    {
+      "action": "shower",
+      "x": 1249.074,
+      "y": -524.536,
+      "z": 38.924,
+      "yaw": 142.2,
+      "label": "shower apt (1249,-525) [dlc6_apart_ch_shower_start]"
+    },
+    {
+      "action": "sit_barstool",
+      "x": -905.723,
+      "y": 1861.093,
+      "z": 43.057,
+      "yaw": -70.0,
+      "label": "sit_barstool apt (-906,1861) [dlc6_apart_ch_sit_down_bar]"
+    },
+    {
+      "action": "sit_barstool",
+      "x": 133.969,
+      "y": 1085.705,
+      "z": 207.715,
+      "yaw": -156.2,
+      "label": "sit_barstool apt (134,1086) [dlc6_apart_ch_sit_down_bar]"
+    },
+    {
+      "action": "sit_barstool",
+      "x": 1246.343,
+      "y": -525.65,
+      "z": 36.876,
+      "yaw": 140.2,
+      "label": "sit_barstool apt (1246,-526) [dlc6_apart_ch_sit_down_bar]"
+    },
+    {
+      "action": "sit_couch",
+      "x": -1601.401,
+      "y": 356.061,
+      "z": 49.253,
+      "yaw": 180.0,
+      "label": "sit_couch apt (-1601,356) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sit_couch",
+      "x": -1520.646,
+      "y": -976.668,
+      "z": 87.353,
+      "yaw": 180.0,
+      "label": "sit_couch apt (-1521,-977) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sit_couch",
+      "x": -1506.092,
+      "y": 2233.106,
+      "z": 22.676,
+      "yaw": 35.0,
+      "label": "sit_couch apt (-1506,2233) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sit_couch",
+      "x": -903.194,
+      "y": 1852.842,
+      "z": 42.789,
+      "yaw": -67.5,
+      "label": "sit_couch apt (-903,1853) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sit_couch",
+      "x": -784.287,
+      "y": 976.444,
+      "z": 28.681,
+      "yaw": -171.4,
+      "label": "sit_couch apt (-784,976) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 116.642,
+      "y": 1096.896,
+      "z": 204.064,
+      "yaw": -153.7,
+      "label": "sit_couch apt (117,1097) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 129.391,
+      "y": 1077.455,
+      "z": 202.979,
+      "yaw": -156.2,
+      "label": "sit_couch apt (129,1077) [dlc6_apart_ch_sit_down_shisha]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 132.62,
+      "y": 1111.266,
+      "z": 207.479,
+      "yaw": -153.7,
+      "label": "sit_couch apt (133,1111) [dlc6_apart_ch_sit_down_bedroom]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 134.393,
+      "y": 1082.399,
+      "z": 207.632,
+      "yaw": -156.2,
+      "label": "sit_couch apt (134,1082) [dlc6_apart_ch_sit_down_table]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 142.697,
+      "y": 1041.503,
+      "z": 203.409,
+      "yaw": -156.2,
+      "label": "sit_couch apt (143,1042) [dlc6_apart_ch_sit_down_sunbed]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 142.905,
+      "y": 1063.595,
+      "z": 203.614,
+      "yaw": -156.2,
+      "label": "sit_couch apt (143,1064) [dlc6_apart_ch_sit_down_piano]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 168.39,
+      "y": 1040.419,
+      "z": 203.309,
+      "yaw": -156.2,
+      "label": "sit_couch apt (168,1040) [dlc6_apart_ch_sit_down_outside]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 1240.003,
+      "y": -519.795,
+      "z": 36.756,
+      "yaw": 142.7,
+      "label": "sit_couch apt (1240,-520) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sit_couch",
+      "x": 1790.839,
+      "y": 2247.854,
+      "z": 180.651,
+      "yaw": -60.8,
+      "label": "sit_couch apt (1791,2248) [dlc6_apart_ch_sit_down]"
+    },
+    {
+      "action": "sleep",
+      "x": -1614.23,
+      "y": 358.81,
+      "z": 48.98,
+      "yaw": 90.0,
+      "label": "sleep Corpo (bed furniture, yaw90 TEST)"
+    },
+    {
+      "action": "sleep",
+      "x": -1524.599,
+      "y": -976.237,
+      "z": 91.508,
+      "yaw": 180.0,
+      "label": "sleep apt (-1525,-976) [dlc6_apart_ch_sleep]"
+    },
+    {
+      "action": "sleep",
+      "x": -1503.339,
+      "y": 2229.742,
+      "z": 22.72,
+      "yaw": 35.0,
+      "label": "sleep apt (-1503,2230) [dlc6_apart_ch_sleep]"
+    },
+    {
+      "action": "sleep",
+      "x": -896.799,
+      "y": 1857.153,
+      "z": 42.89,
+      "yaw": -70.0,
+      "label": "sleep apt (-897,1857) [dlc6_apart_ch_sleep]"
+    },
+    {
+      "action": "sleep",
+      "x": -784.113,
+      "y": 987.496,
+      "z": 29.196,
+      "yaw": -171.4,
+      "label": "sleep apt (-784,987) [dlc6_apart_ch_sleep]"
+    },
+    {
+      "action": "sleep",
+      "x": 128.965,
+      "y": 1103.989,
+      "z": 207.543,
+      "yaw": -156.2,
+      "label": "sleep apt (129,1104) [dlc6_apart_ch_sleep]"
+    },
+    {
+      "action": "sleep",
+      "x": 1237.762,
+      "y": -516.724,
+      "z": 37.753,
+      "yaw": 140.2,
+      "label": "sleep apt (1238,-517) [dlc6_apart_ch_sleep]"
+    },
+    {
+      "action": "sleep",
+      "x": 1787.979,
+      "y": 2251.365,
+      "z": 180.679,
+      "yaw": -63.2,
+      "label": "sleep apt (1788,2251) [dlc6_apart_ch_sleep]"
+    },
+    {
+      "action": "sleep",
+      "x": -1377.649,
+      "y": 1275.363,
+      "z": 123.555,
+      "yaw": 175.0,
+      "label": "sleep H10 (dynamic_choice_spot, RHT-confirmed)"
+    },
+    {
+      "action": "sit_couch",
+      "x": -633.3,
+      "y": 861.93,
+      "z": 19.54,
+      "yaw": 90.8,
+      "label": "sit_couch JigJig Street Relax (ImmersiveWay relax)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "shower",
+      "x": -1623.5,
+      "y": 353.19,
+      "z": 49.3,
+      "yaw": 95.2,
+      "label": "shower Corpo Apt. Shower (ImmersiveWay shower)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_chair",
+      "x": -1417.34,
+      "y": 1267.19,
+      "z": 23.09,
+      "yaw": 167.2,
+      "label": "sit_chair 189353363 (ImmersiveWay sit)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "bath",
+      "x": -1159.9,
+      "y": 1577.68,
+      "z": 75.87,
+      "yaw": 12.4,
+      "label": "bath Yaiba Apt Bath (ImmersiveWay Bathtube)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_couch",
+      "x": -1369.68,
+      "y": 1285.37,
+      "z": 29.5,
+      "yaw": 298.0,
+      "label": "sit_couch H10 Garage Relax (ImmersiveWay relax)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "shower",
+      "x": -1383.27,
+      "y": 1278.2,
+      "z": 123.18,
+      "yaw": 88.0,
+      "label": "shower H10 Shower (ImmersiveWay shower)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_barstool",
+      "x": -1504.24,
+      "y": 1147.4,
+      "z": 18.78,
+      "yaw": 194.0,
+      "label": "sit_barstool Tom's DinerRamen (ImmersiveWay Eat)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sunbed",
+      "x": -1157.99,
+      "y": 1575.54,
+      "z": 79.87,
+      "yaw": 80.2,
+      "label": "sunbed Yaiba Apt Sunbed (ImmersiveWay Sunbed)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "toilet",
+      "x": -1431.62,
+      "y": 1041.81,
+      "z": 16.9,
+      "yaw": 171.6,
+      "label": "toilet Afterlife Toilet (ImmersiveWay Toilet)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_chair",
+      "x": -1449.99,
+      "y": 1011.78,
+      "z": 16.51,
+      "yaw": 353.2,
+      "label": "sit_chair Afterlife Bartable sit (ImmersiveWay sit)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_couch",
+      "x": -1520.5,
+      "y": -977.12,
+      "z": 86.77,
+      "yaw": 308.9,
+      "label": "sit_couch Glen Apt Couch (ImmersiveWay relax)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_couch",
+      "x": -1509.95,
+      "y": 1150.08,
+      "z": 18.83,
+      "yaw": 152.8,
+      "label": "sit_couch Tom's Diner Outside Relax (ImmersiveWay relax)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_chair",
+      "x": -1404.13,
+      "y": 1282.36,
+      "z": 123.08,
+      "yaw": 231.4,
+      "label": "sit_chair H10 Outside Apt. (ImmersiveWay sit)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_couch",
+      "x": -1154.42,
+      "y": 1567.16,
+      "z": 75.6,
+      "yaw": 167.2,
+      "label": "sit_couch Yaiba Relax Balcony (ImmersiveWay relax)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "toilet",
+      "x": -1379.71,
+      "y": 1277.8,
+      "z": 123.17,
+      "yaw": 86.9,
+      "label": "toilet H10 Toilet (ImmersiveWay Toilet)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "toilet",
+      "x": -1153.6,
+      "y": 1578.56,
+      "z": 75.56,
+      "yaw": 173.8,
+      "label": "toilet Yaiba Apt Toilet (ImmersiveWay Toilet)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "shower",
+      "x": -1529.0,
+      "y": -969.32,
+      "z": 91.08,
+      "yaw": 359.5,
+      "label": "shower Glen Apt Shower (ImmersiveWay shower)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "toilet",
+      "x": -1528.55,
+      "y": -974.1,
+      "z": 91.18,
+      "yaw": 2.2,
+      "label": "toilet Glen Apt Toilet (ImmersiveWay Toilet)",
+      "source": "TheImmersiveWay/ELM"
+    },
+    {
+      "action": "sit_barstool",
+      "x": -625.75,
+      "y": 853.73,
+      "z": 20.23,
+      "yaw": 6.5,
+      "label": "sit_barstool JigJig Streetfood (ImmersiveWay Eat)",
+      "source": "TheImmersiveWay/ELM"
+    }
+  ],
+  "_permission": "SOME SPOTS REUSE TheImmersiveWay (author: ELM, Nexus). '(ImmersiveWay ...)' coords are played with OUR OWN animations (placeholder for toilet/bath/sunbed; final for couch/sit/shower) and attributed as courtesy. Importing ELM's actual animation resources (anims\\elm_*.ent) for higher fidelity requires ASKING ELM FOR PERMISSION first. See docs/design/placed-interaction-spots.md."
+}

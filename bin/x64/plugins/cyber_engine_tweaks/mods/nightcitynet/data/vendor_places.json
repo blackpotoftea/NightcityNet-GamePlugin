@@ -1,0 +1,932 @@
+{
+ "_source": "vendor_names.json + streaming sector prefab paths + community links",
+ "places": {
+  "DropPoint": {
+   "name": "Drop Point",
+   "category": "vendingmachines",
+   "x": -1767.801,
+   "y": 1869.634,
+   "z": 19.87,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "VendingMachine": {
+   "name": "Vending Machine",
+   "category": "vendingmachines",
+   "x": -709.436,
+   "y": 897.501,
+   "z": 16.08,
+   "nodes": 40,
+   "via": "prefab"
+  },
+  "bls_ina_se1_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": 1208.858,
+   "y": -564.019,
+   "z": 33.126,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "bls_ina_se1_foodshop_01": {
+   "name": "Sunset Motel",
+   "category": "foodshops",
+   "x": 1636.91,
+   "y": -799.15,
+   "z": 54.25,
+   "nodes": 7,
+   "via": "prefab"
+  },
+  "bls_ina_se1_foodshop_02": {
+   "name": "Salmonella",
+   "category": "foodshops",
+   "x": 1200.13,
+   "y": -549.331,
+   "z": 32.601,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "bls_ina_se1_foodshop_03": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": 1489.25,
+   "y": -1394.662,
+   "z": 51.25,
+   "nodes": 62,
+   "via": "prefab"
+  },
+  "bls_ina_se1_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": 3428.069,
+   "y": -369.99,
+   "z": 133.57,
+   "nodes": 9,
+   "via": "prefab"
+  },
+  "bls_ina_se1_gunsmith_02": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": 1677.701,
+   "y": -775.942,
+   "z": 49.85,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "bls_ina_se1_junkshop_01": {
+   "name": "Junk Vendor",
+   "category": "junkshops",
+   "x": 1386.608,
+   "y": -1672.533,
+   "z": 50.128,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "bls_ina_se1_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores",
+   "x": 3441.82,
+   "y": -1992.16,
+   "z": 103.42,
+   "nodes": 22,
+   "via": "prefab"
+  },
+  "bls_ina_se1_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs",
+   "x": 3441.101,
+   "y": -387.137,
+   "z": 135.58,
+   "nodes": 7,
+   "via": "prefab"
+  },
+  "bls_ina_se5_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -3489.563,
+   "y": -4011.584,
+   "z": 77.04,
+   "nodes": 26,
+   "via": "prefab"
+  },
+  "bls_ina_se5_gunsmith_01": {
+   "name": "Marty",
+   "category": "gunshops",
+   "x": -1845.911,
+   "y": -4258.669,
+   "z": 74.037,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "bls_ina_se5_junkshop_01": {
+   "name": "Junk Vendor",
+   "category": "junkshops",
+   "x": -986.904,
+   "y": -4417.872,
+   "z": 64.101,
+   "nodes": 9,
+   "via": "prefab"
+  },
+  "bls_ina_se5_melee_01": {
+   "name": "Melee Weapon Vendor",
+   "category": "skilltrainers",
+   "x": 138.533,
+   "y": -4670.823,
+   "z": 55.094,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "cct_cpz_cloth_02": {
+   "name": "Appel de Paris",
+   "category": "clothingshops",
+   "x": -1577.441,
+   "y": -280.472,
+   "z": -4.43,
+   "nodes": 22,
+   "via": "prefab"
+  },
+  "cct_cpz_food_01": {
+   "name": "Cambridge Winery",
+   "category": "foodshops",
+   "x": -1521.696,
+   "y": -326.869,
+   "z": -4.122,
+   "nodes": 51,
+   "via": "prefab"
+  },
+  "cct_cpz_food_02": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -1540.675,
+   "y": -304.292,
+   "z": -4.426,
+   "nodes": 34,
+   "via": "prefab"
+  },
+  "cct_cpz_medic_01": {
+   "name": "Old Nature Clinic",
+   "category": "medicstores",
+   "x": -1128.82,
+   "y": 233.18,
+   "z": 5.29,
+   "nodes": 45,
+   "via": "prefab"
+  },
+  "cct_dtn_cloth_01": {
+   "name": "Jinguji",
+   "category": "clothingshops",
+   "x": -1891.441,
+   "y": 78.427,
+   "z": 8.93,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "cct_dtn_food_01": {
+   "name": "Empathy",
+   "category": "foodshops",
+   "x": -1620.397,
+   "y": 366.886,
+   "z": 8.192,
+   "nodes": 12,
+   "via": "prefab"
+  },
+  "cct_dtn_food_02": {
+   "name": "7th Hell",
+   "category": "foodshops",
+   "x": -1937.45,
+   "y": -36.97,
+   "z": -0.7,
+   "nodes": 15,
+   "via": "prefab"
+  },
+  "cct_dtn_guns_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": -1765.015,
+   "y": 226.249,
+   "z": 43.728,
+   "nodes": 117,
+   "via": "prefab"
+  },
+  "cct_dtn_medic_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores",
+   "x": -1885.529,
+   "y": 379.642,
+   "z": 27.706,
+   "nodes": 58,
+   "via": "prefab"
+  },
+  "cct_dtn_ripdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs",
+   "x": -2411.935,
+   "y": 397.545,
+   "z": 11.957,
+   "nodes": 35,
+   "via": "prefab"
+  },
+  "hey_gle_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -1726.565,
+   "y": -1247.634,
+   "z": 21.85,
+   "nodes": 14,
+   "via": "prefab"
+  },
+  "hey_gle_foodshop_02": {
+   "name": "El Pinche Pollo",
+   "category": "foodshops",
+   "x": -1523.24,
+   "y": -1104.61,
+   "z": 9.38,
+   "nodes": 8,
+   "via": "prefab"
+  },
+  "hey_gle_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": -1902.976,
+   "y": -987.23,
+   "z": 7.632,
+   "nodes": 211,
+   "via": "prefab"
+  },
+  "hey_gle_junkshop_01": {
+   "name": "Vendor",
+   "category": "junkshops",
+   "x": -1844.445,
+   "y": -581.751,
+   "z": 7.74,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "hey_rey_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores",
+   "x": -864.76,
+   "y": -402.73,
+   "z": 8.39,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "hey_rey_foodshop_01": {
+   "name": "El Coyote Cojo",
+   "category": "foodshops",
+   "x": -1255.702,
+   "y": -1000.602,
+   "z": 12.457,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "hey_rey_foodshop_02": {
+   "name": "Dicky Twister",
+   "category": "foodshops",
+   "x": -795.15,
+   "y": -85.493,
+   "z": 8.718,
+   "nodes": 9,
+   "via": "prefab"
+  },
+  "hey_rey_foodshop_04": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -883.09,
+   "y": -667.85,
+   "z": 8.21,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "hey_rey_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": -905.138,
+   "y": -703.767,
+   "z": 8.271,
+   "nodes": 42,
+   "via": "prefab"
+  },
+  "hey_rey_netrunner_01": {
+   "name": "Netrunner",
+   "category": "skilltrainers",
+   "x": -847.135,
+   "y": -393.342,
+   "z": 8.234,
+   "nodes": 51,
+   "via": "prefab"
+  },
+  "hey_spr_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": -2426.536,
+   "y": -662.717,
+   "z": 6.853,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "hey_spr_foodshop_01": {
+   "name": "Fresh Food",
+   "category": "foodshops",
+   "x": -2423.515,
+   "y": -487.058,
+   "z": 6.714,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "hey_spr_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": -2402.563,
+   "y": -628.156,
+   "z": 6.906,
+   "nodes": 27,
+   "via": "prefab"
+  },
+  "hey_spr_junkshop_01": {
+   "name": "Junk Vendor",
+   "category": "junkshops",
+   "x": -2260.128,
+   "y": -399.049,
+   "z": 7.365,
+   "nodes": 7,
+   "via": "prefab"
+  },
+  "hey_spr_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores",
+   "x": -2184.428,
+   "y": -946.233,
+   "z": 7.989,
+   "nodes": 57,
+   "via": "prefab"
+  },
+  "hey_spr_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs",
+   "x": -2362.098,
+   "y": -932.722,
+   "z": 12.27,
+   "nodes": 32,
+   "via": "prefab"
+  },
+  "pac_cvi_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": -2476.089,
+   "y": -2539.304,
+   "z": 16.959,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "pac_cvi_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -1927.484,
+   "y": -1912.102,
+   "z": 49.302,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "pac_cvi_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores",
+   "x": -1899.876,
+   "y": -1900.821,
+   "z": 49.303,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "pac_cvi_techstore_01": {
+   "name": "Netrunner",
+   "category": "junkshops",
+   "x": -1908.163,
+   "y": -1924.152,
+   "z": 49.309,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "std_arr_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": -992.699,
+   "y": -1567.677,
+   "z": 25.701,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "std_arr_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores",
+   "x": -1013.102,
+   "y": -1551.353,
+   "z": 25.738,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "std_arr_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -724.458,
+   "y": -997.88,
+   "z": 8.353,
+   "nodes": 7,
+   "via": "prefab"
+  },
+  "std_arr_foodshop_02": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -983.92,
+   "y": -1160.303,
+   "z": 11.655,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "std_arr_foodshop_03": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -1014.706,
+   "y": -1552.652,
+   "z": 25.749,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "std_arr_foodshop_04": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -538.157,
+   "y": -740.028,
+   "z": 7.803,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "std_arr_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": -995.59,
+   "y": -1587.637,
+   "z": 25.5,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "std_arr_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores",
+   "x": -1004.404,
+   "y": -1572.999,
+   "z": 25.701,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "std_arr_melee_01": {
+   "name": "Melee Weapon Vendor",
+   "category": "skilltrainers",
+   "x": -511.393,
+   "y": -1919.219,
+   "z": 7.94,
+   "nodes": 12,
+   "via": "prefab"
+  },
+  "std_arr_ripperdoc_01": {
+   "name": "Ripperdoc",
+   "category": "ripperdocs",
+   "x": -1066.002,
+   "y": -1270.504,
+   "z": 11.456,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "std_rcr_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": 250.144,
+   "y": -1468.72,
+   "z": 9.5,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "std_rcr_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores",
+   "x": 560.6,
+   "y": -2084.2,
+   "z": 40.5,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "std_rcr_foodshop_01": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": 324.396,
+   "y": -1626.755,
+   "z": 9.31,
+   "nodes": 7,
+   "via": "prefab"
+  },
+  "std_rcr_gunsmith_01": {
+   "name": "Gun Vendor",
+   "category": "gunshops",
+   "x": 572.663,
+   "y": -2192.382,
+   "z": 35.343,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "std_rcr_medicstore_01": {
+   "name": "Meds Vendor",
+   "category": "medicstores",
+   "x": 420.603,
+   "y": -1442.774,
+   "z": 15.205,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "std_rcr_ripperdoc_01": {
+   "name": "Octavio's Clinic",
+   "category": "ripperdocs",
+   "x": 591.19,
+   "y": -2180.33,
+   "z": 42.55,
+   "nodes": 13,
+   "via": "prefab"
+  },
+  "wat_kab_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": -1122.026,
+   "y": 1752.618,
+   "z": 33.842,
+   "nodes": 6,
+   "via": "prefab"
+  },
+  "wat_kab_foodshop_01": {
+   "name": "Buck-A-Slice",
+   "category": "foodshops",
+   "x": -1170.601,
+   "y": 2025.576,
+   "z": 7.761,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "wat_kab_foodshop_02": {
+   "name": "Lizzie's Bar",
+   "category": "foodshops",
+   "x": -1172.313,
+   "y": 1572.624,
+   "z": 23.12,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "wat_kab_foodshop_03": {
+   "name": "Bunraku Streetfood",
+   "category": "foodshops",
+   "x": -1234.111,
+   "y": 1983.707,
+   "z": 7.973,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "wat_kab_foodshop_04": {
+   "name": "Ho-Oh Bar",
+   "category": "foodshops",
+   "x": -1031.796,
+   "y": 1351.737,
+   "z": 5.287,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "wat_kab_gunsmith_01": {
+   "name": "Straight Shooters",
+   "category": "gunshops",
+   "x": -1208.531,
+   "y": 2046.125,
+   "z": 7.718,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "wat_kab_gunsmith_02": {
+   "name": "Maelstrom Heat",
+   "category": "gunshops",
+   "x": -821.847,
+   "y": 2191.43,
+   "z": 52.829,
+   "nodes": 18,
+   "via": "prefab"
+  },
+  "wat_kab_junkshop_01": {
+   "name": "Frank's Emporium",
+   "category": "junkshops",
+   "x": -1022.675,
+   "y": 1440.827,
+   "z": 16.5,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "wat_kab_medicstore_01": {
+   "name": "Wang's Clinic",
+   "category": "medicstores",
+   "x": -954.478,
+   "y": 1778.208,
+   "z": 22.842,
+   "nodes": 8,
+   "via": "prefab"
+  },
+  "wat_kab_netrunner_01": {
+   "name": "Edge Net",
+   "category": "skilltrainers",
+   "x": -1178.572,
+   "y": 2039.791,
+   "z": 20.09,
+   "nodes": 8,
+   "via": "prefab"
+  },
+  "wat_kab_ripperdoc_01": {
+   "name": "Instant Implants",
+   "category": "ripperdocs",
+   "x": -1037.711,
+   "y": 1443.414,
+   "z": 0.485,
+   "nodes": 10,
+   "via": "prefab"
+  },
+  "wat_kab_ripperdoc_02": {
+   "name": "Bucks' Clinic",
+   "category": "ripperdocs",
+   "x": -1093.039,
+   "y": 2147.734,
+   "z": 13.211,
+   "nodes": 7,
+   "via": "prefab"
+  },
+  "wat_kab_ripperdoc_03": {
+   "name": "Dr. Chrome",
+   "category": "ripperdocs",
+   "x": -1241.865,
+   "y": 1945.981,
+   "z": 8.054,
+   "nodes": 5,
+   "via": "prefab"
+  },
+  "wat_kab_techstore_01": {
+   "name": "DELETE",
+   "category": "techstores",
+   "x": -1121.589,
+   "y": 1766.966,
+   "z": 33.823,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "wat_lch_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": -1522.73,
+   "y": 1699.179,
+   "z": 18.3,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "wat_lch_cyberware_store_01": {
+   "name": "DELETE",
+   "category": "cyberwarestores",
+   "x": -1575.453,
+   "y": 1206.27,
+   "z": 16.883,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "wat_lch_foodshop_01": {
+   "name": "Afterlife",
+   "category": "foodshops",
+   "x": -1482.03,
+   "y": 1034.69,
+   "z": 22.69,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "wat_lch_foodshop_02": {
+   "name": "Kashuu Hanten",
+   "category": "foodshops",
+   "x": -1928.641,
+   "y": 1150.946,
+   "z": 12.175,
+   "nodes": 17,
+   "via": "prefab"
+  },
+  "wat_lch_foodshop_03": {
+   "name": "Riot",
+   "category": "foodshops",
+   "x": -1647.45,
+   "y": 1005.75,
+   "z": 28.87,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "wat_lch_gunsmith_01": {
+   "name": "2nd Amendment",
+   "category": "gunshops",
+   "x": -1451.12,
+   "y": 1312.393,
+   "z": 119.077,
+   "nodes": 25,
+   "via": "prefab"
+  },
+  "wat_lch_medicstore_01": {
+   "name": "Yin & Yang Pharmacy",
+   "category": "medicstores",
+   "x": -1703.73,
+   "y": 1252.94,
+   "z": 18.253,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "wat_lch_melee_01": {
+   "name": "Coach Fred",
+   "category": "skilltrainers",
+   "x": -1430.242,
+   "y": 1338.185,
+   "z": 119.07,
+   "nodes": 7,
+   "via": "prefab"
+  },
+  "wat_lch_melee_02": {
+   "name": "DELETE",
+   "category": "skilltrainers",
+   "x": -1894.768,
+   "y": 1253.793,
+   "z": 18.277,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "wat_lch_ripperdoc_01": {
+   "name": "Viktor's Clinic",
+   "category": "ripperdocs",
+   "x": -1550.205,
+   "y": 1238.666,
+   "z": 11.52,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "wat_lch_techstore_01": {
+   "name": "DELETE",
+   "category": "techstores",
+   "x": -1565.673,
+   "y": 1239.772,
+   "z": 17.105,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "wat_nid_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": -1899.009,
+   "y": 2503.153,
+   "z": 18.26,
+   "nodes": 3,
+   "via": "prefab"
+  },
+  "wat_nid_foodshop_01": {
+   "name": "Corpo Snack",
+   "category": "foodshops",
+   "x": -1904.606,
+   "y": 2721.868,
+   "z": 7.205,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "wat_nid_foodshop_02": {
+   "name": "Totentanz",
+   "category": "foodshops",
+   "x": -1714.089,
+   "y": 2223.503,
+   "z": 87.271,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "wat_nid_gunsmith_01": {
+   "name": "Iron & Lead",
+   "category": "gunshops",
+   "x": -1914.524,
+   "y": 2740.878,
+   "z": 9.927,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "wat_nid_medicstore_01": {
+   "name": "Meds Etc.",
+   "category": "medicstores",
+   "x": -1589.547,
+   "y": 2085.027,
+   "z": 18.235,
+   "nodes": 2,
+   "via": "prefab"
+  },
+  "wat_nid_medicstore_02": {
+   "name": "ParaMED",
+   "category": "medicstores",
+   "x": -1933.201,
+   "y": 2744.164,
+   "z": 10.45,
+   "nodes": 4,
+   "via": "prefab"
+  },
+  "wat_nid_ripperdoc_01": {
+   "name": "Cassius",
+   "category": "ripperdocs",
+   "x": -1685.905,
+   "y": 2384.154,
+   "z": 18.37,
+   "nodes": 12,
+   "via": "prefab"
+  },
+  "wbr_hil_clothingshop_01": {
+   "name": "Clothing Vendor",
+   "category": "clothingshops",
+   "x": -229.673,
+   "y": -33.461,
+   "z": 1.611,
+   "nodes": 65,
+   "via": "prefab"
+  },
+  "wbr_hil_foodshop_01": {
+   "name": "Bartender",
+   "category": "foodshops",
+   "x": -253.806,
+   "y": -52.319,
+   "z": 0.879,
+   "nodes": 27,
+   "via": "prefab"
+  },
+  "wbr_hil_foodshop_02": {
+   "name": "Casino Bar",
+   "category": "foodshops",
+   "x": -104.591,
+   "y": 210.191,
+   "z": 14.756,
+   "nodes": 50,
+   "via": "prefab"
+  },
+  "wbr_hil_ripdoc_01": {
+   "name": "Kraviz's Clinic",
+   "category": "ripperdocs",
+   "x": -39.68,
+   "y": -58.566,
+   "z": 7.18,
+   "nodes": 47,
+   "via": "prefab"
+  },
+  "wbr_jpn_foodshop_01": {
+   "name": "Ramen Joint",
+   "category": "foodshops",
+   "x": -651.212,
+   "y": 925.495,
+   "z": 9.39,
+   "nodes": 5,
+   "via": "entry:wbr_jpn_food_01"
+  },
+  "wbr_jpn_foodshop_02": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -690.368,
+   "y": 775.194,
+   "z": 36.262,
+   "nodes": 3,
+   "via": "alias:wbr_jpn_food_02"
+  },
+  "wbr_jpn_foodshop_03": {
+   "name": "Food Vendor",
+   "category": "foodshops",
+   "x": -645.251,
+   "y": 850.698,
+   "z": 18.902,
+   "nodes": 4,
+   "via": "alias:wbr_jpn_food_03"
+  },
+  "wbr_jpn_foodshop_04": {
+   "name": "Ginger Panda",
+   "category": "foodshops",
+   "x": -483.591,
+   "y": 582.255,
+   "z": 31.302,
+   "nodes": 4,
+   "via": "alias:wbr_jpn_food_04"
+  },
+  "wbr_jpn_medicstore_02": {
+   "name": "Meds Vendor",
+   "category": "medicstores",
+   "x": -621.235,
+   "y": 832.587,
+   "z": 20.293,
+   "nodes": 1,
+   "via": "prefab"
+  },
+  "wbr_jpn_melee_01": {
+   "name": "Spector Cheng",
+   "category": "skilltrainers",
+   "x": -341.284,
+   "y": 558.631,
+   "z": 38.437,
+   "nodes": 63,
+   "via": "prefab"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{# consolidate.prompt — a batch of events distilled into memories, as chat messages, through
+   SkyrimNet's prompt service (docs/design/context-port.md §6.7). The text is consolidate.system.tpl and
+   consolidate.user.tpl; each sits in [ raw ], so an event line shaped like a marker stays words. #}
+[ system ]
+[ raw ]
+{% include "memory/consolidate.system.tpl" %}
+[ end raw ]
+[ end system ]
+[ user ]
+[ raw ]
+{% include "memory/consolidate.user.tpl" %}
+[ end raw ]
+[ end user ]

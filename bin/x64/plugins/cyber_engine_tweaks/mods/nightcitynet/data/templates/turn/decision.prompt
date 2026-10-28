@@ -1,0 +1,46 @@
+{# decision.prompt — the typed verb decision Jev answers beside the reply (docs/design/jev-decisions.md §2, §3),
+   rendered by SkyrimNet's prompt service into Decide's request (context-port.md §6.3 step 2).
+   Variables: state (DecisionStateFor's fields, `_` for spaces), who (the speaker), verbs [{name, rubric}]
+   (the menu bar EndConversation; rubric is system.tpl's paragraph on one line, or null).
+   A state field is lines of text, never nested JSON; measured as good as the typed state (§6.3 step 2). #}
+{% if existsIn(state, "here") %}
+[ state here ]
+{% for n in state.here %}
+{{ n }}
+{% endfor %}
+[ end state ]
+{% endif %}
+{% if existsIn(state, "conversation") and length(state.conversation) > 0 %}
+[ state conversation ]
+{% for line in state.conversation %}
+{% for name, said in line %}
+{{ name }}: {{ said }}
+{% endfor %}
+{% endfor %}
+[ end state ]
+{% endif %}
+{% for field in ["you_are", "right_now", "who_V_is_to_you"] %}
+{% if existsIn(state, field) %}
+[ state {{ field }} ]
+{% for k, v in at(state, field) %}
+{{ k }}: {{ v }}
+{% endfor %}
+[ end state ]
+{% endif %}
+{% endfor %}
+{% if existsIn(state, "you_sell") %}
+[ state you_sell ]
+{% for item in state.you_sell %}
+{{ item }}
+{% endfor %}
+[ end state ]
+{% endif %}
+[ question verb choice ]
+What does {{ who }} do next, given the last thing said to them? Pick None if they only speak.
+[ criteria ]
+{% for v in verbs %}
+{{ v.name }}:{% if v.rubric %} {{ v.rubric }}{% endif %}
+{% endfor %}
+None: nothing to do: this is conversation, a refusal, or already done
+[ end criteria ]
+[ end question ]

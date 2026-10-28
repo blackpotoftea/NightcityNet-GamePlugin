@@ -1,0 +1,70 @@
+{
+  "$doc": "docs/design/npc-routines.md §3. Status: docs/design/npc-sandbox.md §4.",
+  "$note": "AUTHORED AS THE CLOSURE TEST (npc-sandbox.md §4.1). The routine that FOUND THE GAPS -- read §4.1 findings 3 and 5 before trusting `mingle`.",
+  "$cycle": "THE unlock GRAPH HAS A CYCLE ON PURPOSE: get_drink -> sit_and_talk -> get_drink. A party is get a drink, mingle, sit down, get another. `exit` is what ends a looping routine, and this one has one; the loader refuses only an unlock naming a step that does not exist.",
+  "$trimmed": "score/weight/once_per/fidelity_floor removed (npc-routines.md §12). `score` became `when`. `unlock` STAYS -- see above.",
+
+  "id": "party",
+
+  "fired_by": ["gm", "debug"],
+
+  "$when": "A party is not a time of day, it is a ROOMFUL. The count is what distinguishes it from `evening_alone`, and it is the leaf this routine exists to prove we need.",
+  "$when_gap": "WANTED `residence`; no such region kind exists (npc-sandbox.md 4.1 finding 6).",
+  "when": { "all": [
+    { "time_between": [20, 24] },
+    { "region": "v_apartment", "of": "npc" },
+    { "present_count": { "within_m": 20, "op": "gte", "value": 3 } },
+    { "presence": "live" }
+  ]},
+
+  "$sub": "Pushed by `evening` as a sub-routine. THE NESTING IS IN THE DRIVER, not the mode stack: Commit's st.clear() destroys every layer on any ExitFirst/Interrupt, so a cursor stored there would lose the parent too. npc-routines.md §4.",
+
+  "$exit_op": "`lt` IS NOT A DECLARED OPERATOR (world-predicates 3.1 has eq|ne|gte|lte, and an unknown op fails CLOSED). Written as not(gte) so the party actually ends when the room empties.",
+  "exit": { "any": [
+    { "not": { "present_count": { "within_m": 20, "op": "gte", "value": 2 } } },
+    { "not": { "time_between": [20, 4] } },
+    { "in_combat": true, "of": "npc" },
+    { "scene_active": true }
+  ]},
+
+  "on_fail": "skip",
+
+  "steps": [
+    {
+      "id": "get_drink",
+      "requirement": { "has_spot": "sit_barstool" },
+      "intent": "drink",
+      "hold": 40,
+      "unlock": ["mingle", "sit_and_talk"]
+    },
+    {
+      "id": "mingle",
+      "$GAP": "CANNOT BE FULLY EXPRESSED. `present_count` says SOMEBODY is here; nothing SELECTS which one to walk up to, because every leaf answers about an already-bound subject. Authored as far as the vocabulary reaches and no further -- npc-sandbox.md §4.1 finding 5.",
+      "$intent_gap": "`walk_up_to` has no row in data/anim_library.json. It refuses and is skipped until the manifest audit lands (npc-routines.md §10 row 1).",
+      "requirement": { "present_count": { "within_m": 20, "op": "gte", "value": 2 } },
+      "intent": "walk_up_to",
+      "hold": 20,
+      "slot": { "$unresolved": "which guest -- needs a selector the grammar does not have" },
+      "unlock": ["sit_and_talk", "dance"]
+    },
+    {
+      "id": "dance",
+      "$note_WRONG": "This clause gates NOTHING: `dance` is place:self, and AvailableActions only consults spots for place:furniture, so `has_spot` is TRUE everywhere and the step never skips. Left in place -- the fix belongs in AvailableActions. npc-sandbox.md 4.1 finding 7.",
+      "optional": true,
+      "requirement": { "has_spot": "dance" },
+      "intent": "dance",
+      "hold": 35,
+      "unlock": ["sit_and_talk"]
+    },
+    {
+      "id": "sit_and_talk",
+      "requirement": { "all": [
+        { "has_spot": "sit_couch" },
+        { "present_count": { "within_m": 6, "op": "gte", "value": 1 } }
+      ]},
+      "intent": "sit_couch",
+      "hold": 120,
+      "unlock": ["get_drink"]
+    }
+  ]
+}

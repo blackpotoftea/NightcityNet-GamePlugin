@@ -1,0 +1,223 @@
+{
+  "_comment": "Hand-decided cast key -> Character record, applied by tools/build_cast.py AFTER every automatic route. For the cases no rule can settle: several records that are all the same person, or a person whose record shares no spelling with their name. Each entry is a decision somebody made by reading TweakDB, so it wins over anything derived -- and `why` says what was read, because the next person to doubt it will ask.",
+  "_shape": "\"<cast key>\": { \"npcId\": \"Character.X\", \"also\": [\"Character.Y\"], \"why\": \"...\" }",
+  "_voiceShape": "\"<cast key>\": { \"voiceTag\": null, \"why\": \"...\" } -- the row's lines are one person's and its name is another's, so it may not hand that voice to the name. `null` only: naming a tag would invent somebody a voice. Applied last, by apply_voice_overrides; docs/design/cast-role-labels.md.",
+
+  "target": {
+    "voiceTag": null,
+    "why": "Its 27 lines are Katya Karelina's, from ep1's sts_ep1_08_target_meeting, while its display name and record are Logan Garcia's, from sts_pac_wwd_05 where the actor `target` never speaks. One role label, two people. Left claiming `katya_karelina`, the voice lookup by characterId clones Katya for Logan and the panel sends Katya's own key to Logan's record. Measured 2026-09-15."
+  },
+
+  "bill": {
+    "voiceTag": null,
+    "why": "Its 50 lines are Bill Mitchel's, from sts_ep1_10, while its name, record and characterId are Lauren Costigan's, from sts_wbr_jpn_02 -- the bare label `bill` merged the two slots. Left claiming `bill_brooks`, Lauren Costigan is offered Bill's voice instead of her own `lauren_costigan`. data/characters/bill_mitchel.json says the same from his side."
+  },
+
+  "michael": {
+    "voiceTag": null,
+    "why": "Its 15 lines are Michael Maldonado's, from sts_ep1_06, while its name, record and characterId are Michael Marcinkowsky's, from ma_bls_ina_se5_11. Left claiming `micheal_maldonado`, Marcinkowsky is offered that voice -- which the q303 Soviet General shares, so it is not one person's either. data/characters/michael_maldonado.json says the same from his side."
+  },
+
+  "josh_kavorkin": {
+    "npcId": "Character.josh_kavorkin",
+    "also": ["Character.q303_paradise_kavorkin"],
+    "why": "Both records are him -- the media one and his Phantom Liberty one. The LocKey route matched both and correctly refused to choose; confirmed by hand 2026-08-24."
+  },
+
+  "v": {
+    "npcId": null,
+    "why": "V is the player, not an NPC. The records that matched (`braindance_replacer`, `mq303_lina_replacer`) are bodies V WEARS, and the player has no in-game memory to key on. Every other V slot -- v_male, male, test, player -- is the same case; EntityResolver already refuses to index the player."
+  },
+
+  "dozy": {
+    "npcId": "Character.sts_cct_dtn_02_dozy",
+    "why": "Jack Mausser. His slot IS `sts_cct_dtn_02_dozy` and the record matches it exactly -- the record is named for his handle, not his name."
+  },
+
+  "jason": {
+    "npcId": "Character.ina_09_jason_2",
+    "why": "Jason. His slot is `ina_09_jason`; the record carries a `_2` suffix, which is why no name-shaped route reached it."
+  },
+
+  "daughter": {
+    "npcId": null,
+    "why": "Xochi Peralez -- mentioned in passing only, no Character record for `sq006_daughter` or under her name. Decided 2026-08-24."
+  },
+
+  "sister": {
+    "npcId": null,
+    "why": "Juliet Horrigan -- she is dead in the story and never spawns; no record exists. Decided 2026-08-24."
+  },
+
+  "son": {
+    "npcId": null,
+    "why": "Peter Greene -- no Character record under his slot or his name. Decided 2026-08-24."
+  },
+
+  "enemy_officer": {
+    "npcId": null,
+    "why": "Lamarr Albert -- no Character record under his slot or his name. Decided 2026-08-24."
+  },
+
+  "netrunner": {
+    "npcId": null,
+    "why": ">>Slice543<<, 62 lines. A netrunner handle from the corpo intro, not somebody V meets. The two records that matched (`q000_corpo_netrunner`, `q005_afterlife_gang_arasaka_female`) are two different bodies, so neither is him. Decided 2026-08-24."
+  },
+
+  "nomad_radio": {
+    "npcId": null,
+    "why": "Access Point, 4 lines -- the nomad radio tower in q000. A transmitter, not a person: silent in the sense that matters, and nothing to interact with."
+  },
+
+  "client": {
+    "npcId": null,
+    "why": "Soviet General, 76 lines. No Character record exists for `q303_mr_hands_client` or under any spelling of the name, and his lines are spread across unrelated scenes (a street story plus open-world chats) -- the slot is reused. Searched 2026-08-24."
+  },
+
+  "civilian": {
+    "npcId": null,
+    "why": "Ymir, 40 lines. No record for `ma_wat_nid_02_civilian`; the lines are open-world chats across Rancho Coronado and Kabuki, so the slot is reused. Searched 2026-08-24."
+  },
+
+  "victim": {
+    "npcId": null,
+    "why": "Kyle Smith, 2 lines. No record for `ma_wat_lch_12_victim`; his scenes are a q112 abduction and two lore animations. Searched 2026-08-24."
+  },
+
+  "zuleikha": {
+    "npcId": "Character.sq023_mariah",
+    "why": "Zuleikha El-Ahmar. Her scene slot IS `sq023_mariah` -- the record is named for a different first name, which is why no name-shaped route reached her. Same sq023 family as Gloria, Bill and Vasquez."
+  },
+
+  "lizzies_boss": {
+    "npcId": "Character.q105_lizzies_boss",
+    "why": "Susie Q, who runs Lizzie's Bar. The record is named for the role, not for her."
+  },
+
+  "bill_jablonsky": {
+    "npcId": "Character.sq023_bill_jablonsky",
+    "why": "The only record carrying his name. No route reached him: his row's nameKey is the scene path, and his voice is a bank."
+  },
+
+  "vasquez": {
+    "npcId": "Character.sq023_vasquez",
+    "why": "The only record carrying his name."
+  },
+
+  "nadjezda": {
+    "npcId": "Character.q005_nadjezda",
+    "why": "Nadezhda -- the record spells it `nadjezda`, which is why no name-shaped route could reach her."
+  },
+
+  "gloria": {
+    "npcId": "Character.sq023_gloria",
+    "why": "Gloria El-Ahamar. The only record carrying her name."
+  },
+
+  "jotaro": {
+    "npcId": "Character.sts_wat_kab_07_jotaro",
+    "also": ["Character.q303_paradise_jotaro"],
+    "why": "Jotaro Shobo -- his base-game street story record and his Phantom Liberty one. Same pattern as Colver and Stanley Media."
+  },
+
+  "traveller_female": {
+    "npcId": "Character.q000_traveller_female",
+    "also": ["Character.q306_spaceport_passenger_f"],
+    "why": "Nell Rees -- 2 lines, a traveller in q000 and a spaceport passenger in q306. The name is not one anybody recognises in game; both records are the same walk-on."
+  },
+
+  "mq030_melisa": {
+    "npcId": "Character.mq030_melisa",
+    "also": ["Character.q001_maxtac_fem"],
+    "why": "Melissa Rory, and this is the row that SPEAKS -- 32 lines, 25 to V. Her record is LocKey#33513 'MaxTac Lieutenant' / #33514 'Melissa Rory', Factions.NCPD, Immortal, Boss. The q001 MaxTac body shares displayName #33513 and the civilian shard thread ties them together: she was the cyberpsycho who killed 14 on Jan 14, reconditioned into MaxTac. Re-decided 2026-08-24 after the row this sat on turned out to be the psycho she kills."
+  },
+
+
+  "cerberus": {
+    "npcId": "Character.q305_cerberus_robot",
+    "also": ["Character.q305_cerberus_robot_fake"],
+    "why": "The Militech Cerberus unit and its decoy in q305 -- one machine, two records. It never speaks (silent=true) and is not a person; it gets an id because it can still be READ, not because it can be talked to."
+  },
+
+  "reverend_colver": {
+    "npcId": "Character.reverend_colver",
+    "also": ["Character.q303_paradise_reverend"],
+    "why": "Both are him -- his base record and his Phantom Liberty one."
+  },
+
+  "stanley_media": {
+    "npcId": "Character.Stanley_Media",
+    "also": ["Character.q303_paradise_stanley"],
+    "why": "Both are him -- his base record and his Phantom Liberty one."
+  },
+
+  "gle_04_bouncer": {
+    "npcId": "Character.gle_04_bouncer",
+    "also": ["Character.sq018_gle_04_bouncer"],
+    "why": "Ernesto Munoz. The sq018 record is the same bouncer in that side quest."
+  },
+
+  "psycho": {
+    "npcId": "Character.ma_wat_nid_15_psycho",
+    "also": ["Character.ma_wat_nid_15_psycho_02", "Character.ma_wat_nid_15_psycho_03"],
+    "why": "Zaria Hughes. Three spawn variants of the one body in ma_wat_nid_15."
+  },
+
+  "mq030_jinguji_bodyguard_1": {
+    "npcId": "Character.mq030_jinguji_bodyguard_1",
+    "also": ["Character.mq030_jinguji_bodyguard_new"],
+    "why": "Jinguji Huscle. `_new` is the reworked version of the same bodyguard."
+  },
+
+  "kruger": {
+    "npcId": "Character.kruger",
+    "also": ["Character.kruger_combat"],
+    "why": "Albert Murphy. Both records are him -- the second is his combat variant. Confirmed by hand 2026-08-24."
+  },
+
+  "chang_hoon_nam": {
+    "npcId": "Character.sts_wbr_jpn_05_chang_hoon_nam",
+    "also": ["Character.q305_chang_after_quest"],
+    "why": "Both are him: the street story he appears in, and his after-quest state in q305."
+  },
+
+  "babs": {
+    "npcId": "Character.babs",
+    "also": ["Character.babs_off"],
+    "why": "Babs Okoye. `babs_off` is the same woman off duty."
+  },
+
+  "rhino": {
+    "npcId": "Character.mq025_rhino",
+    "also": ["Character.mq025_6th_friendly"],
+    "why": "Both are Rhino -- the second is his friendly 6th Street state in mq025."
+  },
+
+  "frank": {
+    "npcId": "Character.ma_wbr_nok_01_frank",
+    "also": ["Character.q000_corpo_friend"],
+    "why": "Both are Frank Nostra -- his minor-activity body and his corpo-lifepath friend appearance. Confirmed by hand 2026-08-24."
+  },
+
+  "ruth_dzeng": {
+    "npcId": "Character.ruth_dzeng",
+    "also": ["Character.q303_paradise_ruth"],
+    "why": "Both records are her -- the N54 news anchor in mediacharacters.tweak and her Phantom Liberty one. The LocKey route matched both and correctly refused to choose between them; confirmed by hand 2026-08-24."
+  },
+
+  "master": {
+    "npcId": "Character.mq014_master.ent",
+    "why": "displayName LocKey#32024 = 'Zen Master' (alternativeDisplayName is 'Stranger', which is what V sees before meeting him). The record id carries a literal .ent -- a CDPR authoring slip -- and his row's nameKey is the SCENE path while the record's is the database path, so the LocKey join cannot see them as one. His voice is a crowd bank, so that route refuses too."
+  },
+
+  "sandra": {
+    "npcId": "Character.mq024_sandra_combatable",
+    "why": "The only Character record carrying her name; 'dorsett' appears nowhere in TweakDB. Her row's nameKey is the SCENE path (mq024_sandra) and the record's is the database path (mq024_sandra_combatable), so the LocKey join cannot see them as one -- and her voice is a crowd bank, so that route refuses too."
+  },
+
+  "ripperdoc": {
+    "npcId": "Character.q305_ripperdoc_wa",
+    "voiceTag": null,
+    "why": "FOUR PEOPLE ON ONE LABEL, and the row got its name from one, its voice from a second and its record from none of them. The 27 lines split 8 / 14 / 2 / 3 across q305_11_border_crossing (the FIA surgeon), sts_wat_kab_05_ripperdoc (Charles Bucks, his own sheet and his own two records), mq040_03_ripperdoc and a Kabuki ambient chat. The row's display name is 'FIA Surgeon' off LocKey#94997, whose key names `q305_fia_rippedoc_wa` -- so the record here is hers and the name now agrees with it. What the bake had instead was `Character.q305_upgrade_hallucination_ma`, a different q305 scene entirely. voiceTag null because the row's primary tag `civ_mid_m_29_enus_40` carries Bucks' 14 male lines while the name on the row is a woman's: her own 8 are on `civ_high_f_04_enus_50`, and her record's entityTemplatePath ends `_fa`."
+  }
+}

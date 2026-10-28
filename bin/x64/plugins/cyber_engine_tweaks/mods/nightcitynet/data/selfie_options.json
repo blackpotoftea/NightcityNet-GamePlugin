@@ -1,0 +1,24 @@
+{
+  "_comment": "THE THREE FIXED LISTS the selfie composer chooses from, with the labels it chooses ON (docs/design/npc-selfie.md 2.1). One home: cet/phone/Selfie.lua builds the packet from this file and native/tests/test_selfie_llm.cpp measures the prompt from it, so the eval cannot drift from the game. The ids are the rig's own: shots are HoloStudio.ShotNames() lowercased (FLAT is a tuning frame, not a picture); moods are clip names in data/facial/emotions/*.ncnemo, the same vocabulary the [EMOTION:] tag uses; gazes are the two duty cycles FacialEye.cpp implements -- `away` is a face that keeps leaving the lens, never a camera aimed elsewhere, and the packet builder maps it to the rig's gaze state. Poses come from anim_library.json rows carrying `portrait`; the wardrobe is the template's looks as the game's loader reads them (the eval replays native/tests/data/wardrobe_snapshot.json). Not a tuning surface for the model's taste: changing a label changes what it chooses on, and test_selfie_llm is where that is measured.",
+  "shots": [
+    { "id": "face", "label": "head and shoulders, close" },
+    { "id": "bust", "label": "from the waist up" },
+    { "id": "high", "label": "arm stretched up, the phone above them shooting down -- head to thigh, taken from above" },
+    { "id": "low",  "label": "arm dropped to the hip, the phone shooting up at them -- taken from below, the face over the body" }
+  ],
+  "moods": [
+    { "id": "neutral",       "label": "nothing in particular" },
+    { "id": "happy",         "label": "pleased, an easy smile" },
+    { "id": "joy",           "label": "openly delighted" },
+    { "id": "interested",    "label": "caught their attention" },
+    { "id": "sadness",       "label": "low" },
+    { "id": "anger",         "label": "angry" },
+    { "id": "disinterested", "label": "bored, unbothered" },
+    { "id": "nervous",       "label": "on edge" },
+    { "id": "tiredness",     "label": "worn out" }
+  ],
+  "gazes": [
+    { "id": "lens", "label": "straight down the lens, at whoever is looking", "look": "lens", "gazeState": "intimate" },
+    { "id": "away", "label": "off to one side, not meeting the camera",       "look": "lens", "gazeState": "thinking" }
+  ]
+}

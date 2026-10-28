@@ -1,0 +1,13 @@
+name: drive_to_stopped
+description: "drove V toward somewhere, and the car stopped short"
+eventCriteria:
+  eventType: "drive.to"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "stopped" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    (the car has stopped {{ event_json.distM }}m short of {{ event_json.place }})
+nightcitynet:
+  who: ["driver", "party"]

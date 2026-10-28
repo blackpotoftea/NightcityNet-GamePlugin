@@ -1,0 +1,13 @@
+name: cordon_approach_onfoot
+description: "somebody walked up to the police roadblock"
+eventCriteria:
+  eventType: "cordon.approach"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "onfoot" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (You are {{ event_json.voiceLine }} at a police roadblock. On foot at it, {{ event_json.metres }} m off: {{ event_json.who }}{{ event_json.weaponLine }}.{{ event_json.gunLine }}{{ event_json.reachLine }}{{ event_json.chargeLine }}{{ event_json.reportLine }}{{ event_json.matchLine }}{{ event_json.idLine }} Who you stop is yours to judge: whether they fit what was called in, and what you know of them. Someone who does not, and is nothing to you, is waved through -- with any weapon put away near the box. One who does is ordered to stop, put away or drop any weapon, and surrender. Anyone who refuses an order gets your gun on them; still armed under it at the next warning, or shooting or hitting one of you, and the whole box opens fire. You do not fire before that. One who complies you may walk up to, then write a citation or take their weapon.)
+nightcitynet:
+  who: ["officer"]

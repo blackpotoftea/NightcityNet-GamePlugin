@@ -1,0 +1,131 @@
+{
+  "aaron": {
+    "lang": "en-us",
+    "curated": true,
+    "only": "aaron_waines",
+    "lines": [
+      {
+        "hash": "18219414608211960176",
+        "path": "ep1\\localization\\en-us\\vo\\aaron_waines_mq306_f_2d9308ff0b555000.wem"
+      }
+    ],
+    "from": "v1"
+  },
+  "jackie": {
+    "lang": "en-us",
+    "curated": true,
+    "lines": [
+      {
+        "hash": "11035843388669240645",
+        "path": "base\\localization\\en-us\\vo\\jackie_q001_f_1686d86de72ef000.wem"
+      }
+    ]
+  },
+  "meredith": {
+    "lang": "en-us",
+    "curated": true,
+    "lines": [
+      {
+        "hash": "1811509998642626908",
+        "path": "base\\localization\\en-us\\vo\\meredith_stout_q003_f_109583f85e28d000.wem"
+      }
+    ]
+  },
+  "ncpd_dispatcher": {
+    "lang": "en-us",
+    "curated": true,
+    "only": "ncpd_dispatcher",
+    "lines": [
+      {
+        "hash": "11798004246572211888",
+        "path": "base\\localization\\en-us\\vo\\ncpd_dispatcher_ma_hey_spr_11_holocall_brief_f_20baa4e3bd559000.wem"
+      },
+      {
+        "hash": "12668998076522055381",
+        "path": "base\\localization\\en-us\\vo\\ncpd_dispatcher_ma_hey_rey_06_chicken_test_f_20bcb12c1a559000.wem"
+      },
+      {
+        "hash": "12363788205303523838",
+        "path": "base\\localization\\en-us\\vo\\ncpd_dispatcher_ma_bls_ina_se1_17_chicken_test_f_20bc9990c4559000.wem"
+      }
+    ]
+  },
+  "panam": {
+    "lang": "en-us",
+    "curated": true,
+    "lines": [
+      {
+        "hash": "5705324693864594759",
+        "path": "base\\localization\\en-us\\vo\\panam_q202_f_1955283abd29f000.wem"
+      }
+    ]
+  },
+  "ritawheeler": {
+    "lang": "en-us",
+    "curated": true,
+    "lines": [
+      {
+        "hash": "3910890319592190431",
+        "path": "base\\localization\\en-us\\vo\\gang_liz_f_01_enus_25_q004_f_16a4191c0529f000.wem"
+      }
+    ]
+  },
+  "sheriff": {
+    "lang": "en-us",
+    "curated": true,
+    "only": "civ_mid_m_30_enus_50",
+    "lines": [
+      {
+        "hash": "17020212866713072015",
+        "path": "base\\localization\\en-us\\vo\\civ_mid_m_30_enus_50_q000_f_18fe0523bf2ef000.wem"
+      }
+    ]
+  },
+  "t": {
+    "lang": "en-us",
+    "curated": true,
+    "lines": [
+      {
+        "hash": "9922261507538951401",
+        "path": "base\\localization\\en-us\\vo\\t_bug_q005_f_16a90e7aa42cd000.wem"
+      }
+    ]
+  },
+  "takemura": {
+    "lang": "en-us",
+    "curated": true,
+    "lines": [
+      {
+        "hash": "7678415990590095151",
+        "path": "base\\localization\\en-us\\vo\\takemura_q115_f_19b34253022d2000.wem"
+      }
+    ]
+  },
+  "arasaka_ai": {
+    "lang": "en-us",
+    "curated": true,
+    "only": "arasaka_ai",
+    "lines": [
+      {
+        "hash": "12468366362098953156",
+        "path": "base\\localization\\en-us\\vo\\arasaka_ai_q000_f_19e61854f82ef000.wem"
+      },
+      {
+        "hash": "16302134648782987085",
+        "path": "base\\localization\\en-us\\vo\\arasaka_ai_q000_f_19e6144e2e2ef000.wem"
+      },
+      {
+        "hash": "7758418679345393072",
+        "path": "base\\localization\\en-us\\vo\\arasaka_ai_q000_f_19e61557482ef000.wem"
+      },
+      {
+        "hash": "15523160562576822510",
+        "path": "base\\localization\\en-us\\vo\\arasaka_ai_q000_f_19e615c1732ef000.wem"
+      },
+      {
+        "hash": "3417090246467827556",
+        "path": "base\\localization\\en-us\\vo\\arasaka_ai_q000_f_1a146ed38b405000.wem"
+      }
+    ]
+  }
+}

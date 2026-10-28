@@ -1,0 +1,15 @@
+name: death_by_v_unaware
+description: "V killed someone who never saw it coming"
+eventCriteria:
+  eventType: "death"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "by_v_unaware" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if named %}(V has just killed {{ event_json.who }} in front of you, before they knew V was there){% else %}{% if reader.hardened %}(V has just killed {{ event_json.who }} in front of you, before they knew V was there. You have seen killing before -- this one was over before it started.){% else %}(V has just killed {{ event_json.who }} in front of you, before they knew V was there. This is not a thing you are used to seeing.){% endif %}{% endif %}
+nightcitynet:
+  who: ["partner", "party", "named"]
+  window_s: 5
+  holdInFight: true

@@ -1,0 +1,13 @@
+name: police_still_onfoot
+description: "somebody is still by a police officer"
+eventCriteria:
+  eventType: "police.still"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "onfoot" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (Still near you{{ event_json.dutyLine }}, on foot, {{ event_json.metres }} m off: {{ event_json.who }}{{ event_json.weaponLine }}{{ event_json.stillLine }}.{{ event_json.gunLine }}{{ event_json.reachLine }}{{ event_json.chargeLine }}{{ event_json.idLine }} One who does not fit the call and is nothing to you may go on. Refusing an order gets your gun on them; still armed under it at the next warning, or shooting or hitting one of you, and you open fire.)
+nightcitynet:
+  who: ["officer"]

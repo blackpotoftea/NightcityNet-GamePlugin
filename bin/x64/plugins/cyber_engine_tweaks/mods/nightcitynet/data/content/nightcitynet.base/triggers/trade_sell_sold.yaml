@@ -1,0 +1,13 @@
+name: trade_sell_sold
+description: "V bought something"
+eventCriteria:
+  eventType: "trade.sell"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "sold" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (the sale is done -- V paid {{ event_json.eddies }} eddies and already has the {{ event_json.item }})
+nightcitynet:
+  who: ["vendor"]

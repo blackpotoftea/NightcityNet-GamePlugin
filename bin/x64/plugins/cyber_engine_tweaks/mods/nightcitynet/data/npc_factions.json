@@ -1,0 +1,3702 @@
+{
+ "_source": "AMM db.sqlite3 (entities x categories), mapped to data/factions.json enum keys by tools/build_npc_factions.py",
+ "_rule": "A FALLBACK ONLY. Read order is persisted_npcs.faction (an override somebody set) -> the live gamedataAffiliation read off a spawned body -> this file. Never the other way round: the record read cannot be wrong, and this is a proxy.",
+ "_caveat": "AMM's categories are exclusive and 'Main Characters' outranks faction, so Panam reads as Main Characters rather than Nomad, Judy is not Mox, Jackie is not Valentinos. Those land in needsReview with their category -- fill them in by hand or leave them to the live read. An absent faction is NOT a claim that they have none.",
+ "_counts": {
+  "characterRecords": 800,
+  "withFaction": 308,
+  "needsReview": 485,
+  "byFaction": {
+   "Arasaka": 50,
+   "Valentinos": 34,
+   "NCPD": 31,
+   "VoodooBoys": 21,
+   "Scavengers": 21,
+   "Maelstrom": 20,
+   "TygerClaws": 19,
+   "Aldecaldos": 17,
+   "Barghest": 15,
+   "TheMox": 14,
+   "Militech": 13,
+   "Wraiths": 12,
+   "Animals": 9,
+   "SixthStreet": 9,
+   "NUSA": 9,
+   "TraumaTeam": 6,
+   "KangTao": 6,
+   "NetWatch": 2
+  }
+ },
+ "characters": {
+  "Character.Arasaka_Coworker": {
+   "name": "Harry",
+   "ammCategory": "Arasaka",
+   "castKey": "arasaka_coworker",
+   "faction": "Arasaka"
+  },
+  "Character.Bob": {
+   "name": "Bob",
+   "ammCategory": "Nomad",
+   "castKey": "bob",
+   "faction": "Aldecaldos"
+  },
+  "Character.Brick": {
+   "name": "Brick",
+   "ammCategory": "Maelstrom",
+   "castKey": "brick",
+   "faction": "Maelstrom"
+  },
+  "Character.California_Mechanic": {
+   "name": "California Mechanic",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.California_Sheriff": {
+   "name": "Sheriff Andrew Jones",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.Carol": {
+   "name": "Carol",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.Cassidy": {
+   "name": "Cassidy",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.CitizenAldecaldosFemaleTeenager": {
+   "name": "Female Nomad",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.CitizenAldecaldosMaleBig": {
+   "name": "Male Aldecaldo Big",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.CitizenAldecaldosMaleMechanic": {
+   "name": "Aldecaldos Mechanic",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.CorpoManArasaka": {
+   "name": "Male Arasaka Corpo",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.CorpoWomanArasakaDriver": {
+   "name": "Female Arasaka Driver",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.Cyberninja_Oda": {
+   "name": "Oda (Boss version)",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.Cyberninja_Oda_Follower": {
+   "name": "Oda Sandayu",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.DumDum": {
+   "name": "Dum Dum",
+   "ammCategory": "Maelstrom",
+   "castKey": "dumdum",
+   "faction": "Maelstrom"
+  },
+  "Character.Elcoyote_Barman": {
+   "name": "Pepe Najarro",
+   "ammCategory": "Valentinos",
+   "castKey": "elcoyote_barman",
+   "faction": "Valentinos"
+  },
+  "Character.Gilchrist": {
+   "name": "Anthony Gilchrist",
+   "ammCategory": "Militech",
+   "castKey": "anthony",
+   "faction": "Militech"
+  },
+  "Character.Haru_Kasai": {
+   "name": "Anders Hellman",
+   "ammCategory": "Arasaka",
+   "castKey": "haru",
+   "faction": "Arasaka"
+  },
+  "Character.Mama_Welles": {
+   "name": "Guadalupe Alejandra Welles",
+   "ammCategory": "Valentinos",
+   "castKey": "mama_welles",
+   "faction": "Valentinos"
+  },
+  "Character.Michiko": {
+   "name": "Michiko",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.Mitch": {
+   "name": "Mitch",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.MoxWaitress": {
+   "name": "Mox Waitress",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.Placide": {
+   "name": "Placide",
+   "ammCategory": "Voodoo Boys",
+   "castKey": "placide",
+   "faction": "VoodooBoys"
+  },
+  "Character.Royce": {
+   "name": "Royce",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.Saburo": {
+   "name": "Saburo Arasaka",
+   "ammCategory": "Arasaka",
+   "castKey": "saburo",
+   "faction": "Arasaka"
+  },
+  "Character.Saul": {
+   "name": "Saul",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.Scorpion": {
+   "name": "Scorpion",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.ServiceSpecialistMale": {
+   "name": "NCPT Technician",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.Stout": {
+   "name": "Meredith Stout",
+   "ammCategory": "Militech",
+   "castKey": "meredith",
+   "faction": "Militech"
+  },
+  "Character.Teddy": {
+   "name": "Teddy Simos",
+   "ammCategory": "Nomad",
+   "castKey": "teddy",
+   "faction": "Aldecaldos"
+  },
+  "Character.Voodoo_Queen": {
+   "name": "Maman Brigitte",
+   "ammCategory": "Voodoo Boys",
+   "castKey": "voodoo_queen",
+   "faction": "VoodooBoys"
+  },
+  "Character.Yorinobu": {
+   "name": "Yorinobu Arasaka",
+   "ammCategory": "Arasaka",
+   "castKey": "yorinobu",
+   "faction": "Arasaka"
+  },
+  "Character.aldecaldos_grunt2_sniper2_sor22_wa_elite": {
+   "name": "Female Aldecado Grunt",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.animals_grunt2_ranged2_overture_mb": {
+   "name": "Raptor",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.arasaka_2020agent_ranged3_2020masamune_ma": {
+   "name": "Konpeki Guard",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.arasaka_base_drone_octant": {
+   "name": "Octant",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.arasaka_netrunner_netrunner2_yukimura_ma_rare": {
+   "name": "Arasaka Netrunner",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.arasaka_netrunner_netrunner2_yukimura_wa_rare": {
+   "name": "Female Netrunner",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.arr_scavenger_grunt2_melee2_knife_wa": {
+   "name": "Hooligan Knife",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.arr_scavenger_grunt2_ranged2_pulsar_ma": {
+   "name": "Crow Ranged",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.arr_valentinos_grunt2_ranged2_ajax_wa": {
+   "name": "Valentino Female",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.baron": {
+   "name": "Wilky 'Slider' Laguerre",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.bls_se5_border_guards": {
+   "name": "Border Patrol",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.bls_se_militech_enforcer2_shotgun2_tactician_mah_rare": {
+   "name": "Militech Soldier",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.bls_se_scavenger_strong3_gunner2_defender_mb_rare": {
+   "name": "Vulture Elite",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.bls_se_tyger_claws_gangster3_ranged3_sidewinder_ma": {
+   "name": "Male Gangster",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.bls_se_wraiths_android_android2_pulsar_ma": {
+   "name": "Wraith Robot",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.bls_se_wraiths_ghost2_sniper2_achilles_ma_rare": {
+   "name": "Wraith Ghost",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.bls_se_wraiths_grunt1_melee1_ironpipe_wa": {
+   "name": "Wraith Ravager",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.bls_se_wraiths_grunt1_ranged1_nova_ma": {
+   "name": "Wraith Marauder",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.bls_se_wraiths_operator3_shotgun2_crusher_ma_rare": {
+   "name": "Wraith Shotgun",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.bls_se_wraiths_strong_gunner3_hmg_mb_elite": {
+   "name": "Wraith Goliath",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.con_kurtz_netrunner2_netrunner2_lexington_ma_rare": {
+   "name": "Male Dogtown Netrunner",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.con_kurtz_soldier1_ranged2_rifle_wa": {
+   "name": "Female Dogtown Soldier",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.cpz_netwatch_agent_netrunner3_omaha_elite": {
+   "name": "Netwatch Agent",
+   "ammCategory": "Netwatch",
+   "faction": "NetWatch"
+  },
+  "Character.cvi_animals_elite2_hmelee2_fists_mba_rare": {
+   "name": "Animals Elite",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.cvi_scavenger_butcher3_hmelee2_machete_mb_rare": {
+   "name": "Cur Machete",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.cvi_scavenger_elite2_shotgun_tactician_ma": {
+   "name": "Hound Shotgun",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.dtn_animals_bouncer2_melee2_fists_mb": {
+   "name": "Mauler",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.dtn_tyger_claws_biker1_ranged1_nue_wa": {
+   "name": "Female Biker",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.dtn_valentinos_grunt2_ranged2_ajax_ma": {
+   "name": "Valentino Male",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.ep1_combat_zone_citizen_barghest_wa": {
+   "name": "Female Barghest Citizen",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.fixer_kirk": {
+   "name": "Kirk Sawyer",
+   "ammCategory": "Valentinos",
+   "castKey": "kirk_sawyer",
+   "faction": "Valentinos"
+  },
+  "Character.gle_militech_enforcer3_gunner3_HMG_mb_elite": {
+   "name": "Militech Enforcer",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.gle_militech_ranger2_ranged2_ajax_ma": {
+   "name": "Ranger",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.gle_ncpd_hwp_gunner2_defender_mb_rare": {
+   "name": "Tactical Officer",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.gle_valentinos_machete_hmelee3_machete_mb_elite": {
+   "name": "Valentino Machete",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.high_scavenger_android_android2_pulsar_ma": {
+   "name": "Combat Robot",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.hil_arasaka_ninja_fmelee3_katana_wa_elite": {
+   "name": "Arasaka Female Ninja Katana",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.hil_militech_tech_grenadier2_omaha_ma_rare": {
+   "name": "Tech",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.hpark_kurtz_soldier1_ranged2_rifle_ma": {
+   "name": "Male Dogtown Soldier",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.jpn_tyger_claws_gangster1_melee1_knife_wa": {
+   "name": "Female Gangster",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.jpn_tyger_claws_kunoichi_fmelee3_katana_wa_elite": {
+   "name": "Female Katana",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.jpn_tyger_claws_ozeki_hmelee3_kanabo_mb": {
+   "name": "Male Big Melee",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.jurij": {
+   "name": "Yuri",
+   "ammCategory": "Barghest",
+   "castKey": "jurij",
+   "faction": "Barghest"
+  },
+  "Character.kab_trauma_rare_officer_chao_ma": {
+   "name": "Officer",
+   "ammCategory": "Trauma Team",
+   "faction": "TraumaTeam"
+  },
+  "Character.kab_trauma_soldier_ranged2_dian_ma": {
+   "name": "Trauma Team Soldier",
+   "ammCategory": "Trauma Team",
+   "castKey": "soldier",
+   "faction": "TraumaTeam"
+  },
+  "Character.kab_tyger_claws_biker2_ranged2_shingen_ma": {
+   "name": "Male Ranged",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.kab_tyger_claws_biker2_ranged2_shingen_wa": {
+   "name": "Female Ranged",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.kab_tyger_claws_martial_fmelee2_katana_ma_rare": {
+   "name": "Male Katana",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.kruger": {
+   "name": "Albert Murphy",
+   "ammCategory": "Barghest",
+   "castKey": "murphy",
+   "faction": "Barghest"
+  },
+  "Character.lch_scavenger_elite3_sniper2_grad_ma": {
+   "name": "Scavenger Sniper",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.lizzies_barman": {
+   "name": "Mateo Thiago",
+   "ammCategory": "Mox",
+   "castKey": "mateo",
+   "faction": "TheMox"
+  },
+  "Character.lizzies_bouncer": {
+   "name": "Rita Wheeler",
+   "ammCategory": "Mox",
+   "castKey": "lizzies_bouncer",
+   "faction": "TheMox"
+  },
+  "Character.lizzies_mox_female_dj": {
+   "name": "Lizzies DJ",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.lizzies_mox_female_waitress": {
+   "name": "Lizzies Waitress",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.lizzies_mox_male_gimp": {
+   "name": "Lizzies Male Gimp",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.ma_bls_ina_se1_17_outpost_miniboss": {
+   "name": "Bruce Ward",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.ma_bls_se5_07_outpost_miniboss": {
+   "name": "Rufus McBride",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.ma_cct_dtn_03_scav_driver": {
+   "name": "Sergei",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.ma_hey_gle_02_outpost_miniboss": {
+   "name": "Zoe Alonzo",
+   "ammCategory": "Valentinos",
+   "castKey": "miniboss",
+   "faction": "Valentinos"
+  },
+  "Character.ma_hey_gle_02_valentinos_grunt2_ranged2_ajax_ma_Rogelio_Cruz": {
+   "name": "Rogelio Cruz",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.ma_hey_rey_06_outpost_miniboss": {
+   "name": "Miguel Rodrigez",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.ma_hey_spr_11_outpost_miniboss": {
+   "name": "Denzel Cryer",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.ma_pac_cvi_12_outpost_miniboss": {
+   "name": "Stanislaus Zbyszko",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.ma_pac_cvi_15_droid": {
+   "name": "Scavenger Robot",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.ma_pac_wwd_02_outpost_miniboss": {
+   "name": "Anton Kolev",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.ma_std_arr_03_outpost_miniboss": {
+   "name": "Darius Miles",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.ma_std_rcr_08_outpost_miniboss": {
+   "name": "Olga Elisabeth Longmead",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.ma_std_rcr_18_outpost_miniboss": {
+   "name": "Paul Craven",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.ma_wat_kab_06_shard_ganger": {
+   "name": "Male Biker",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.ma_wat_lch_01_outpost_miniboss": {
+   "name": "Barry Alken",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.ma_wat_lch_08_outpost_miniboss": {
+   "name": "Mokomichi 'Motorboy' Yamada",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.ma_wat_nid_01_outpost_miniboss": {
+   "name": "Yelena Sidorova",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.ma_wat_nid_02_outpost_miniboss": {
+   "name": "Tom Ayer",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.ma_wat_nid_06_outpost_miniboss": {
+   "name": "Kaiser Herzog",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.ma_wat_nid_15_maelstrom_dying": {
+   "name": "Maelstrom Cultist",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.ma_wbr_jpn_20_miniboss_bodyguard1": {
+   "name": "Tyger Claw Bodyguard",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.ma_wbr_jpn_20_outpost_miniboss": {
+   "name": "Shinobu Imai",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.main_boss_royce": {
+   "name": "Royce (Boss Version)",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.main_boss_sasquatch": {
+   "name": "Sasquatch",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.maxtac_rifle_ma_elite": {
+   "name": "Male MaxTac Operator",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.maxtac_rifle_wa_elite": {
+   "name": "Female MaxTac Operator",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.mon_kurtz_base_minotaur": {
+   "name": "Barghest Mech",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.mon_kurtz_exo": {
+   "name": "Barghest Centaur",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.mq002_scavenger_netrunner": {
+   "name": "Scav Netrunner",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.mq010_barry": {
+   "name": "Barry",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.mq010_policeman": {
+   "name": "Juan Mendez",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.mq010_policewoman": {
+   "name": "Nadia Petrova",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.mq015_seller": {
+   "name": "Arasaka Seller",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.mq019_technician": {
+   "name": "Asa Risu (Technician)",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.mq021_nomad_scooter": {
+   "name": "Jake Scooter",
+   "ammCategory": "Nomad",
+   "castKey": "scooter",
+   "faction": "Aldecaldos"
+  },
+  "Character.mq021_scooter_wife": {
+   "name": "Aldecaldo Driver",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.mq025_buck": {
+   "name": "Buck Arnold",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.mq025_cesar": {
+   "name": "César Diego Ruiz",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.mq025_cesars_girl": {
+   "name": "Micaela Ruiz",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.mq025_razor": {
+   "name": "Razor Hugh",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.mq025_rhino": {
+   "name": "Rhino",
+   "ammCategory": "Animals",
+   "castKey": "rhino",
+   "faction": "Animals"
+  },
+  "Character.mq025_voodooboy_female": {
+   "name": "Voodoo Girl",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.mq025_voodooboy_male": {
+   "name": "Voodoo Boy",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.mq026_mal_handgunner": {
+   "name": "Male Maelstrom Grunt",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.mq026_mal_tank": {
+   "name": "Male Maelstrom Elite",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.mq029_james": {
+   "name": "James Ito",
+   "ammCategory": "Tyger Claws",
+   "castKey": "james",
+   "faction": "TygerClaws"
+  },
+  "Character.mq030_max_tac_no_combat": {
+   "name": "MaxTac Soldier",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.mq030_melisa": {
+   "name": "Melissa Rory",
+   "ammCategory": "NCPD",
+   "castKey": "mq030_cyberpsycho",
+   "faction": "NCPD"
+  },
+  "Character.mq304_jago_bodyguard_01": {
+   "name": "Charles Graham",
+   "ammCategory": "Barghest",
+   "castKey": "bodyguard_01",
+   "faction": "Barghest"
+  },
+  "Character.ncpd_minotaur": {
+   "name": "NCPD Minotaur",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.nid_03_haruo": {
+   "name": "Hwangbo Dong-Gun",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.nok_ncpd_enforcer_shotgun2_tactician_ma_rare": {
+   "name": "Shotgun Enforcer",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.nok_ncpd_investigator_officer_omaha_ma": {
+   "name": "Investigator",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.prevention_android_rifle_ma": {
+   "name": "Beat Cop",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.prevention_maxtac_rifle_wa": {
+   "name": "Female MaxTac Soldier",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.prevention_police_handgun_ma": {
+   "name": "Male Police",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.prevention_police_handgun_wa": {
+   "name": "Female Police",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q000_corpo_abernathy": {
+   "name": "Susan Abernathy",
+   "ammCategory": "Arasaka",
+   "castKey": "abernathy",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_arasaka_f_corporate": {
+   "name": "Female Arasaka Corpo",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_arasaka_m_cleaner": {
+   "name": "Classified Data",
+   "ammCategory": "Arasaka",
+   "castKey": "cleaner",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_arasaka_m_receptionist": {
+   "name": "Stanley Judith",
+   "ammCategory": "Arasaka",
+   "castKey": "stanley",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_arasaka_security": {
+   "name": "Male Guard",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_arasaka_security_wa": {
+   "name": "Female Guard",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_assistant": {
+   "name": "Carter Smith",
+   "ammCategory": "Arasaka",
+   "castKey": "assistant",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_friend": {
+   "name": "Frank Nostra",
+   "ammCategory": "Arasaka",
+   "castKey": "frank",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_jenkins": {
+   "name": "Arthur Jenkins",
+   "ammCategory": "Arasaka",
+   "castKey": "jenkins",
+   "faction": "Arasaka"
+  },
+  "Character.q000_corpo_mox_bouncer": {
+   "name": "Corpo Mox Bouncer",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.q000_corpo_netrunner": {
+   "name": ">>Slice543<<",
+   "ammCategory": "Arasaka",
+   "castKey": "netrunner",
+   "faction": "Arasaka"
+  },
+  "Character.q000_kid_bar_bouncer": {
+   "name": "Valentino Bouncer",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_bar_kirks_bodyguard": {
+   "name": "Big Joe",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_bar_patron_male_01": {
+   "name": "Lucas Palmer",
+   "ammCategory": "Valentinos",
+   "castKey": "lucas",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_bar_patron_male_02": {
+   "name": "Daniel Duarte",
+   "ammCategory": "Valentinos",
+   "castKey": "male_02",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_bar_patron_male_03": {
+   "name": "Mateo Lorenzo",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_bar_waitress": {
+   "name": "Gustav",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_bar_woman": {
+   "name": "Irene Hermoso",
+   "ammCategory": "Valentinos",
+   "castKey": "woman",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_coyote_staffer": {
+   "name": "Camilo Castilla",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_hooker": {
+   "name": "Sofia Rossi",
+   "ammCategory": "Valentinos",
+   "castKey": "hooker",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_hostile_ganger_01": {
+   "name": "6th Leader",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.q000_kid_marcus": {
+   "name": "Marcus Barros",
+   "ammCategory": "Valentinos",
+   "castKey": "marcus",
+   "faction": "Valentinos"
+  },
+  "Character.q000_kid_parking_corpo_bodyguard": {
+   "name": "Sumo",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q000_kid_parking_kaoru": {
+   "name": "Kaoru",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q000_kid_parking_officer_female": {
+   "name": "Parking Officer",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q000_kid_parking_stints": {
+   "name": "Henry Stints",
+   "ammCategory": "NCPD",
+   "castKey": "stints",
+   "faction": "NCPD"
+  },
+  "Character.q000_lizzies_mox_male": {
+   "name": "Male Mox Grunt",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.q000_tutorial_course_04_fistfigher_full_fists": {
+   "name": "Arasaka VR Robot",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q001_scavenger_boss": {
+   "name": "Scavenger Boss",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.q001_scavenger_dead_man": {
+   "name": "Scavenger Bathtub Victim",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.q003_militech_mech": {
+   "name": "Militech Minotaur",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.q004_prostitute": {
+   "name": "Lizzies Joytoy",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.q005_arasaka_kill_squad_4_officer": {
+   "name": "Assault Squad Commander",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q101_arasaka_soulkilling_agents": {
+   "name": "Soulkiller Agent",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q101_pilot": {
+   "name": "Trauma Team Pilot",
+   "ammCategory": "Trauma Team",
+   "faction": "TraumaTeam"
+  },
+  "Character.q101_soulkiller_fem": {
+   "name": "Soulkiller",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q103_raffen_nash": {
+   "name": "Nash Bane",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.q103_raffen_shiv_boss_alpha": {
+   "name": "Wraith Female",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.q104_arasaka_av_droid": {
+   "name": "Kang Tao Robot",
+   "ammCategory": "Kang Tao",
+   "faction": "KangTao"
+  },
+  "Character.q104_av_pilot": {
+   "name": "Pilot",
+   "ammCategory": "Kang Tao",
+   "castKey": "pilot",
+   "faction": "KangTao"
+  },
+  "Character.q104_gas_station_kangtao_shotgun_tier2": {
+   "name": "Kang Tao Soldier",
+   "ammCategory": "Kang Tao",
+   "faction": "KangTao"
+  },
+  "Character.q104_gas_station_kangtao_shotgun_tier3": {
+   "name": "Gunner",
+   "ammCategory": "Kang Tao",
+   "castKey": "gunner",
+   "faction": "KangTao"
+  },
+  "Character.q104_kang_paramedic": {
+   "name": "Kang Tao Paramedic",
+   "ammCategory": "Kang Tao",
+   "castKey": "paramedic",
+   "faction": "KangTao"
+  },
+  "Character.q104_pp_drones": {
+   "name": "Kang Tao Drone",
+   "ammCategory": "Kang Tao",
+   "faction": "KangTao"
+  },
+  "Character.q105_lizzies_boss": {
+   "name": "Susanna Quinn",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.q108_akira": {
+   "name": "Akira",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q108_arasaka_f_rifle_Alpha": {
+   "name": "Female Agent 2020",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q108_arasaka_m_shotgun": {
+   "name": "Male Agent 2020",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q108_toshiro": {
+   "name": "Toshiro",
+   "ammCategory": "Arasaka",
+   "castKey": "toshiro",
+   "faction": "Arasaka"
+  },
+  "Character.q110_esc_voodooboys_netrunner3_netrunner3_quasar_wa_elite": {
+   "name": "Female Voodoo Netrunner",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_grann_ertha": {
+   "name": "Ertha Ojasma",
+   "ammCategory": "Voodoo Boys",
+   "castKey": "grann_ertha",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_netwatch_agent": {
+   "name": "Bryce Mosley",
+   "ammCategory": "Netwatch",
+   "castKey": "agent",
+   "faction": "NetWatch"
+  },
+  "Character.q110_placide_girlfriend": {
+   "name": "Emilie Massenat",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_sermon_leader": {
+   "name": "Noel Ducael",
+   "ammCategory": "Voodoo Boys",
+   "castKey": "sermon_leader",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_tineptune": {
+   "name": "Male Voodoo Netrunner",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_vdb_elder_1": {
+   "name": "Elder Netrunner 1",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_vdb_elder_2": {
+   "name": "Elder Netrunner 2",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_vdb_elder_3": {
+   "name": "Elder Netrunner 3",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_vdb_elder_4": {
+   "name": "Elder Netrunner 4",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q110_vdb_elder_5": {
+   "name": "Elder Netrunner 5",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.q112_parade_crowd_female": {
+   "name": "Female Parade Spectator",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q112_parade_officer_soldier1_ranged3_masamune_mah_rare": {
+   "name": "Arasaka Soldier",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q113_arasaka_board_female": {
+   "name": "Female Kiji Board Member",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q113_estate_mansion_female_guard_rifleman": {
+   "name": "Female Cyborg",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q114_arasaka_netnest_mech_friendly_quest": {
+   "name": "Arasaka Minotaur",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q115_arasaka_jungle_droid_rifle": {
+   "name": "Arasaka Robot",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q115_solo_nest_arasaka_heavy_gunner_elite": {
+   "name": "Juggernaut",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q201_doctor_scientist": {
+   "name": "Prof. Sachiko Kusama",
+   "ammCategory": "Arasaka",
+   "castKey": "doctor_scientist",
+   "faction": "Arasaka"
+  },
+  "Character.q201_space_scientist": {
+   "name": "Female Space Scientist",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.q301_shuttle_fs_android_02": {
+   "name": "FSS Robot",
+   "ammCategory": "NUSA",
+   "castKey": "android_01",
+   "faction": "NUSA"
+  },
+  "Character.q301_shuttle_fs_griffin": {
+   "name": "FSS Drone",
+   "ammCategory": "NUSA",
+   "faction": "NUSA"
+  },
+  "Character.q302_militech_chimera": {
+   "name": "Chimera 0005-C M",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.q303_kurtz_guard_paradise_ma_01": {
+   "name": "Paradise Male Security Guard",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.q303_kurtz_guard_paradise_wa_01": {
+   "name": "Paradise Female Security Guard",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.q303_paradise_bennett": {
+   "name": "Chester Bennett",
+   "ammCategory": "Barghest",
+   "castKey": "bennett",
+   "faction": "Barghest"
+  },
+  "Character.q303_paradise_jago": {
+   "name": "Jago Szabó",
+   "ammCategory": "Barghest",
+   "castKey": "jago",
+   "faction": "Barghest"
+  },
+  "Character.q305_bunker_security": {
+   "name": "Female Recon",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.q305_cerberus_robot": {
+   "name": "Cerberus Unit",
+   "ammCategory": "Militech",
+   "castKey": "robot",
+   "faction": "Militech"
+  },
+  "Character.q305_maxtac_droid": {
+   "name": "MaxTac Droid",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q305_maxtac_heavy": {
+   "name": "MaxTac Heavy",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q305_maxtac_miniboss_frifle_wa": {
+   "name": "Faye Russo - MaxTac",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q305_maxtac_miniboss_fshotgun_mb": {
+   "name": "Dallas Foster - MaxTac",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q305_maxtac_miniboss_mantis_ma": {
+   "name": "Asher Peterson - MaxTac",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q305_maxtac_miniboss_netrunner_ma": {
+   "name": "MaxTac Netrunner",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.q305_nusa_agent": {
+   "name": "FIA Agent",
+   "ammCategory": "NUSA",
+   "castKey": "fia_agent",
+   "faction": "NUSA"
+  },
+  "Character.q306_black_ops_fast_ranged": {
+   "name": "Black Ops Operative",
+   "ammCategory": "NUSA",
+   "faction": "NUSA"
+  },
+  "Character.q306_black_ops_netrunner": {
+   "name": "Black Ops Netrunner",
+   "ammCategory": "NUSA",
+   "faction": "NUSA"
+  },
+  "Character.q306_black_ops_shotgunner": {
+   "name": "Black Ops Shotgunner",
+   "ammCategory": "NUSA",
+   "faction": "NUSA"
+  },
+  "Character.q306_black_ops_wa": {
+   "name": "Black Ops Operative Female",
+   "ammCategory": "NUSA",
+   "faction": "NUSA"
+  },
+  "Character.q306_fia_agent_corpo_scene_ma": {
+   "name": "Suspicious Traveler",
+   "ammCategory": "NUSA",
+   "faction": "NUSA"
+  },
+  "Character.q306_fia_agent_corpo_scene_wa": {
+   "name": "Female Suspicious Traveler",
+   "ammCategory": "NUSA",
+   "faction": "NUSA"
+  },
+  "Character.rcr_sixthstreet_menace1_shotgun2_igla_ma": {
+   "name": "Gang Member",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.rcr_sixthstreet_veteran3_ranged2_ajax_ma": {
+   "name": "Sarge",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.rcr_wraiths_strongarms_hmelee3_fists_mb_elite": {
+   "name": "Wraith Fists",
+   "ammCategory": "Wraiths",
+   "faction": "Wraiths"
+  },
+  "Character.rey_valentinos_elite3_ranged3_dual_ma_elite": {
+   "name": "Valentino Elite",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.rey_valentinos_grunt1_melee1_baseball_wa": {
+   "name": "Valentino Baseball",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.rey_valentinos_shotgun3_shotgun3_testera_ma_elite": {
+   "name": "Valentino Shotgun",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.sa_1a_restricted": {
+   "name": "Male Tyger Restricted",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.sixthstreet_menace1_fshotgun2_tactician_wa_rare": {
+   "name": "Female Member",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.spr_valentinos_grunt1_ranged1_nova_wa": {
+   "name": "Valentino Nova",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.sq011_patricia": {
+   "name": "Patricia",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq011_tinitus_ma": {
+   "name": "Tinnitus Male Member",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq011_tinitus_mb": {
+   "name": "Tinnitus Male Member Variant",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq011_tinitus_wa": {
+   "name": "Tinnitus Female Member",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq011_totentanz_female_crowd": {
+   "name": "Tinnitus Crowd",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq012_animal_hammer": {
+   "name": "Male Undertaker",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.sq012_animal_officer_beta_female": {
+   "name": "Female Undertaker",
+   "ammCategory": "Animals",
+   "faction": "Animals"
+  },
+  "Character.sq012_det_yu": {
+   "name": "Det. Harold Han",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.sq018_gle_01_dad": {
+   "name": "Marlon Fuscino",
+   "ammCategory": "Valentinos",
+   "castKey": "gle_01_dad",
+   "faction": "Valentinos"
+  },
+  "Character.sq018_gle_01_mom": {
+   "name": "Isabella Fuscino",
+   "ammCategory": "Valentinos",
+   "castKey": "gle_01_mom",
+   "faction": "Valentinos"
+  },
+  "Character.sq018_ma_valentinos": {
+   "name": "Valentino Funeral",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.sq018_rey_01_girlfriend": {
+   "name": "Martha Young Funeral",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.sq021_traumateam": {
+   "name": "Paramedic",
+   "ammCategory": "Trauma Team",
+   "faction": "TraumaTeam"
+  },
+  "Character.sq023_guard": {
+   "name": "Studio Security",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.sq023_vasquez": {
+   "name": "Officer Vasquez",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.sq024_luigi": {
+   "name": "Male Aldecado Grunt",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.sq024_tt": {
+   "name": "Support",
+   "ammCategory": "Trauma Team",
+   "faction": "TraumaTeam"
+  },
+  "Character.sq025_mean_mls_02_ajax": {
+   "name": "Ajax",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq026_hiromi": {
+   "name": "Hiromi Sato",
+   "ammCategory": "Tyger Claws",
+   "castKey": "hiromi",
+   "faction": "TygerClaws"
+  },
+  "Character.sq026_tc_leader_01": {
+   "name": "Jun Azegami",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.sq027_militech_escort": {
+   "name": "Militech Escort",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.sq027_nomads_defense_male": {
+   "name": "Male Nomad Grunt",
+   "ammCategory": "Nomad",
+   "faction": "Aldecaldos"
+  },
+  "Character.sq031_maelstrom_ajax": {
+   "name": "Netrunner Male",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq031_maelstrom_melee_female_elite": {
+   "name": "Female Maelstrom Elite",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sq031_maelstrom_strong_shotgunner_elite": {
+   "name": "Maelstrom Strong",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sts_ep1_01_nika": {
+   "name": "Nika Yankovich",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.sts_ep1_01_rifle_wa": {
+   "name": "Female Dogtown Scavenger",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.sts_ep1_03_miniboss_placeholder": {
+   "name": "Yasha Ivanov",
+   "ammCategory": "Scavenger",
+   "castKey": "guard",
+   "faction": "Scavengers"
+  },
+  "Character.sts_ep1_06_cop": {
+   "name": "Hank Davis",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.sts_ep1_06_enemy_rifle_suit_wa_outside_sts": {
+   "name": "Female Barghest Sergeant",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.sts_ep1_08_kgb_boss": {
+   "name": "Boris Ribakov",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  },
+  "Character.sts_ep1_10_bill": {
+   "name": "Bill Mitchell",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.sts_ep1_10_charles": {
+   "name": "Charles Wilson",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.sts_ep1_12_courier": {
+   "name": "Supplier",
+   "ammCategory": "Barghest",
+   "faction": "Barghest"
+  },
+  "Character.sts_ep1_12_milko_alexis": {
+   "name": "Milko",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.sts_ep1_12_voodooboy_ranged2_sidewinder_wa": {
+   "name": "Dogtown Voodoo Girl",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.sts_hey_gle_05_el_gallo": {
+   "name": "El Gallo",
+   "ammCategory": "Valentinos",
+   "castKey": "gallo",
+   "faction": "Valentinos"
+  },
+  "Character.sts_hey_rey_01_gustavo": {
+   "name": "Gustavo Orta",
+   "ammCategory": "Valentinos",
+   "castKey": "gustavo",
+   "faction": "Valentinos"
+  },
+  "Character.sts_hey_rey_08_karubo": {
+   "name": "Karubo Barei",
+   "ammCategory": "Valentinos",
+   "castKey": "karubo",
+   "faction": "Valentinos"
+  },
+  "Character.sts_hey_spr_01_jose": {
+   "name": "José Luis",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.sts_hey_spr_01_valentino_ranged_female": {
+   "name": "Valentino Sniper",
+   "ammCategory": "Valentinos",
+   "faction": "Valentinos"
+  },
+  "Character.sts_std_arr_06_sixthstreet_patrol2_ranged2_ajax_wa": {
+   "name": "Female Soldier",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.sts_std_arr_09_enemy_rifle": {
+   "name": "Female Maelstrom Grunt",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.sts_wat_kab_05_aloise_daquin": {
+   "name": "Alois Daquin",
+   "ammCategory": "Arasaka",
+   "castKey": "aloise",
+   "faction": "Arasaka"
+  },
+  "Character.sts_wat_kab_07_beaten_prostitute": {
+   "name": "Lizzies Male Gimp Jacket",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.sts_wat_kab_07_jotaro": {
+   "name": "Jotaro Shobo",
+   "ammCategory": "Tyger Claws",
+   "castKey": "jotaro",
+   "faction": "TygerClaws"
+  },
+  "Character.sts_wat_kab_101_drone_security": {
+   "name": "Militech Drone",
+   "ammCategory": "Militech",
+   "faction": "Militech"
+  },
+  "Character.sts_wat_kab_107_taki_kenmochi": {
+   "name": "Taki Kenmochi",
+   "ammCategory": "Tyger Claws",
+   "faction": "TygerClaws"
+  },
+  "Character.sts_wat_nid_01_lizzie": {
+   "name": "Mox Bouncer",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.sts_wat_nid_07_aaron": {
+   "name": "Aaron McCarlson",
+   "ammCategory": "NCPD",
+   "faction": "NCPD"
+  },
+  "Character.sts_wbr_hil_06_wyatt_alken": {
+   "name": "Veteran",
+   "ammCategory": "6th Street",
+   "faction": "SixthStreet"
+  },
+  "Character.taxiAssassin_001": {
+   "name": "Taxi Assassin 1",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.taxiAssassin_002": {
+   "name": "Taxi Assassin 2",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.taxiAssassin_003": {
+   "name": "Taxi Assassin 3",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.the_mox_1_ranged1_lexington_wa": {
+   "name": "Female Mox Grunt",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.the_mox_elite3_fmelee3_mantis_wa_elite": {
+   "name": "Female Mox Elite",
+   "ammCategory": "Mox",
+   "faction": "TheMox"
+  },
+  "Character.trauma_rare_officer_chao_ma": {
+   "name": "Male Medic",
+   "ammCategory": "Trauma Team",
+   "faction": "TraumaTeam"
+  },
+  "Character.troyAssassinTemplate": {
+   "name": "Arasaka Ninja",
+   "ammCategory": "Arasaka",
+   "faction": "Arasaka"
+  },
+  "Character.voodooboys_grunt1_fmelee2rare_baseball_ma_rare": {
+   "name": "Voodoo Boy Baseball",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.voodooboys_grunt1_ranged2_sidewinder_wa": {
+   "name": "Voodoo Girl Ranged",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.voodooboys_grunt3coat_shotgun3_zhuo_ma_elite": {
+   "name": "Voodoo Boy Elite",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.wat_nid_foodshop_02": {
+   "name": "Dietlinde",
+   "ammCategory": "Maelstrom",
+   "faction": "Maelstrom"
+  },
+  "Character.we_ep1_05_mini_boss": {
+   "name": "Ayo Zarin",
+   "ammCategory": "Voodoo Boys",
+   "faction": "VoodooBoys"
+  },
+  "Character.we_ep1_17_miniboss": {
+   "name": "Modified Arasaka MRS-071 Drone",
+   "ammCategory": "Scavenger",
+   "faction": "Scavengers"
+  }
+ },
+ "needsReview": {
+  "Character.Alt": {
+   "name": "Alt",
+   "ammCategory": "Main Characters"
+  },
+  "Character.Bouncer": {
+   "name": "Bouncer",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "totentanz_bouncer"
+  },
+  "Character.BrainhackNPC_ma": {
+   "name": "Lucas (So Mi's ex)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.ChildRich": {
+   "name": "Citizen Rich Child",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.CitizenRichFemale": {
+   "name": "Rich Woman",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.CitizenRichMaleCasual": {
+   "name": "Male Rich",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Claire": {
+   "name": "Claire",
+   "ammCategory": "Side Characters"
+  },
+  "Character.CookMale": {
+   "name": "Male Waiter",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.CorpoMan": {
+   "name": "Male After Work",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.CorpoWomanCorporat": {
+   "name": "Female Corpo",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.CreoleMan": {
+   "name": "Male Creole",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.CreoleWoman": {
+   "name": "Female Creole",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Delamain": {
+   "name": "Delamain",
+   "ammCategory": "Side Characters",
+   "castKey": "delamain"
+  },
+  "Character.Denny": {
+   "name": "Denny",
+   "ammCategory": "Samurai",
+   "castKey": "denny"
+  },
+  "Character.Dex_bodyguard": {
+   "name": "Oleg Darkevich",
+   "ammCategory": "Side Characters",
+   "castKey": "dex_bodyguard"
+  },
+  "Character.Dexter": {
+   "name": "Dexter DeShawn",
+   "ammCategory": "Fixer"
+  },
+  "Character.Drinks": {
+   "name": "Male Vendor",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Elizabeth_Peralez": {
+   "name": "Elizabeth Peralez",
+   "ammCategory": "Side Characters",
+   "castKey": "elizabeth"
+  },
+  "Character.Emmerick": {
+   "name": "Emmerick Bronson",
+   "ammCategory": "Side Characters",
+   "castKey": "emmerick"
+  },
+  "Character.Evelyn": {
+   "name": "Evelyn",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Fingers": {
+   "name": "Finn Gerstatt",
+   "ammCategory": "Ripperdoc",
+   "castKey": "fingers"
+  },
+  "Character.FreakFemale": {
+   "name": "Female Freak",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.FreakFemale_q112": {
+   "name": "Female Freak Quest",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.FreakMale": {
+   "name": "Male Freak",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Henry": {
+   "name": "Henry",
+   "ammCategory": "Samurai",
+   "castKey": "henry"
+  },
+  "Character.HomelessFemale": {
+   "name": "Female Homeless",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.HomelessMan": {
+   "name": "Male Homeless",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Jackie": {
+   "name": "Jackie",
+   "ammCategory": "Main Characters"
+  },
+  "Character.Jefferson_Peralez": {
+   "name": "Jefferson Peralez",
+   "ammCategory": "Side Characters",
+   "castKey": "jefferson"
+  },
+  "Character.Judy": {
+   "name": "Judy",
+   "ammCategory": "Main Characters"
+  },
+  "Character.JunkieFemale": {
+   "name": "Female Junkie",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Kerry": {
+   "name": "Kerry Eurodyne",
+   "ammCategory": "Main Characters",
+   "castKey": "kerry"
+  },
+  "Character.LightCrowd_charterhill_ma": {
+   "name": "Male District Crowd",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.LightCrowd_charterhill_wa": {
+   "name": "Female District Crowd",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.LightCrowd_japantown_wa_quest": {
+   "name": "Female Japantown Quest",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Lizzy_Wizzy": {
+   "name": "Lizzy",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Lizzy_Wizzy_ep1": {
+   "name": "Lizzy Wizzy (PL)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.LowlifeMale": {
+   "name": "Male Lowlife",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.LowlifeMaleBig": {
+   "name": "Male Lowlife Big",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.LowlifeWoman": {
+   "name": "Female Lowlife",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Maiko": {
+   "name": "Maiko",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Mallrat": {
+   "name": "Mallrat",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.MediaWoman": {
+   "name": "Producer",
+   "ammCategory": "Media"
+  },
+  "Character.MedicalMale": {
+   "name": "Male Nurse",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Misty": {
+   "name": "Misty",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Monk": {
+   "name": "Male Monk",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Nancy": {
+   "name": "Nancy",
+   "ammCategory": "Samurai",
+   "castKey": "patricia"
+  },
+  "Character.NightlifeFemaleDriver": {
+   "name": "Female Nightlife Driver",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.NightlifeWoman": {
+   "name": "Hood Hottie",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Nix": {
+   "name": "Nix",
+   "ammCategory": "Samurai",
+   "castKey": "nix"
+  },
+  "Character.NonBinaryFemaleBodyNightlife": {
+   "name": "Nonbinary Female Nightlife",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.NonBinaryMaleBodyPosh": {
+   "name": "Nonbinary Male Rich",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.NurseFemale": {
+   "name": "Female Nurse",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ObeseMaleNightlife": {
+   "name": "Male Nightlife Obese",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Ogawa": {
+   "name": "Ogawa",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Ozob": {
+   "name": "Ozob",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Padre": {
+   "name": "Sebastian Ibarra",
+   "ammCategory": "Fixer",
+   "castKey": "padre"
+  },
+  "Character.Panam": {
+   "name": "Panam",
+   "ammCategory": "Main Characters"
+  },
+  "Character.ReligiousFemale": {
+   "name": "Female Monk",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Riot_Barman": {
+   "name": "Ralph Logan",
+   "ammCategory": "Side Characters",
+   "castKey": "riot_barman"
+  },
+  "Character.Riot_Bouncer": {
+   "name": "Jermaine Norton",
+   "ammCategory": "Side Characters",
+   "castKey": "bouncer"
+  },
+  "Character.Rogue": {
+   "name": "Rogue",
+   "ammCategory": "Main Characters"
+  },
+  "Character.Roxanne": {
+   "name": "Roxanne Sumner",
+   "ammCategory": "Side Characters",
+   "castKey": "roxanne"
+  },
+  "Character.Santiago": {
+   "name": "Santiago Aldecaldo",
+   "ammCategory": "Side Characters",
+   "castKey": "santiago"
+  },
+  "Character.ServiceDancerFemale": {
+   "name": "Tube Dancer Ground",
+   "ammCategory": "Joytoys"
+  },
+  "Character.ServiceDiningWoman": {
+   "name": "Waitress Diner",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ServiceTubeDancerFemale": {
+   "name": "Tube Dancer",
+   "ammCategory": "Joytoys"
+  },
+  "Character.SexworkerFemale": {
+   "name": "Female Sexworker",
+   "ammCategory": "Joytoys"
+  },
+  "Character.SexworkerFemaleDoll": {
+   "name": "Female Doll",
+   "ammCategory": "Joytoys"
+  },
+  "Character.SexworkerMale": {
+   "name": "Male Sexworker",
+   "ammCategory": "Joytoys"
+  },
+  "Character.SexworkerMaleDoll": {
+   "name": "Male Doll",
+   "ammCategory": "Joytoys"
+  },
+  "Character.SlackerFemale": {
+   "name": "Female Slacker",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.SlackerMale": {
+   "name": "Male Slacker",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Smasher": {
+   "name": "Adam Smasher",
+   "ammCategory": "Main Characters",
+   "castKey": "smasher"
+  },
+  "Character.Sobchak": {
+   "name": "River",
+   "ammCategory": "Main Characters"
+  },
+  "Character.Stanley_Media": {
+   "name": "Stanley Media",
+   "ammCategory": "Media",
+   "castKey": "stanley_media"
+  },
+  "Character.Steve": {
+   "name": "Steve Sanchez",
+   "ammCategory": "Side Characters",
+   "castKey": "steve"
+  },
+  "Character.TPP_Player_Cutscene": {
+   "name": "Hover V",
+   "ammCategory": "At Your Own Risk"
+  },
+  "Character.Takemura": {
+   "name": "Goro Takemura",
+   "ammCategory": "Main Characters"
+  },
+  "Character.Tbug": {
+   "name": "Tbug",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Tech_Junk_Woman": {
+   "name": "Female Vendor",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.TenantMale": {
+   "name": "Morning Crowd Male",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.TenantMaleBig": {
+   "name": "Male Tenant Big",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.TenantWoman": {
+   "name": "Morning Crowd Female",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Thompson": {
+   "name": "Lyle Thompson",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Tom": {
+   "name": "Tom Caldera",
+   "ammCategory": "Side Characters",
+   "castKey": "tom"
+  },
+  "Character.Tsutomu": {
+   "name": "Tsutomu",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Victor_Vector": {
+   "name": "Viktor Vektor",
+   "ammCategory": "Ripperdoc",
+   "castKey": "viktor"
+  },
+  "Character.Weyland": {
+   "name": "Crispin 'Squama' Weyland",
+   "ammCategory": "Side Characters"
+  },
+  "Character.Wilson": {
+   "name": "Robert Wilson",
+   "ammCategory": "Side Characters",
+   "castKey": "wilson"
+  },
+  "Character.WomanChubbyCorpo": {
+   "name": "Female Corpo Chubby",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.WorkerMale": {
+   "name": "Male Worker",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.WorkoutFemale": {
+   "name": "Workout Jock Female",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.WorkoutMale": {
+   "name": "Workout Jock Male",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.WorkoutMaleBig": {
+   "name": "Workout Jock Big Male",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.Zane_Jagger": {
+   "name": "Zane Jagger",
+   "ammCategory": "Side Characters",
+   "castKey": "zane"
+  },
+  "Character.activist": {
+   "name": "Activist",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "activist"
+  },
+  "Character.afterlife_merc_generic_medium_range_m_hard": {
+   "name": "Cyberpunk Merc Male",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.afterlife_merc_generic_medium_range_w_hard": {
+   "name": "Cyberpunk Female Rifle",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.alex": {
+   "name": "Alena Xenakis",
+   "ammCategory": "Main Characters",
+   "castKey": "alex"
+  },
+  "Character.arr_generic_grunt_ranged1_pulsar_ma": {
+   "name": "Male Security",
+   "ammCategory": "Misc"
+  },
+  "Character.babs": {
+   "name": "Babs Okoye",
+   "ammCategory": "Side Characters",
+   "castKey": "babs"
+  },
+  "Character.batty": {
+   "name": "Roy Batty (Blade Runner)",
+   "ammCategory": "Cameos"
+  },
+  "Character.bella": {
+   "name": "Aurore Cassel",
+   "ammCategory": "Side Characters",
+   "castKey": "bella"
+  },
+  "Character.bls_ina_se1_foodshop_01": {
+   "name": "Noah",
+   "ammCategory": "Side Characters"
+  },
+  "Character.boxingrobot_easy": {
+   "name": "Boxing Android",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.bree": {
+   "name": "Bree Whitney",
+   "ammCategory": "Side Characters",
+   "castKey": "bree"
+  },
+  "Character.cbj_ep1_001_cyberjunkie": {
+   "name": "Wesley Hunt",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_002_cyberjunkie": {
+   "name": "Maggie Isley",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_003_cyberjunkie": {
+   "name": "Jacob Bernard",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_004_cyberjunkie": {
+   "name": "Garry Bates",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_005_cyberjunkie": {
+   "name": "Cody Crosby",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_006_cyberjunkie": {
+   "name": "David Dover",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_007_cyberjunkie": {
+   "name": "Chester Hamilton",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_008_cyberjunkie": {
+   "name": "Jacqueline Peele",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_009_cyberjunkie": {
+   "name": "Sean McMillan",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_010_cyberjunkie": {
+   "name": "Greg Wilson",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cbj_ep1_011_cyberjunkie": {
+   "name": "Andrew Newman",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.cct_dtn_ripdoc_01": {
+   "name": "Pacifica Ripperdoc",
+   "ammCategory": "Ripperdoc"
+  },
+  "Character.civilianguard_corporat_ranged1_ma": {
+   "name": "Male Corpo Pistol",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.civilianguard_corporat_ranged1_wa": {
+   "name": "Female Corpo Pistol",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.cz_con_junkshop_01": {
+   "name": "Laura May",
+   "ammCategory": "Side Characters"
+  },
+  "Character.cz_con_ripdoc_01": {
+   "name": "Costin Lahovary",
+   "ammCategory": "Ripperdoc",
+   "castKey": "cz_con_ripdoc_01"
+  },
+  "Character.cz_monument_foodshop_01": {
+   "name": "Helen Wandoo",
+   "ammCategory": "Side Characters"
+  },
+  "Character.cz_monument_ripperdoc_anderson": {
+   "name": "Anthony Anderson",
+   "ammCategory": "Ripperdoc"
+  },
+  "Character.cz_stadium_clothing_01": {
+   "name": "David Walker",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.cz_stadium_junk_01_marcin_i": {
+   "name": "Marcin Iwinski",
+   "ammCategory": "Cameos"
+  },
+  "Character.cz_stadium_junk_01_michal_k": {
+   "name": "Michal Kicinski",
+   "ammCategory": "Cameos"
+  },
+  "Character.dakota_smith": {
+   "name": "Dakota Smith",
+   "ammCategory": "Fixer",
+   "castKey": "dakota"
+  },
+  "Character.dante": {
+   "name": "Dante Caruso",
+   "ammCategory": "Side Characters",
+   "castKey": "dante"
+  },
+  "Character.dyno": {
+   "name": "Dino Dinovic",
+   "ammCategory": "Fixer",
+   "castKey": "dyno"
+  },
+  "Character.ep1_combat_zone_citizen_business_ma": {
+   "name": "Businessman",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ep1_combat_zone_citizen_pacific_wa": {
+   "name": "Female Dogtown Resident",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ep1_combat_zone_citizen_stacks_child": {
+   "name": "Dogtown Child",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.farida": {
+   "name": "Farida Nazeri",
+   "ammCategory": "Side Characters",
+   "castKey": "farida"
+  },
+  "Character.generic_netrunner_netrunner_chao_wa_rare_ow_city_scene": {
+   "name": "Female Netrunner Generic",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.gillean_jordan": {
+   "name": "Gillean Jordan",
+   "ammCategory": "Media",
+   "castKey": "gillean_jordan"
+  },
+  "Character.gorira": {
+   "name": "Actor Bushido X Gorira",
+   "ammCategory": "Media"
+  },
+  "Character.grace": {
+   "name": "Actress Bushido X Grace",
+   "ammCategory": "Media"
+  },
+  "Character.hey_gle_prostitute_female": {
+   "name": "Female Luxury Joytoy",
+   "ammCategory": "Joytoys"
+  },
+  "Character.hey_gle_prostitute_male": {
+   "name": "Male Luxury Joytoy",
+   "ammCategory": "Joytoys"
+  },
+  "Character.hpark_scrappers_grunt1_ranged1_slaughtomatic_wa": {
+   "name": "Dogtown Female Scrapper",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.impulse_tube": {
+   "name": "Tube Dancer Helmet",
+   "ammCategory": "Joytoys"
+  },
+  "Character.ina_02_new_big_pete": {
+   "name": "Big Pete",
+   "ammCategory": "Side Characters",
+   "castKey": "big_pete"
+  },
+  "Character.ina_06_tanner": {
+   "name": "Iris Tanner",
+   "ammCategory": "Side Characters",
+   "castKey": "tanner"
+  },
+  "Character.ina_09_benedict": {
+   "name": "Benedict McAdams",
+   "ammCategory": "Side Characters",
+   "castKey": "benedict"
+  },
+  "Character.ivan_guerreiro": {
+   "name": "Ivan Guerreiro",
+   "ammCategory": "Media",
+   "castKey": "ivan_guerreiro"
+  },
+  "Character.jake": {
+   "name": "Actor Bushido X Jake",
+   "ammCategory": "Media"
+  },
+  "Character.jim_jarry": {
+   "name": "Jim Jarry",
+   "ammCategory": "Side Characters",
+   "castKey": "jim_jarry"
+  },
+  "Character.johnny_mirror": {
+   "name": "Johnny Mirror (Invisible)",
+   "ammCategory": "At Your Own Risk"
+  },
+  "Character.josh_kavorkin": {
+   "name": "Josh Kavorkin",
+   "ammCategory": "Side Characters",
+   "castKey": "josh_kavorkin"
+  },
+  "Character.jpn_02_bill": {
+   "name": "Lauren Costigan",
+   "ammCategory": "Side Characters",
+   "castKey": "bill"
+  },
+  "Character.juanita_tseng": {
+   "name": "Juanita Tseng",
+   "ammCategory": "Media",
+   "castKey": "juanita_tseng"
+  },
+  "Character.kab_06_Blake": {
+   "name": "Blake Croyle",
+   "ammCategory": "Side Characters",
+   "castKey": "kab_06_blake"
+  },
+  "Character.kab_07_hologram_girl": {
+   "name": "Hologram Girl",
+   "ammCategory": "Non Companions"
+  },
+  "Character.karina_lee": {
+   "name": "Karina Lee",
+   "ammCategory": "Media",
+   "castKey": "karina_lee"
+  },
+  "Character.kathryn_obrien": {
+   "name": "Kathryn OBrien",
+   "ammCategory": "Media"
+  },
+  "Character.kovachek": {
+   "name": "Kovachek",
+   "ammCategory": "Media"
+  },
+  "Character.kurtz": {
+   "name": "Kurt Hansen",
+   "ammCategory": "Main Characters",
+   "castKey": "kurt"
+  },
+  "Character.lch_generic_grunt_melee1_knife_ma": {
+   "name": "Male Veteran Guard",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ma_bls_ina_se1_07_cyberpsycho_1": {
+   "name": "Euralio Alma",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_bls_ina_se1_08_cyberpsycho": {
+   "name": "Russell Greene",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_bls_ina_se1_22_psycho": {
+   "name": "Zion Wylde",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_cct_dtn_03_cyberpsycho": {
+   "name": "Cedric Muller",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_cct_dtn_07_cyberpsycho": {
+   "name": "Norio Akuhara",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_hey_gle_07_afterlife_merc_generic_medium_range_w_hard_Tracy_Phillips": {
+   "name": "Tracy Phillips",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ma_hey_spr_04_cyberpsycho": {
+   "name": "Dao Hyunh",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_hey_spr_06_cyberpsycho": {
+   "name": "Gaston Phillips",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_pac_cvi_07_scavenger_grunt3_netrunner2_nova_ma_rare_Michal_Glowinski": {
+   "name": "Michal Glowinski",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ma_pac_cvi_08_psycho": {
+   "name": "Diego Ramirez",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_pac_cvi_08_victim_female": {
+   "name": "Female Corpo Victim",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ma_pac_cvi_09_scavenger_fast3_fmelee3_machete_wa_elite_Misha_Orlova": {
+   "name": "Misha Orlova",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ma_pac_cvi_15_cyberpsycho": {
+   "name": "Ben DeBaillon",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_std_arr_06_cyberpsycho": {
+   "name": "Tamara Cosby",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_std_rcr_11_cyberpsycho": {
+   "name": "Chase Coley",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_wat_kab_02_cyberpsycho": {
+   "name": "Matt Liaw",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_wat_kab_08_cyberpsycho": {
+   "name": "Lieutenant Mower",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_wat_lch_06_cyberpsycho": {
+   "name": "Alec Johnson",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.ma_wat_nid_03_shard_psycho": {
+   "name": "Ellis Carter",
+   "ammCategory": "Cyberpsycho",
+   "castKey": "ellis"
+  },
+  "Character.ma_wat_nid_15_psycho": {
+   "name": "Zaria Hughes",
+   "ammCategory": "Cyberpsycho",
+   "castKey": "psycho"
+  },
+  "Character.ma_wat_nid_22_monk": {
+   "name": "Lely Hein Goon",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.main_boss_ColonelCross": {
+   "name": "Colonel Cross",
+   "ammCategory": "Side Characters"
+  },
+  "Character.maria_jimenez": {
+   "name": "Maria Jimenez",
+   "ammCategory": "Media",
+   "castKey": "maria_jimenez"
+  },
+  "Character.mq003_homeless_fat": {
+   "name": "Male Homeless Fat",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq009_loser": {
+   "name": "Ken Lee (Loser)",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq012_stud": {
+   "name": "Jesse Cox",
+   "ammCategory": "Cameos"
+  },
+  "Character.mq014_master.ent": {
+   "name": "Zen Master",
+   "ammCategory": "Side Characters",
+   "castKey": "master"
+  },
+  "Character.mq019_fa_club_staff": {
+   "name": "Linda Spencer",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq019_liam": {
+   "name": "Liam Northom",
+   "ammCategory": "Side Characters",
+   "castKey": "liam"
+  },
+  "Character.mq022_bar_owner": {
+   "name": "Diner Owner",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "owner"
+  },
+  "Character.mq023_bootleg_performer": {
+   "name": "Street Musician",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "performer"
+  },
+  "Character.mq024_sandra_combatable": {
+   "name": "Sandra Dorsett",
+   "ammCategory": "Side Characters",
+   "castKey": "sandra"
+  },
+  "Character.mq025_pacifica_female": {
+   "name": "Female Pacifica Punk",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq025_pacifica_male": {
+   "name": "Male Pacifica Dirty",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq025_twin_01": {
+   "name": "Certo Esquerdo",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq025_twin_02": {
+   "name": "Esquerdo Certo",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq026_disciple": {
+   "name": "Sue Glover (Disciple)",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq026_prophet": {
+   "name": "Garry The Prophet (CohhCarnage)",
+   "ammCategory": "Cameos"
+  },
+  "Character.mq026_smuggler": {
+   "name": "Man in Black",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq026_smuggler_boss": {
+   "name": "Woman in Black",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq026_tourist_01": {
+   "name": "Meghan Hattori (Tourist)",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq026_tourist_02": {
+   "name": "Airi Okawa (Tourist)",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq027_driver": {
+   "name": "Suicide Stan",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq027_recorder": {
+   "name": "BD Recorder",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq028_herring_girl": {
+   "name": "Griselda Martinez",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq028_herring_man": {
+   "name": "Herring Man",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq028_herring_old": {
+   "name": "Old Creep",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq028_stalker": {
+   "name": "Paparazzi",
+   "ammCategory": "Media"
+  },
+  "Character.mq030_corpoManBig_crowd": {
+   "name": "Male Corpo Big",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq030_cyberpsycho": {
+   "name": "Cyberpsycho (Quest)",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.mq030_jinguji_bodyguard_1": {
+   "name": "Jinguji Bodyguard",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq032_monk_brother": {
+   "name": "Bhikkhu",
+   "ammCategory": "Side Characters",
+   "castKey": "brother"
+  },
+  "Character.mq032_monk_cyberware": {
+   "name": "Bhikkhu's Brother",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq036_stefan": {
+   "name": "Stefan",
+   "ammCategory": "Side Characters",
+   "castKey": "stefan"
+  },
+  "Character.mq037_clerk": {
+   "name": "Clerk",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "clerk"
+  },
+  "Character.mq037_girlfriend": {
+   "name": "Theo Price",
+   "ammCategory": "Side Characters",
+   "castKey": "girlfriend"
+  },
+  "Character.mq040_corpo": {
+   "name": "Joseph",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq040_ripperdoc": {
+   "name": "Shady Ripperdoc",
+   "ammCategory": "Ripperdoc"
+  },
+  "Character.mq040_wife": {
+   "name": "Cynthia Najarro",
+   "ammCategory": "Side Characters",
+   "castKey": "wife"
+  },
+  "Character.mq042_nomad_alice": {
+   "name": "Alanah Pearce",
+   "ammCategory": "Cameos"
+  },
+  "Character.mq303_lina": {
+   "name": "Lina Malina",
+   "ammCategory": "Side Characters",
+   "castKey": "lina_malina"
+  },
+  "Character.mq303_shank": {
+   "name": "Shank",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq303_tool": {
+   "name": "Tool",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq304_pyramid_npc1": {
+   "name": "Club Patron",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq304_pyramid_npc2": {
+   "name": "Female Club Patron",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.mq306_aaron": {
+   "name": "Aaron Waines",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq306_angie": {
+   "name": "Angelica 'Angie' Whelan",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mq306_damir": {
+   "name": "Damir Kovac",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mr_hands": {
+   "name": "Mr. Hands",
+   "ammCategory": "Fixer",
+   "castKey": "mr_hands"
+  },
+  "Character.muamar_reyes": {
+   "name": "Muamar Reyes",
+   "ammCategory": "Fixer"
+  },
+  "Character.mws_cz_14_robo": {
+   "name": "1R-0NC-LAD",
+   "ammCategory": "Side Characters"
+  },
+  "Character.mws_hey_02_woman": {
+   "name": "Angie 'Pakeha' Mielech",
+   "ammCategory": "Side Characters"
+  },
+  "Character.myers": {
+   "name": "Rosalind Myers",
+   "ammCategory": "Main Characters",
+   "castKey": "myers"
+  },
+  "Character.ncpd_female_spokesperson": {
+   "name": "Sarah Krakosky",
+   "ammCategory": "Media"
+  },
+  "Character.oliver_fernandez": {
+   "name": "Oliver Fernandez",
+   "ammCategory": "Media",
+   "castKey": "oliver_fernandez"
+  },
+  "Character.ow_rogue_driver": {
+   "name": "Rogue's Driver",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.ow_wakako_driver": {
+   "name": "Wakako's Driver",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.pac_wwd_ripdoc_01": {
+   "name": "Quest Ripperdoc",
+   "ammCategory": "Ripperdoc"
+  },
+  "Character.paco": {
+   "name": "Paco Torres",
+   "ammCategory": "Side Characters",
+   "castKey": "paco"
+  },
+  "Character.prevention_bountyhunter_netrunner_wa": {
+   "name": "Cyberpunk Female Netrunner",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q000_basketballer_01_ma": {
+   "name": "Ernie Hawkins",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q000_basketballer_02_mb": {
+   "name": "Benjamin Stone",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q000_basketballer_03_ma": {
+   "name": "Lucas Fletcher",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q000_corpo_arasaka_m_corporate": {
+   "name": "Elon Musk",
+   "ammCategory": "Cameos"
+  },
+  "Character.q000_hym_ma": {
+   "name": "Drug Dealer",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q000_hym_wa": {
+   "name": "Female Car Seller",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q000_kid_embers_worker": {
+   "name": "Janitor",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "worker"
+  },
+  "Character.q000_kid_homeless": {
+   "name": "Male Homeless Quest",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q000_kid_parking_security": {
+   "name": "Rick Martinez",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q000_roadhouse_town_trainer": {
+   "name": "Old Elliot (Roadhouse)",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q000_roadhouse_town_weightlifter": {
+   "name": "Local (Roadhouse)",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q000_tutorial_course_01_patroller": {
+   "name": "VR Tutorial Dummy",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q000_tutorial_course_04_skull": {
+   "name": "VR Tutorial Skull",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q001_hologram_man_01": {
+   "name": "Hologram Man",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q001_hologram_man_02": {
+   "name": "Hologram Man No Jacket",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q001_hologram_maxtac": {
+   "name": "Hologram MaxTac Soldier",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q001_hologram_psycho": {
+   "name": "Hologram Psycho",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q001_lover_for_male_v": {
+   "name": "Naked Helmet Guy",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q001_old_lady": {
+   "name": "Elderly Lady",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "lady"
+  },
+  "Character.q001_pachinko_girl": {
+   "name": "Pachinko Girl Hologram",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q001_scavenger_dead_man": {
+   "name": "Dead Man",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q001_scavenger_girl": {
+   "name": "Sandra Dorsett (Explosive)",
+   "ammCategory": "At Your Own Risk"
+  },
+  "Character.q003_cat": {
+   "name": "Nibbles Drinking",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q004_bd_tut_thug_01": {
+   "name": "BD Thug 1",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q004_bd_tut_thug_02": {
+   "name": "BD Thug 2",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q004_viproom_holo": {
+   "name": "VIP Room Hologirl",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q005_afterlife_crowd_cyberpunk_female": {
+   "name": "Cyberpunk Female",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_afterlife_crowd_cyberpunk_male": {
+   "name": "Cyberpunk Male",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_afterlife_crowd_mercenary_male": {
+   "name": "Android Merc",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_afterlife_crowd_mercenary_male_big": {
+   "name": "Cyberpunk Big Male",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_afterlife_gang_tyger_claw_male": {
+   "name": "Biker Male",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_afterlife_gang_valentinos_female": {
+   "name": "Biker Female",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_afterlife_walker_male_02_female": {
+   "name": "Female Afterlife Walker",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_hideyoshi_oshima": {
+   "name": "Hideo Kojima",
+   "ammCategory": "Cameos"
+  },
+  "Character.q005_hotel_bartender": {
+   "name": "Konpeki Plaza Bartender",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_hotel_cleaning_lady": {
+   "name": "Housekeeper",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_hotel_concierge": {
+   "name": "Konpeki Plaza Concierge",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "concierge"
+  },
+  "Character.q005_hotel_doorman": {
+   "name": "Konpeki Plaza Doorman",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "doorman"
+  },
+  "Character.q005_hotel_escort": {
+   "name": "Hotel Escort",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q005_hotel_guest_female": {
+   "name": "Female Hotel Guest",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_hotel_guest_male": {
+   "name": "Konpeki Plaza Guest",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_hotel_janitor": {
+   "name": "Konpeki Plaza Janitor",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "janitor"
+  },
+  "Character.q005_hotel_receptionist": {
+   "name": "Konpeki Plaza Receptionist",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "receptionist"
+  },
+  "Character.q005_hotel_waitress": {
+   "name": "Konpeki Plaza Waitress",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q005_mordelinii": {
+   "name": "Bartolomeo Mordellini",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q101_audience_female": {
+   "name": "Queen of the Stoop",
+   "ammCategory": "Samurai"
+  },
+  "Character.q101_audience_male": {
+   "name": "Fanboy",
+   "ammCategory": "Samurai",
+   "castKey": "male_corpo"
+  },
+  "Character.q101_blackhand_minion": {
+   "name": "Shaitan",
+   "ammCategory": "Side Characters",
+   "castKey": "shaitan"
+  },
+  "Character.q101_parasite": {
+   "name": "Martin Tin",
+   "ammCategory": "Side Characters",
+   "castKey": "parasite"
+  },
+  "Character.q101_samurai_band_staff_female": {
+   "name": "Groupie",
+   "ammCategory": "Samurai"
+  },
+  "Character.q101_samurai_band_staff_male": {
+   "name": "Roadie",
+   "ammCategory": "Samurai",
+   "castKey": "roadie"
+  },
+  "Character.q101_spider_murphy": {
+   "name": "Spider Murphy",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q101_toten_guard": {
+   "name": "Huscle",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q103_afterlife_crowd_female": {
+   "name": "Female Afterlife Crowd",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q103_afterlife_extras": {
+   "name": "Camera Operator",
+   "ammCategory": "Media"
+  },
+  "Character.q105_doll_female_skye": {
+   "name": "Skye",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q105_doll_male_angel": {
+   "name": "Angel",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q105_fingers_patient": {
+   "name": "Tasha Rodriquez (Cyberface)",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q105_hologram_client": {
+   "name": "Hologram Male Client",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q105_hologram_evelyn": {
+   "name": "Evelyn Parker Hologram",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q105_jigjig_04d_gang_m_01": {
+   "name": "Male JigJig Punk",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q105_jigjig_braindance_dealer": {
+   "name": "Lenny Nero BD Dealer",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q105_jigjig_hologram": {
+   "name": "JigJig Hologirl",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q105_jigjig_pimp": {
+   "name": "Pimp",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q105_jigjig_prostitue_queue_02": {
+   "name": "Rosie Harper",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q105_jigjig_prostitute_dosed": {
+   "name": "Male Sexworker Quest",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q105_jigjig_prostitute_f_generic": {
+   "name": "Female Prostitute Generic",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q105_jigjig_prostitute_f_scanning": {
+   "name": "Female Prostitute",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q105_yakuza_manager": {
+   "name": "Cheri from Clouds",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q108_barman_f_01": {
+   "name": "Melissa Wellingham",
+   "ammCategory": "Side Characters",
+   "castKey": "f_01"
+  },
+  "Character.q108_barman_m_01": {
+   "name": "Johnnie Peterson",
+   "ammCategory": "Side Characters",
+   "castKey": "m_01"
+  },
+  "Character.q108_bodyguard_male": {
+   "name": "Lowlife Bouncer",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q108_bouncer_entrance": {
+   "name": "Freddie Burns",
+   "ammCategory": "Side Characters",
+   "castKey": "entrance"
+  },
+  "Character.q108_crowd_f_01_dancefloor_chat": {
+   "name": "Classified",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q108_crowd_f_02_drugs": {
+   "name": "Annie Capolino",
+   "ammCategory": "Side Characters",
+   "castKey": "crowd_f_02_drugs"
+  },
+  "Character.q108_crowd_f_02_vending_machine": {
+   "name": "Yishen Rhee",
+   "ammCategory": "Side Characters",
+   "castKey": "crowd_f_02_vending_machine"
+  },
+  "Character.q108_mercenary_f_01_deal_chat": {
+   "name": "Roxanne Colton",
+   "ammCategory": "Side Characters",
+   "castKey": "mercenary_f_01_deal_chat"
+  },
+  "Character.q108_mercenary_f_02_deal_chat": {
+   "name": "Kimiko Sanchez",
+   "ammCategory": "Side Characters",
+   "castKey": "mercenary_f_02_deal_chat"
+  },
+  "Character.q108_mercenary_mb_02_drinking": {
+   "name": "Axel Mankievicz",
+   "ammCategory": "Side Characters",
+   "castKey": "mercenary_mb_02_drinking"
+  },
+  "Character.q108_ripper": {
+   "name": "Milt Nauman",
+   "ammCategory": "Side Characters",
+   "castKey": "ripper"
+  },
+  "Character.q108_samurai_fan_fa": {
+   "name": "Female Samurai Fan",
+   "ammCategory": "Samurai"
+  },
+  "Character.q108_samurai_fan_light_crowd_fa": {
+   "name": "Fangirl",
+   "ammCategory": "Samurai"
+  },
+  "Character.q110_cage_chicken": {
+   "name": "Gallus Gallus Domesticus",
+   "ammCategory": "Non Companions"
+  },
+  "Character.q110_contact": {
+   "name": "Alexandre Batisma (Contact)",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q112_camera_drone": {
+   "name": "Camera Drone",
+   "ammCategory": "At Your Own Risk"
+  },
+  "Character.q112_chairman": {
+   "name": "Elderly Man",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q112_doll": {
+   "name": "Female Doll Quest",
+   "ammCategory": "Joytoys"
+  },
+  "Character.q112_market_cook": {
+   "name": "Cook",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "cook"
+  },
+  "Character.q112_parade_female": {
+   "name": "Female Parade Dancer",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q112_shinto_female": {
+   "name": "Female Shinto Monk",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q115_restaurant_bartender": {
+   "name": "Bartender",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "bar_barkeeper"
+  },
+  "Character.q115_restaurant_waitress": {
+   "name": "Waitress Restaurant",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q203_mr_x": {
+   "name": "Mr. Blue Eyes (G-Man)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q204_steves_dad": {
+   "name": "Henry Sanchez",
+   "ammCategory": "Side Characters",
+   "castKey": "steves_dad"
+  },
+  "Character.q204_steves_mom": {
+   "name": "Jill Sanchez",
+   "ammCategory": "Side Characters",
+   "castKey": "steves_mom"
+  },
+  "Character.q302_homeless_scav_caliente": {
+   "name": "Ronald 'Typhoon' Malone",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q302_jacob": {
+   "name": "Jacob Long",
+   "ammCategory": "Side Characters",
+   "castKey": "jacob"
+  },
+  "Character.q302_james": {
+   "name": "Taylor Gibbs",
+   "ammCategory": "Side Characters",
+   "castKey": "taylor"
+  },
+  "Character.q303_droid": {
+   "name": "Robot Maid",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q303_paradise_guest_ma_01_special_crowd": {
+   "name": "Paradise Guest",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q303_paradise_guest_mb_01_special_guard": {
+   "name": "Paradise Sumo Bodyguard",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q303_paradise_guest_mf_01": {
+   "name": "Paradise Big Guest",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q303_paradise_hideshi": {
+   "name": "Hideshi Hino",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q303_paradise_investor_female": {
+   "name": "Female Investor",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q303_paradise_investor_male": {
+   "name": "Male Investor",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q303_paradise_scav_general": {
+   "name": "Soviet General",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "client"
+  },
+  "Character.q303_paradise_waitress": {
+   "name": "Female Casino Staff",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q303_paradise_weapon_dealer_male_big": {
+   "name": "Sportsman",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q305_brooklyn_resident": {
+   "name": "Brooklyn Resident",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "resident"
+  },
+  "Character.q306_black_ops_chopper": {
+   "name": "Helicopter Companion",
+   "ammCategory": "Vehicles"
+  },
+  "Character.q306_orbital_air_civilian": {
+   "name": "Corp-Bud Construction Worker",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q306_orbital_air_generic_guard_wa": {
+   "name": "Female Orbital Air Security",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q306_orbital_guard_scene": {
+   "name": "Male Orbital Air Security",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q306_orbital_mourning_pilot": {
+   "name": "Orbital Air Pilot",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q306_orbital_receptionist": {
+   "name": "OA Employee",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.q307_new_merc": {
+   "name": "Tyler Zan",
+   "ammCategory": "Side Characters",
+   "castKey": "new_merc"
+  },
+  "Character.q307_thug_01": {
+   "name": "Terry Hall",
+   "ammCategory": "Side Characters"
+  },
+  "Character.q307_thug_02": {
+   "name": "Jim Smith",
+   "ammCategory": "Side Characters"
+  },
+  "Character.rcr_05_cyberpsycho": {
+   "name": "Rose Horrigan",
+   "ammCategory": "Cyberpsycho",
+   "castKey": "cyberpsycho"
+  },
+  "Character.reed": {
+   "name": "Solomon Reed",
+   "ammCategory": "Main Characters"
+  },
+  "Character.reggie": {
+   "name": "Regina Jones",
+   "ammCategory": "Fixer",
+   "castKey": "regina"
+  },
+  "Character.rodrigo_martinez": {
+   "name": "Rodrigo Martinez",
+   "ammCategory": "Side Characters",
+   "castKey": "rodrigo_martinez"
+  },
+  "Character.rosalind_myers": {
+   "name": "Rosalind Myers (Before)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.ruth_dzeng": {
+   "name": "Ruth Dzeng",
+   "ammCategory": "Media",
+   "castKey": "ruth_dzeng"
+  },
+  "Character.sa_ep1_courier_introquest_buyer": {
+   "name": "Ayden Daniels",
+   "ammCategory": "Side Characters"
+  },
+  "Character.songbird": {
+   "name": "Song So Mi 'Songbird'",
+   "ammCategory": "Main Characters"
+  },
+  "Character.sq004_raffen_shiv_ganger_beta_female": {
+   "name": "Female Wraith",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq006_conspiracy_soldier": {
+   "name": "Conspiracy Soldier",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq011_drausin": {
+   "name": "Drausin",
+   "ammCategory": "Samurai",
+   "castKey": "drausin"
+  },
+  "Character.sq011_kerry_bot": {
+   "name": "Kerry's Security Bot",
+   "ammCategory": "Samurai"
+  },
+  "Character.sq012_assassin": {
+   "name": "Peter Horvath (Psycho)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq012_lark": {
+   "name": "Daniel Lark",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq012_lucas": {
+   "name": "John Lucas",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq012_lucius_rhyne": {
+   "name": "Mayor Lucius Rhyne",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq012_peralez_driver": {
+   "name": "Donnie Carter",
+   "ammCategory": "Side Characters",
+   "castKey": "driver"
+  },
+  "Character.sq012_weldon_holt": {
+   "name": "Deputy Mayor Holt",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq017_agent_orange": {
+   "name": "Agent Orange",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq017_blue_moon": {
+   "name": "Blue Moon",
+   "ammCategory": "Side Characters",
+   "castKey": "blue_moon"
+  },
+  "Character.sq017_caliente_staff": {
+   "name": "Caliente Cook",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq017_caliente_waitress": {
+   "name": "Caliente Waitress",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq017_filipino_barista": {
+   "name": "Filipino Barista",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq017_media": {
+   "name": "Guest Mantisblade Woman",
+   "ammCategory": "Media"
+  },
+  "Character.sq017_pachinko_doorman": {
+   "name": "Pachinko Bouncer",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq017_purple_force": {
+   "name": "Purple Force",
+   "ammCategory": "Side Characters",
+   "castKey": "purple_force"
+  },
+  "Character.sq017_red_menace": {
+   "name": "Red Menace",
+   "ammCategory": "Side Characters",
+   "castKey": "red_menace"
+  },
+  "Character.sq017_roadie_club": {
+   "name": "Roadie Club",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq021_dr_mitsuko": {
+   "name": "Dr. Yawen Packard",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq021_fake_cow_npc": {
+   "name": "Cow",
+   "ammCategory": "Non Companions",
+   "castKey": "cow"
+  },
+  "Character.sq021_joss": {
+   "name": "Joss Kutcher",
+   "ammCategory": "Side Characters",
+   "castKey": "joss"
+  },
+  "Character.sq021_joss_kid_boy": {
+   "name": "Dorian Kutcher",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq021_joss_kid_girl": {
+   "name": "Monique Kutcher",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq021_meatman": {
+   "name": "Anthony Harris",
+   "ammCategory": "Side Characters",
+   "castKey": "young_meatman"
+  },
+  "Character.sq021_randy": {
+   "name": "Randy Kutcher",
+   "ammCategory": "Side Characters",
+   "castKey": "randy"
+  },
+  "Character.sq023_bd_crew": {
+   "name": "Male BD Crew",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq023_bd_crew_female_a": {
+   "name": "Female BD Crew",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq023_bd_director": {
+   "name": "Olga Cygan (BD Director)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq023_bill_jablonsky": {
+   "name": "Bill Jablonsky",
+   "ammCategory": "Side Characters",
+   "castKey": "bill_jablonsky"
+  },
+  "Character.sq023_crowd_wa_downtown": {
+   "name": "Female Protester",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq023_gloria": {
+   "name": "Gloria El Ahmar",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq023_joshua": {
+   "name": "Joshua Stephenson",
+   "ammCategory": "Side Characters",
+   "castKey": "joshua"
+  },
+  "Character.sq023_kaukaz_driver": {
+   "name": "Truck Driver",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "truck_driver"
+  },
+  "Character.sq023_mariah": {
+   "name": "Zuleikha El Ahmar",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq023_piez_waitress": {
+   "name": "Piez Waitress",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq023_rachel": {
+   "name": "Rachel",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq023_soldier_one": {
+   "name": "Male Actor",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq024_dominic": {
+   "name": "Peter 'PJ' Sampson",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq024_santo_domingo_crowd_female": {
+   "name": "Female Santo Domingo Crowd",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq025_delamain_drone_bombus_speaker": {
+   "name": "Delamain Drone",
+   "ammCategory": "At Your Own Risk"
+  },
+  "Character.sq025_reg_stripper_ma": {
+   "name": "Male Stripper",
+   "ammCategory": "Joytoys"
+  },
+  "Character.sq026_hiromi_dolls": {
+   "name": "Hiromi Doll",
+   "ammCategory": "Joytoys"
+  },
+  "Character.sq026_woodman": {
+   "name": "Oswald 'Woodman' Forrest",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq027_panam_fpp": {
+   "name": "Panam FPP",
+   "ammCategory": "At Your Own Risk"
+  },
+  "Character.sq029_joss_kid_boy_vr": {
+   "name": "Dorian (VR)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq029_joss_kid_girl_vr": {
+   "name": "Monique (VR)",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sq029_neighbor_01": {
+   "name": "River's Neighbor",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sq029_sobchak_vr": {
+   "name": "River (VR)",
+   "ammCategory": "Main Characters"
+  },
+  "Character.sq031_streapper": {
+   "name": "Ruby",
+   "ammCategory": "Side Characters",
+   "castKey": "ruby"
+  },
+  "Character.sts_cct_dtn_02_dozy": {
+   "name": "Jack Mausser",
+   "ammCategory": "Side Characters",
+   "castKey": "dozy"
+  },
+  "Character.sts_cct_dtn_02_stripper_bd": {
+   "name": "Female BD Stripper",
+   "ammCategory": "Joytoys"
+  },
+  "Character.sts_dtn_04_target": {
+   "name": "Joanne Koch",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_01_odel": {
+   "name": "Odell Blanco",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_03_client": {
+   "name": "Katherine McCannon",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_03_gunfight_citizen_jason": {
+   "name": "Jason Foreman",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_03_mother": {
+   "name": "Martha Devis",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_04_hostage": {
+   "name": "Hasan",
+   "ammCategory": "Side Characters",
+   "castKey": "hasan"
+  },
+  "Character.sts_ep1_06_businessman_wa": {
+   "name": "Businesswoman",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_ep1_06_client": {
+   "name": "Michael Maldonado",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_06_drug_dealer": {
+   "name": "Jack",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_06_drug_dealer_friend": {
+   "name": "Joytoy (PL)",
+   "ammCategory": "Joytoys"
+  },
+  "Character.sts_ep1_06_nightlife_wa": {
+   "name": "Dogtown Nightlife",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_ep1_06_sexworker_crowd_wa": {
+   "name": "Dogtown Sexworker",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_ep1_06_target": {
+   "name": "Georgina Zembinsky",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_06_violent_guy": {
+   "name": "Markus Ayers",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_06_waitress": {
+   "name": "Waitress Pyramid",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_ep1_07_client": {
+   "name": "Nele Springer",
+   "ammCategory": "Props"
+  },
+  "Character.sts_ep1_08_client_background": {
+   "name": "Ana Friedman",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_08_target": {
+   "name": "Katya Karelina",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_10_dealer_body": {
+   "name": "Jessie Turner",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_ep1_10_dodger": {
+   "name": "Carl 'Dodger' Robinson",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_10_informer": {
+   "name": "Stella Ramos (TheSphereHunter)",
+   "ammCategory": "Cameos"
+  },
+  "Character.sts_ep1_12_alan_noel": {
+   "name": "Alan Noel",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_13_children": {
+   "name": "Child",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_ep1_13_doll_wa": {
+   "name": "Robot",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "droid"
+  },
+  "Character.sts_ep1_13_fiona": {
+   "name": "Fiona Vargas",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_13_guard_ranged2_saratoga_wa": {
+   "name": "Female Veteran Guard",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_ep1_13_netrunner": {
+   "name": "Baird",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_ep1_13_tommie": {
+   "name": "Tommie Walker",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_hey_rey_01_martha": {
+   "name": "Martha Frakes",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_hey_rey_06_hologram_man": {
+   "name": "Hologram Male Casual",
+   "ammCategory": "Non Companions"
+  },
+  "Character.sts_hey_rey_09_tobias": {
+   "name": "8ug8ear",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_hey_spr_06_rebeca_price": {
+   "name": "Rebeca Price",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_std_rcr_03_flavio": {
+   "name": "Flavio dos Santos",
+   "ammCategory": "Side Characters",
+   "castKey": "flavio"
+  },
+  "Character.sts_wat_kab_01_tiny_mike": {
+   "name": "Tiny Mike",
+   "ammCategory": "Side Characters",
+   "castKey": "tiny_mike"
+  },
+  "Character.sts_wat_kab_02_lucy": {
+   "name": "Lucy Thackery",
+   "ammCategory": "Ripperdoc",
+   "castKey": "lucy"
+  },
+  "Character.sts_wat_kab_03_solo": {
+   "name": "William Hare",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.sts_wat_kab_04_ryoko": {
+   "name": "Nadezhda Tiurina",
+   "ammCategory": "Cameos"
+  },
+  "Character.sts_wat_kab_04_tanyimu": {
+   "name": "Mikhail Akulov",
+   "ammCategory": "Fixer"
+  },
+  "Character.sts_wat_kab_07_croupiers": {
+   "name": "Croupier",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_wat_kab_08_dave_hamill": {
+   "name": "Anna Hamill",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_wat_kab_08_prostitute": {
+   "name": "Eve Martinez",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_wat_kab_102_enemy_security_blackmasked3_fmelee3_katana_mb_elite": {
+   "name": "Vic Vega",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_wat_kab_102_enemy_security_blackmasked_sniper3_grad_ma_elite": {
+   "name": "Male Masked Security",
+   "ammCategory": "Misc. NPCs"
+  },
+  "Character.sts_wat_lch_03_ricky_wu": {
+   "name": "Roh Chi-Won",
+   "ammCategory": "Side Characters",
+   "castKey": "ricky"
+  },
+  "Character.sts_wat_nid_01_cyberpsycho": {
+   "name": "Anna Nox",
+   "ammCategory": "Cyberpsycho"
+  },
+  "Character.sts_wat_nid_01_hal_cantos": {
+   "name": "Hal Cantos",
+   "ammCategory": "Side Characters",
+   "castKey": "hal"
+  },
+  "Character.sts_wat_nid_04_fredrik": {
+   "name": "Fredrik Persson",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_wat_nid_04_gottfrid": {
+   "name": "Gottfrid Persson",
+   "ammCategory": "Misc. NPCs",
+   "castKey": "gottfrid"
+  },
+  "Character.sts_wat_nid_12_max_jones": {
+   "name": "Max Jones",
+   "ammCategory": "Side Characters",
+   "castKey": "max_jones"
+  },
+  "Character.sts_wbr_jpn_05_chang_hoon_nam": {
+   "name": "Chang Hoon Nam",
+   "ammCategory": "Side Characters"
+  },
+  "Character.sts_wbr_jpn_09_walt_ozark": {
+   "name": "Walt Ozark",
+   "ammCategory": "Side Characters"
+  },
+  "Character.theo": {
+   "name": "Aymeric Cassel",
+   "ammCategory": "Side Characters",
+   "castKey": "theo"
+  },
+  "Character.towfiq_iqbal": {
+   "name": "Arif Iqbal",
+   "ammCategory": "Media"
+  },
+  "Character.unknown_voice": {
+   "name": "Unknown Voice",
+   "ammCategory": "Media"
+  },
+  "Character.wagner": {
+   "name": "Leon Rinder",
+   "ammCategory": "Side Characters",
+   "castKey": "wagner"
+  },
+  "Character.wakako_okada": {
+   "name": "Wakako Okada",
+   "ammCategory": "Fixer",
+   "castKey": "wakako"
+  },
+  "Character.wat_kab_medicstore_01": {
+   "name": "Roger Wang",
+   "ammCategory": "Side Characters",
+   "castKey": "wat_kab_medicstore_01"
+  },
+  "Character.wat_kab_ripperdoc_01": {
+   "name": "Secret Ripperdoc",
+   "ammCategory": "Ripperdoc"
+  },
+  "Character.wat_kab_ripperdoc_02": {
+   "name": "Charles Bucks",
+   "ammCategory": "Ripperdoc",
+   "castKey": "charles"
+  },
+  "Character.wat_kab_ripperdoc_03": {
+   "name": "Robert Rainwater",
+   "ammCategory": "Ripperdoc",
+   "castKey": "wat_kab_ripperdoc_03"
+  },
+  "Character.wat_lch_melee_01": {
+   "name": "Coach Fred",
+   "ammCategory": "Side Characters",
+   "castKey": "wat_lch_melee_01"
+  },
+  "Character.wat_nid_ripperdoc_01": {
+   "name": "Cassius Ryder",
+   "ammCategory": "Ripperdoc"
+  },
+  "Character.wbr_hil_ripdoc_01": {
+   "name": "Nina Kraviz",
+   "ammCategory": "Ripperdoc"
+  },
+  "Character.wbr_jpn_prostitute_female": {
+   "name": "Female Joytoy",
+   "ammCategory": "Joytoys"
+  },
+  "Character.wbr_jpn_prostitute_male": {
+   "name": "Male Joytoy",
+   "ammCategory": "Joytoys"
+  },
+  "Character.ziggy_q": {
+   "name": "Ziggy Q",
+   "ammCategory": "Side Characters",
+   "castKey": "ziggy_q"
+  }
+ }
+}

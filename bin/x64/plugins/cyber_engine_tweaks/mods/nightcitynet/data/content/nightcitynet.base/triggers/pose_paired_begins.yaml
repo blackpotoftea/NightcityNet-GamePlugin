@@ -1,0 +1,13 @@
+name: pose_paired_begins
+description: "two people start a scene together"
+eventCriteria:
+  eventType: "pose.paired"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "begins" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if reader.role == "a" %}({{ event_json.bName }} starts {{ event_json.what }} with you){% else if reader.role == "b" %}({{ event_json.aName }} starts {{ event_json.what }} with you){% endif %}
+nightcitynet:
+  who: ["b", "a"]

@@ -1,0 +1,18 @@
+{
+  "comment": [
+    "lon/lat (Night City Navigator, pseudo-degrees around 0,0) -> game metres.",
+    "Derived by maximising rasterised road-mask overlap over scale/rotation/translation;",
+    "NOT hand-placed landmarks. The scale landed on 111000 m/deg independently, i.e.",
+    "their degrees are real-world sized to within 0.3% of 111320.",
+    "game_x = ((lon-lon0)*cos - (lat-lat0)*sin)*scale + x0",
+    "game_y = ((lon-lon0)*sin + (lat-lat0)*cos)*scale + y0"
+  ],
+  "scale_m_per_deg": 111000.0,
+  "rotation_deg": 0.0,
+  "lon0": -0.007508241422828206,
+  "lat0": -0.0036450206341380226,
+  "x0": -836.7140847932319,
+  "y0": -416.1112737303845,
+  "overlap_score": 0.6246,
+  "source": "https://nightcitynavigator.com/  (ODbL)"
+}

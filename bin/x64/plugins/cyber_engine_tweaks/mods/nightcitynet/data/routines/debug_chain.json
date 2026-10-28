@@ -1,0 +1,24 @@
+{
+  "$doc": "docs/design/npc-routines.md §11 rung 1. THE TEST ROUTINE, and the only thing it is for.",
+  "$why": "morning.json cannot prove the engine works: every step is gated on a condition that is normally FALSE, so firing it produces five skips in a second. That exercises the evaluator the headless checks already cover, and proves nothing about the part only the game can test -- native says 'do X', Lua finds the body, AnimLibrary plays it, the hold keeps her there, the next step follows.",
+  "$design": "So: NO conditions, and only `place: self` intents, which need no furniture and run anywhere. Four things in a row = the chain works. One and a freeze = the hold clock or the dispatch. Nothing at all = the dispatch never reached the body.",
+  "$holds": "5s each, 20s total. morning's 45-90s is right for a routine and useless for watching one.",
+  "$offswitch": "DEBUG SCAFFOLDING. Fired only from the Anim panel -- `fired_by` lists no trigger, so the GM and the state hooks can never raise it. Delete this file and nothing else changes.",
+
+  "id": "debug_chain",
+
+  "fired_by": ["debug"],
+
+  "$no_when": "NO ENTRY GUARD: a guard is one more thing that can silently refuse, and refusing is what we are trying to rule out.",
+
+  "$no_exit": "NO EXIT EITHER. It ends by running out of steps, which is the path worth watching.",
+
+  "on_fail": "skip",
+
+  "steps": [
+    { "id": "one",   "intent": "stand_idle",   "hold": 5 },
+    { "id": "two",   "intent": "smoke",        "hold": 5 },
+    { "id": "three", "intent": "drink",        "hold": 5 },
+    { "id": "four",  "intent": "phone_check",  "hold": 5 }
+  ]
+}

@@ -1,0 +1,1183 @@
+{
+ "npcs": {
+  "bob": {
+   "aliases": [
+    "bob",
+    "bob sagan",
+    "bobby",
+    "bobsagan",
+    "character.bob",
+    "sagan"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_bob_default",
+      "x": 3421.01,
+      "y": -333.34,
+      "z": 134.37
+     }
+    ],
+    "default_newcamp": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_bob_default_newcamp",
+      "x": 1833.22,
+      "y": 2277.75,
+      "z": 180.11
+     }
+    ]
+   },
+   "record": "Character.Bob",
+   "runtimeKey": "bob"
+  },
+  "brigitte": {
+   "aliases": [
+    "brigitte",
+    "character.voodoo_queen",
+    "maman brigitte"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "q110_ws_voodoo_queen_default",
+      "x": -1894.39,
+      "y": -1893.73,
+      "z": 57.53
+     }
+    ]
+   },
+   "record": "Character.Voodoo_Queen",
+   "runtimeKey": "brigitte"
+  },
+  "carol": {
+   "aliases": [
+    "carol",
+    "carolemeka",
+    "character.carol",
+    "emeka"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_carol_default",
+      "x": 3421.7,
+      "y": -332.37,
+      "z": 134.39
+     }
+    ],
+    "default_newcamp": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_carol_default_newcamp",
+      "x": 1812.03,
+      "y": 2241.42,
+      "z": 180.19
+     }
+    ]
+   },
+   "record": "Character.Carol",
+   "runtimeKey": "carol"
+  },
+  "cassidy": {
+   "aliases": [
+    "butch cassidy",
+    "cass",
+    "cassidy",
+    "cassidyrighter",
+    "character.cassidy",
+    "righter"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_cassidy_default",
+      "x": 3443.68,
+      "y": -367.23,
+      "z": 133.85
+     }
+    ],
+    "default_newcamp": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_cassidy_default_newcamp",
+      "x": 1788.42,
+      "y": 2243.27,
+      "z": 180.13
+     }
+    ]
+   },
+   "record": "Character.Cassidy",
+   "runtimeKey": "cassidy"
+  },
+  "christinemarkov": {
+   "aliases": [
+    "character.sq012_market_vendor",
+    "christine",
+    "christinemarkov",
+    "markov"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "sq012_ws_market_vendor_stall",
+      "x": -677.73,
+      "y": 915.89,
+      "z": 11.4
+     }
+    ]
+   },
+   "record": "Character.sq012_market_vendor",
+   "runtimeKey": "christinemarkov"
+  },
+  "claire": {
+   "aliases": [
+    "character.claire",
+    "claire",
+    "clairerussell",
+    "russell"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_claire_default",
+      "x": -1448.81,
+      "y": 1010.68,
+      "z": 16.5
+     }
+    ]
+   },
+   "record": "Character.Claire",
+   "runtimeKey": "claire"
+  },
+  "coachfred": {
+   "aliases": [
+    "character.wat_lch_melee_01",
+    "coach fred",
+    "coachfred",
+    "fred"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_wat_lch_melee_01",
+      "x": -1430.22,
+      "y": 1338.7,
+      "z": 119.08
+     }
+    ]
+   },
+   "record": "Character.wat_lch_melee_01",
+   "runtimeKey": "coachfred"
+  },
+  "dakota_smith": {
+   "aliases": [
+    "character.dakota_smith",
+    "dakota",
+    "dakota_smith",
+    "dakotasmith",
+    "mad coyote",
+    "smith"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_dakota_smith_default",
+      "x": 2422.59,
+      "y": -796.89,
+      "z": 67.0
+     }
+    ]
+   },
+   "record": "Character.dakota_smith",
+   "runtimeKey": "dakota_smith"
+  },
+  "delamain": {
+   "aliases": [
+    "character.delamain",
+    "del",
+    "delamain",
+    "delamain corporation"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_delamain_default",
+      "x": -965.8,
+      "y": -98.28,
+      "z": 7.2
+     }
+    ]
+   },
+   "record": "Character.Delamain",
+   "runtimeKey": "delamain"
+  },
+  "dexter": {
+   "aliases": [
+    "character.dexter",
+    "deshawn",
+    "dex",
+    "dexter",
+    "dexterdeshawn"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_dex_default",
+      "x": 4.98,
+      "y": -1.69,
+      "z": 0.76
+     }
+    ]
+   },
+   "record": "Character.Dexter",
+   "runtimeKey": "dexter"
+  },
+  "dinodinovic": {
+   "aliases": [
+    "character.dyno",
+    "dino",
+    "dino dinovic",
+    "dinodinovic",
+    "dyno",
+    "uncle dino"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_dyno_default",
+      "x": -1969.88,
+      "y": 377.75,
+      "z": 8.05
+     }
+    ]
+   },
+   "record": "Character.dyno",
+   "runtimeKey": "dinodinovic"
+  },
+  "dumdum": {
+   "aliases": [
+    "character.dumdum",
+    "dum dum",
+    "dumdum"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_dumdum_default",
+      "x": -1712.56,
+      "y": 2210.92,
+      "z": 90.2
+     }
+    ]
+   },
+   "record": "Character.DumDum",
+   "runtimeKey": "dumdum"
+  },
+  "elizabeth_peralez": {
+   "aliases": [
+    "character.elizabeth_peralez",
+    "elizabeth",
+    "elizabeth_peralez",
+    "elizabethperalez",
+    "liz"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_elizabeth_peralez_default",
+      "x": -73.34,
+      "y": -144.31,
+      "z": 111.05
+     }
+    ]
+   },
+   "record": "Character.Elizabeth_Peralez",
+   "runtimeKey": "elizabeth_peralez"
+  },
+  "evelyn": {
+   "aliases": [
+    "character.evelyn",
+    "eve",
+    "evelyn",
+    "evelynparker",
+    "parker"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_evelyn_default",
+      "x": -1189.93,
+      "y": 1563.27,
+      "z": 22.92
+     }
+    ]
+   },
+   "record": "Character.Evelyn",
+   "runtimeKey": "evelyn"
+  },
+  "jackie": {
+   "aliases": [
+    "character.jackie",
+    "jackie",
+    "jackiewelles",
+    "jackster",
+    "jaquito"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_jackie_default",
+      "x": -1548.08,
+      "y": 1196.47,
+      "z": 16.26
+     }
+    ]
+   },
+   "record": "Character.Jackie",
+   "runtimeKey": "jackie"
+  },
+  "johnny": {
+   "aliases": [
+    "character.silverhand",
+    "johnny",
+    "johnnysilverhand",
+    "silverhand"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_johnny_default",
+      "x": -1385.26,
+      "y": 1272.44,
+      "z": 123.07
+     }
+    ]
+   },
+   "record": "Character.Silverhand",
+   "runtimeKey": "johnny"
+  },
+  "judy": {
+   "aliases": [
+    "alvarez",
+    "character.judy",
+    "judy",
+    "judy alvarez",
+    "judylvarez",
+    "\u00e1lvarez"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_judy_default",
+      "x": -908.52,
+      "y": 1852.91,
+      "z": 42.36
+     }
+    ],
+    "default_left": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_judy_default_left",
+      "x": -897.02,
+      "y": 1852.58,
+      "z": 42.36
+     }
+    ]
+   },
+   "record": "Character.Judy",
+   "runtimeKey": "judy"
+  },
+  "kerry": {
+   "aliases": [
+    "character.kerry",
+    "kerry",
+    "kerryeurodyne"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "kerry_ws_default_villa_guitar",
+      "x": 114.9,
+      "y": 1100.21,
+      "z": 203.4
+     }
+    ],
+    "default_bed": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "kerry_ws_default_villa_bed_right",
+      "x": 128.64,
+      "y": 1104.11,
+      "z": 206.92
+     }
+    ],
+    "default_routine": [
+     {
+      "hour": 9,
+      "hourExact": true,
+      "spotRef": "kerry_ws_default_villa_stretch",
+      "x": 135.58,
+      "y": 1105.81,
+      "z": 207.16
+     },
+     {
+      "hour": 10,
+      "hourExact": true,
+      "spotRef": "kerry_ws_default_villa_drink",
+      "x": 148.65,
+      "y": 1042.78,
+      "z": 207
+     },
+     {
+      "hour": 12,
+      "hourExact": true,
+      "spotRef": "kerry_ws_default_villa_guitar",
+      "x": 114.9,
+      "y": 1100.21,
+      "z": 203.4
+     },
+     {
+      "hour": 17,
+      "hourExact": true,
+      "spotRef": "kerry_ws_default_villa_look_nc",
+      "x": 111.56,
+      "y": 1096.29,
+      "z": 203.4
+     },
+     {
+      "hour": 18,
+      "hourExact": true,
+      "spotRef": "kerry_ws_default_villa_eat",
+      "x": 134.28,
+      "y": 1083.18,
+      "z": 207
+     },
+     {
+      "hour": 19,
+      "hourExact": true,
+      "spotRef": "kerry_ws_default_villa_drink2",
+      "x": 148.65,
+      "y": 1042.78,
+      "z": 207
+     },
+     {
+      "hour": 23,
+      "hourExact": true,
+      "spotRef": "kerry_ws_default_villa_bed",
+      "x": 129.29,
+      "y": 1103.19,
+      "z": 206.99
+     }
+    ]
+   },
+   "record": "Character.Kerry",
+   "runtimeKey": "kerry"
+  },
+  "lucy_thackery": {
+   "aliases": [
+    "character.sts_wat_kab_02_lucy",
+    "lucy",
+    "lucy_thackery",
+    "lucythackery",
+    "mia",
+    "thackery"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "kab_02_ws_chester",
+      "x": -1178.21,
+      "y": 2429.73,
+      "z": 7.11
+     }
+    ],
+    "default_dialogue": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_lucy_thackery_default",
+      "x": 584.55,
+      "y": -2175.09,
+      "z": 42.45
+     }
+    ]
+   },
+   "record": "Character.sts_wat_kab_02_lucy",
+   "runtimeKey": "lucy_thackery"
+  },
+  "mamawelles": {
+   "aliases": [
+    "character.mama_welles",
+    "guadalupe",
+    "guadalupe alejandra welles",
+    "guadalupewelles",
+    "mama",
+    "mama welles",
+    "mamawelles"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_mama_welles_default_001",
+      "x": -1262.13,
+      "y": -998.83,
+      "z": 12.06
+     }
+    ]
+   },
+   "record": "Character.Mama_Welles",
+   "runtimeKey": "mamawelles"
+  },
+  "marcusbarros": {
+   "aliases": [
+    "barros",
+    "character.q000_kid_marcus",
+    "chito",
+    "marcus",
+    "marcusbarros"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "spr_01_ws_fixer_driver",
+      "x": -2120.43,
+      "y": -1037.69,
+      "z": 7.6
+     }
+    ]
+   },
+   "record": "Character.q000_kid_marcus",
+   "runtimeKey": "marcusbarros"
+  },
+  "max_jones": {
+   "aliases": [
+    "character.sts_wat_nid_12_max_jones",
+    "max",
+    "max jones",
+    "max_jones",
+    "maxjones"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "nid_12_ws_max_jones",
+      "x": -1836.34,
+      "y": 2261.2,
+      "z": 22.24
+     }
+    ],
+    "default_dialogue": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_max_jones_default",
+      "x": -1154.52,
+      "y": 1573.76,
+      "z": 71.71
+     }
+    ]
+   },
+   "record": "Character.sts_wat_nid_12_max_jones",
+   "runtimeKey": "max_jones"
+  },
+  "mikhailakulov": {
+   "aliases": [
+    "akulov",
+    "character.q005_akulov",
+    "comrade akulov",
+    "mikhail",
+    "mikhail sergeievich akulov",
+    "mikhailakulov"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "q005_ws_akulov_def",
+      "x": -2199.05,
+      "y": 1770.53,
+      "z": 163.01
+     }
+    ]
+   },
+   "record": "Character.q005_akulov",
+   "runtimeKey": "mikhailakulov"
+  },
+  "misty": {
+   "aliases": [
+    "character.misty",
+    "misty",
+    "mistyolszewski"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_misty_default",
+      "x": -1543.33,
+      "y": 1197.88,
+      "z": 15.88
+     }
+    ]
+   },
+   "record": "Character.Misty",
+   "runtimeKey": "misty"
+  },
+  "mitch": {
+   "aliases": [
+    "character.mitch",
+    "mitch",
+    "mitchanderson"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_mitch_default",
+      "x": 3424.7,
+      "y": -326.94,
+      "z": 134.36
+     }
+    ],
+    "default_newcamp": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_mitch_default_newcamp",
+      "x": 1831.79,
+      "y": 2278.5,
+      "z": 180.23
+     }
+    ]
+   },
+   "record": "Character.Mitch",
+   "runtimeKey": "mitch"
+  },
+  "neilwhite": {
+   "aliases": [
+    "character.sq012_sex_shop_owner",
+    "neil",
+    "neilwhite",
+    "white"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "sq012_ws_sex_shop_owner_counter",
+      "x": -860.27,
+      "y": 134.56,
+      "z": 7.32
+     }
+    ]
+   },
+   "record": "Character.sq012_sex_shop_owner",
+   "runtimeKey": "neilwhite"
+  },
+  "nix": {
+   "aliases": [
+    "character.nix",
+    "nix"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_nix_default",
+      "x": -1445.71,
+      "y": 995.66,
+      "z": 16.54
+     }
+    ]
+   },
+   "record": "Character.Nix",
+   "runtimeKey": "nix"
+  },
+  "panam": {
+   "aliases": [
+    "character.panam",
+    "palmer",
+    "pan",
+    "panam",
+    "panampalmer"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_panam_default",
+      "x": 3453.19,
+      "y": -364.96,
+      "z": 133.69
+     }
+    ],
+    "default_hug": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_panam_default_hug",
+      "x": 1821.89,
+      "y": 2274.21,
+      "z": 182.17
+     }
+    ],
+    "default_newcamp": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_panam_default_newcamp",
+      "x": 1822.34,
+      "y": 2274.9,
+      "z": 182.14
+     }
+    ]
+   },
+   "record": "Character.Panam",
+   "runtimeKey": "panam"
+  },
+  "pepenajarro": {
+   "aliases": [
+    "character.elcoyote_barman",
+    "najarro",
+    "pepe",
+    "pepenajarro"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_elcoyote_barman_default",
+      "x": -1256.12,
+      "y": -1000.94,
+      "z": 12.04
+     }
+    ]
+   },
+   "record": "Character.Elcoyote_Barman",
+   "runtimeKey": "pepenajarro"
+  },
+  "placide": {
+   "aliases": [
+    "character.placide",
+    "placide"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_placide_default",
+      "x": -1900.2,
+      "y": -1889.42,
+      "z": 57.9
+     }
+    ]
+   },
+   "record": "Character.Placide",
+   "runtimeKey": "placide"
+  },
+  "reed": {
+   "aliases": [
+    "character.reed",
+    "reed",
+    "solomon",
+    "solomon reed"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 18,
+      "hourExact": true,
+      "spotRef": "reed_night_city_default_bouncing",
+      "x": -1958.95,
+      "y": 369.52,
+      "z": 8.04
+     }
+    ]
+   },
+   "record": "Character.reed",
+   "runtimeKey": "reed"
+  },
+  "reginajones": {
+   "aliases": [
+    "character.reggie",
+    "reggie",
+    "regina",
+    "reginajones"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "reggina_jones_ws_default",
+      "x": -1142.85,
+      "y": 1568.05,
+      "z": 71.71
+     }
+    ]
+   },
+   "record": "Character.reggie",
+   "runtimeKey": "reginajones"
+  },
+  "reyes": {
+   "aliases": [
+    "character.muamar_reyes",
+    "el capitan",
+    "el capit\u00e1n",
+    "muamar \"el capitan\" reyes",
+    "muamar \"el capit\u00e1n\" reyes",
+    "muamar reyes",
+    "muamar_el_capitan_reyes",
+    "reyes"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_el_capitan_default",
+      "x": 405.15,
+      "y": -2358.14,
+      "z": 182.01
+     }
+    ]
+   },
+   "record": "Character.muamar_reyes",
+   "runtimeKey": "reyes"
+  },
+  "ritawheeler": {
+   "aliases": [
+    "character.lizzies_bouncer",
+    "rita",
+    "ritawheeler",
+    "wheeler"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 19,
+      "hourExact": false,
+      "spotRef": "ws_lizzies_default_bouncer_quest_01",
+      "x": -1201.71,
+      "y": 1562.16,
+      "z": 22.92
+     }
+    ]
+   },
+   "record": "Character.lizzies_bouncer",
+   "runtimeKey": "ritawheeler"
+  },
+  "riverward": {
+   "aliases": [
+    "character.sobchak",
+    "river",
+    "riverward",
+    "ward"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_sobchak_default",
+      "x": 1236.15,
+      "y": -509.76,
+      "z": 36.61
+     }
+    ]
+   },
+   "record": "Character.Sobchak",
+   "runtimeKey": "riverward"
+  },
+  "rogue": {
+   "aliases": [
+    "character.rogue",
+    "rogue",
+    "rogueamendiares"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_rogue_default",
+      "x": -1421.32,
+      "y": 1012.99,
+      "z": 16.88
+     }
+    ]
+   },
+   "record": "Character.Rogue",
+   "runtimeKey": "rogue"
+  },
+  "royce": {
+   "aliases": [
+    "character.royce",
+    "randall",
+    "royce",
+    "simon",
+    "simonroycerandall"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_royce_default",
+      "x": -1709.27,
+      "y": 2209.7,
+      "z": 90.2
+     }
+    ]
+   },
+   "record": "Character.Royce",
+   "runtimeKey": "royce"
+  },
+  "saul": {
+   "aliases": [
+    "bright",
+    "character.saul",
+    "saul",
+    "saulbright"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_saul_default",
+      "x": 3430.46,
+      "y": -357.14,
+      "z": 134.02
+     }
+    ],
+    "default_newcamp": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_saul_default_newcamp",
+      "x": 1817.37,
+      "y": 2275.42,
+      "z": 182.18
+     }
+    ]
+   },
+   "record": "Character.Saul",
+   "runtimeKey": "saul"
+  },
+  "sebastianibarra": {
+   "aliases": [
+    "character.padre",
+    "ibarra",
+    "padre",
+    "sebastian",
+    "sebastianibarra"
+   ],
+   "phases": {
+    "default_glen": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_padre_default_glen",
+      "x": -1805.42,
+      "y": -1275.54,
+      "z": 21.86
+     }
+    ]
+   },
+   "record": "Character.Padre",
+   "runtimeKey": "sebastianibarra"
+  },
+  "teddy": {
+   "aliases": [
+    "character.teddy",
+    "simos",
+    "ted",
+    "teddy",
+    "teddysimos",
+    "theodore",
+    "theodore simos"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_teddy_default",
+      "x": 3443.14,
+      "y": -368.19,
+      "z": 133.85
+     }
+    ],
+    "default_newcamp": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_teddy_default_newcamp",
+      "x": 1828.34,
+      "y": 2241.23,
+      "z": 182.2
+     }
+    ]
+   },
+   "record": "Character.Teddy",
+   "runtimeKey": "teddy"
+  },
+  "tiny_mike": {
+   "aliases": [
+    "character.sts_wat_kab_01_tiny_mike",
+    "tiny mike",
+    "tiny_mike",
+    "tinymike"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_tiny_mike_default",
+      "x": -1436.34,
+      "y": 1014.12,
+      "z": 16.55
+     }
+    ]
+   },
+   "record": "Character.sts_wat_kab_01_tiny_mike",
+   "runtimeKey": "tiny_mike"
+  },
+  "viktorvektor": {
+   "aliases": [
+    "character.victor_vector",
+    "vektor",
+    "vik",
+    "viktor",
+    "viktor vektor",
+    "viktorvector",
+    "viktorvektor"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_victor_vector_default",
+      "x": -1542.59,
+      "y": 1230.24,
+      "z": 11.52
+     }
+    ]
+   },
+   "record": "Character.Victor_Vector",
+   "runtimeKey": "viktorvektor"
+  },
+  "wakako": {
+   "aliases": [
+    "character.wakako_okada",
+    "lady of westbrook",
+    "mama wakako",
+    "okada",
+    "wakako",
+    "wakako_okada",
+    "wakakookada",
+    "wako"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_wakako_okada_default",
+      "x": -671.67,
+      "y": 822.37,
+      "z": 19.55
+     }
+    ]
+   },
+   "record": "Character.wakako_okada",
+   "runtimeKey": "wakako"
+  },
+  "weyland": {
+   "aliases": [
+    "character.weyland",
+    "crispin",
+    "crispin \"squama\" weyland",
+    "crispinweyland",
+    "squama",
+    "weyland"
+   ],
+   "phases": {
+    "default": [
+     {
+      "hour": 12,
+      "hourExact": false,
+      "spotRef": "ws_weyland_default",
+      "x": -1431.34,
+      "y": 1032.56,
+      "z": 16.9
+     }
+    ]
+   },
+   "record": "Character.Weyland",
+   "runtimeKey": "weyland"
+  }
+ },
+ "version": 1
+}

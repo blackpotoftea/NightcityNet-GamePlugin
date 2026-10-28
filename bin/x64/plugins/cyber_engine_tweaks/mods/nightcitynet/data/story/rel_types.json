@@ -1,0 +1,2039 @@
+{
+ "$comment": "WHAT one person is to another, on top of the derived graph. relgraph.py answers WHO knows whom from the game's scenes; it can never say what the relationship IS. This file is that answer, and it is hand-authored -- every entry cites the line or scene it came from, because a type nobody can check is a guess with a schema.",
+ "$vocabulary": {
+  "romance": "lovers, or were. Includes one-sided and ended -- the note carries which.",
+  "family": "blood, or the clan/chosen kind the Aldecaldos and the Welles house run on.",
+  "best_friend": "the one they would drop anything for. Reserve it; `friend` is the default.",
+  "friend": "genuine, mutual, not intimate.",
+  "crew": "they work together -- employer, retainer, fixer, bandmate. No warmth implied.",
+  "enemy": "personal, not factional. Johnny hates Arasaka; he hates SABURO.",
+  "none": "they appear together and it means nothing -- a pilot, a guard, a voice on a job."
+ },
+ "$directed": "Keyed `from|to` and asymmetric ON PURPOSE. Kerry chased Johnny for years and Johnny did not chase back (johnny_default: 'Kerry used to spend all kinds of time and energy tryin' to get me into bed with him'), so kerry->johnny is romance and johnny->kerry is friend. One shared label would have to lie to one of them -- the same reason world_state.json stores both sides of a relationship.",
+ "$keys": "relgraph node ids: the sanitized display name, lower-cased. NB Judy is `judylvarez` -- SanitizeName drops the two bytes of the accented A.",
+ "jackiewelles|mistyolszewski": {
+  "type": "romance",
+  "note": "his girlfriend; he bought her the tarot deck",
+  "src": "misty_default: 'Jackie gave you these cards, right?'"
+ },
+ "mistyolszewski|jackiewelles": {
+  "type": "romance",
+  "note": "her Jackie; they fought right before the heist",
+  "src": "q101_07c_johnny_triggers: 'We got into a fight... right before he went off to do this job.'"
+ },
+ "judylvarez|evelynparker": {
+  "type": "romance",
+  "note": "they go back years; she never got over her",
+  "src": "q105_05_fingers_enter: 'Once you get close to Evelyn, you never wanna let her go.'"
+ },
+ "evelynparker|judylvarez": {
+  "type": "romance",
+  "note": "the BD tech she came up with at Clouds",
+  "src": "q105_05_fingers_enter: 'That's where I met Ev, Tom and the rest of the crew.'"
+ },
+ "panampalmer|mitchanderson": {
+  "type": "family",
+  "note": "clan; takes her side against Saul",
+  "src": "q103_07_ghost_town_drive"
+ },
+ "mitchanderson|panampalmer": {
+  "type": "family",
+  "note": "clan; would put her behind any wheel",
+  "src": "q104_01b_calibration"
+ },
+ "panampalmer|saulbright": {
+  "type": "family",
+  "note": "clan leader she fights with constantly",
+  "src": "sq004_08_farm"
+ },
+ "saulbright|panampalmer": {
+  "type": "family",
+  "note": "headstrong, and right more often than he admits",
+  "src": "sq004_09_morning_after: 'her heart seems like it's in the right place'"
+ },
+ "mitchanderson|saulbright": {
+  "type": "family",
+  "note": "his leader; follows him even when wrong",
+  "src": "sq027_08_camp_saved"
+ },
+ "saulbright|mitchanderson": {
+  "type": "family",
+  "note": "his steadiest hand, ex-military",
+  "src": "sq027_08_camp_saved"
+ },
+ "mitchanderson|scorpion": {
+  "type": "best_friend",
+  "note": "came back from the war together; burned his body in his own rig",
+  "src": "mq001_03_cliff: 'We set him up behind the wheel, douse the car... then light it'"
+ },
+ "panampalmer|scorpion": {
+  "type": "best_friend",
+  "note": "she says so outright",
+  "src": "q104_05_av_debris: 'they killed Scorpion! My best friend!'"
+ },
+ "saulbright|scorpion": {
+  "type": "family",
+  "note": "one of his veterans",
+  "src": "q104_07c_nomads_arrive"
+ },
+ "mistyolszewski|viktorvektor": {
+  "type": "friend",
+  "note": "her shop is above his clinic; he calls for her when V wakes",
+  "src": "q101_07_ripperdoc: 'Viktor: Misty!'"
+ },
+ "viktorvektor|mistyolszewski": {
+  "type": "friend",
+  "note": "same building, same dead friend",
+  "src": "q101_07_ripperdoc"
+ },
+ "jackiewelles|guadalupealejandrawelles": {
+  "type": "family",
+  "note": "his mother",
+  "src": "sq018_01_mama_welles"
+ },
+ "guadalupealejandrawelles|jackiewelles": {
+  "type": "family",
+  "note": "her son; she prepares his ofrenda",
+  "src": "sq018_01_mama_welles: 'funerals are for the living, not the dead'"
+ },
+ "guadalupealejandrawelles|mistyolszewski": {
+  "type": "family",
+  "note": "took her in after the ofrenda; Misty is backing away from it",
+  "src": "misty_default: 'I'm afraid she's trying to, I dunno, adopt me somehow.'"
+ },
+ "mistyolszewski|guadalupealejandrawelles": {
+  "type": "none",
+  "note": "connected only through Jackie, and she says so",
+  "src": "misty_default: 'V... I was with Jackie, not his mother.'"
+ },
+ "pepenajarro|guadalupealejandrawelles": {
+  "type": "friend",
+  "note": "El Coyote regular; helps her shift furniture for the ofrenda",
+  "src": "sq018_01_mama_welles: 'Hrghh... One heavy... ugh... bastard.'"
+ },
+ "johnnysilverhand|saburoarasaka": {
+  "type": "enemy",
+  "note": "personal, not factional -- he nuked the tower for him",
+  "src": "q112_07a: 'Seein' as I woke up in a world without any Saburo...'"
+ },
+ "johnnysilverhand|rogueamendiares": {
+  "type": "romance",
+  "note": "ex; he counts her among the people he abandoned",
+  "src": "q201_01_cyberspace: 'Rogue, Alt, others... abandoned 'em all.'"
+ },
+ "rogueamendiares|johnnysilverhand": {
+  "type": "romance",
+  "note": "ex; fifty years of it",
+  "src": "q108"
+ },
+ "johnnysilverhand|altcunningham": {
+  "type": "romance",
+  "note": "ex; the reason he went to war with Arasaka",
+  "src": "q110_14_alt"
+ },
+ "johnnysilverhand|kerry": {
+  "type": "friend",
+  "note": "bandmate. NOT reciprocal -- see kerry|johnnysilverhand",
+  "src": "mq023_03_street_vendor"
+ },
+ "kerry|johnnysilverhand": {
+  "type": "romance",
+  "note": "one-sided, and Johnny knew",
+  "src": "johnny_default: 'Kerry used to spend all kinds of time and energy tryin' to get me into bed with him.'"
+ },
+ "takemura|saburoarasaka": {
+  "type": "crew",
+  "note": "retainer; his whole identity is the duty",
+  "src": "q005_07_vip_apartment: 'To protect the head of the Arasaka family.'"
+ },
+ "takemura|yorinobuarasaka": {
+  "type": "enemy",
+  "note": "hunts him for the murder",
+  "src": "q101_02_vision_and_sobchuk: 'I've found your father's killer.'"
+ },
+ "hanakoarasaka|yorinobuarasaka": {
+  "type": "family",
+  "note": "her brother, and her jailer",
+  "src": "q115_02c_holocalls: 'My brother... has made me his guest at his residence in North Oak.'"
+ },
+ "jackiewelles|dex": {
+  "type": "crew",
+  "note": "the fixer he wanted to run with",
+  "src": "q005_07_vip_apartment"
+ },
+ "jackiewelles|takemura": {
+  "type": "none",
+  "note": "opposite sides of a wall in the Konpeki suite; never meet",
+  "src": "q005_07_vip_apartment"
+ },
+ "jackiewelles|hanakoarasaka": {
+  "type": "none",
+  "note": "she reads his name off V's request while running Mikoshi",
+  "src": "q113_07_mikoshi: 'Who?'"
+ },
+ "judylvarez|maikomaeda": {
+  "type": "romance",
+  "note": "ex; 'used to have a big crush on her' -- and she took Clouds anyway",
+  "src": "sq026_05a_leave"
+ },
+ "maikomaeda|judylvarez": {
+  "type": "romance",
+  "note": "past, and cold about it now",
+  "src": "sq026_04_maiko: 'For old times' sake, Judy.'"
+ },
+ "riverward|josskutcher": {
+  "type": "family",
+  "note": "his sister; he lives for her kids",
+  "src": "fb_river: 'when Joss gets back on her feet'"
+ },
+ "josskutcher|riverward": {
+  "type": "family",
+  "note": "her brother; she turns on him when Randy goes missing",
+  "src": "sq021_03_trailer_park: 'River! Tell me, dammit!'"
+ },
+ "panampalmer|rogueamendiares": {
+  "type": "crew",
+  "note": "fixer she runs merch for, and fell out with",
+  "src": "q103_03_rogue: 'Do you know what, Rogue? Go fuck yourself.'"
+ },
+ "rogueamendiares|panampalmer": {
+  "type": "crew",
+  "note": "an occasional runner who owes her a load",
+  "src": "q103_03_rogue: 'Occasionally, Panam moves merch for me.'"
+ },
+ "jackiewelles|tbug": {
+  "type": "crew",
+  "note": "heist crew; dies on the same job",
+  "src": "q000_vr_tutorial"
+ },
+ "tbug|jackiewelles": {
+  "type": "crew",
+  "note": "same crew, same job",
+  "src": "q001_00c_rescuing_girl"
+ },
+ "hanakoarasaka|takemura": {
+  "type": "crew",
+  "note": "her father's retainer, and she gives him orders",
+  "src": "q113_06_saburo_office: 'Takemura. Gather your force.'"
+ },
+ "takemura|hanakoarasaka": {
+  "type": "crew",
+  "note": "the daughter of the man he served; his only way back in",
+  "src": "q113_06_saburo_office"
+ },
+ "cassidyrighter|panampalmer": {
+  "type": "family",
+  "note": "clan, and needling about it",
+  "src": "sq027_04_preparations_cassidy_teddy"
+ },
+ "panampalmer|cassidyrighter": {
+  "type": "family",
+  "note": "clan",
+  "src": "sq027_04_preparations_cassidy_teddy"
+ },
+ "saburoarasaka|yorinobuarasaka": {
+  "type": "family",
+  "note": "his son, and his murderer",
+  "src": "q005_07_vip_apartment"
+ },
+ "saburoarasaka|hanakoarasaka": {
+  "type": "family",
+  "note": "his daughter",
+  "src": "q113_06_saburo_office"
+ },
+ "takemura|johnnysilverhand": {
+  "type": "enemy",
+  "note": "the terrorist who nuked his master's city",
+  "src": "q112_01_market_02"
+ },
+ "reed|songbird": {
+  "type": "family",
+  "note": "raised and ran her; the whole expansion is him refusing to let go",
+  "src": "q302_07_oath: 'So Mi…?'"
+ },
+ "songbird|reed": {
+  "type": "family",
+  "note": "the man who made her, and the one she has to get past",
+  "src": "q303_03a_voodoo_baron: 'Is that... Sol Reed? How…? Ah, right, Myers…'"
+ },
+ "reed|rosalindmyers": {
+  "type": "crew",
+  "note": "his President; the loyalty the whole job runs on",
+  "src": "q302_06a_ride: 'She is the President.'"
+ },
+ "rosalindmyers|reed": {
+  "type": "crew",
+  "note": "the one agent she trusts to be unbuyable",
+  "src": "q302_04_squot: 'Reed's a man of principle. He can't be swayed, can't be bribed.'"
+ },
+ "alenaxenakis|reed": {
+  "type": "crew",
+  "note": "ex-team, and she needles him for it",
+  "src": "q303_02_nighthawks: 'heard you need someone to hold your hand, Reed'"
+ },
+ "reed|alenaxenakis": {
+  "type": "crew",
+  "note": "former team member, deep cover in Dogtown -- and he vouches for her",
+  "src": "q302_08_call: 'I trust Alex.'"
+ },
+ "alenaxenakis|songbird": {
+  "type": "crew",
+  "note": "the third name on the same operative list",
+  "src": "q303_02_nighthawks: 'Reed, Songbird and me.'"
+ },
+ "songbird|rosalindmyers": {
+  "type": "crew",
+  "note": "the President she is supposed to be saving",
+  "src": "q301_03_crash: 'V, the President…!'"
+ },
+ "rosalindmyers|songbird": {
+  "type": "crew",
+  "note": "the netrunner she needs, and will spend",
+  "src": "q301_04_way_to_crashsite"
+ },
+ "kurthansen|reed": {
+  "type": "enemy",
+  "note": "makes him for FIA and lets him walk once, as a favour",
+  "src": "q303_07_finale: 'I know your friend Reed is FIA.'"
+ },
+ "reed|kurthansen": {
+  "type": "enemy",
+  "note": "the Dogtown colonel between him and Songbird",
+  "src": "q303_07_finale"
+ },
+ "kurthansen|songbird": {
+  "type": "enemy",
+  "note": "she is the thing he is hunting in his own city",
+  "src": "q303_03a_voodoo_baron"
+ },
+ "kurthansen|rosalindmyers": {
+  "type": "enemy",
+  "note": "her plane came down over his city and he wants what is on it",
+  "src": "q301"
+ },
+ "aurorecassel|aymericcassel": {
+  "type": "family",
+  "note": "her brother; she calls him for the alarm",
+  "src": "q304_04_entering_stadium: 'Aymeric! Sonne l'alarme!'"
+ },
+ "aymericcassel|aurorecassel": {
+  "type": "family",
+  "note": "his sister, and the one running the job",
+  "src": "q304_04_entering_stadium"
+ },
+ "aurorecassel|kurthansen": {
+  "type": "enemy",
+  "note": "the man whose stadium they are robbing",
+  "src": "q304"
+ },
+ "johnnysilverhand|reed": {
+  "type": "none",
+  "note": "Johnny narrates at him; Reed cannot hear a construct in V's head",
+  "src": "q302"
+ },
+ "johnnysilverhand|songbird": {
+  "type": "none",
+  "note": "same -- commentary, not contact",
+  "src": "q303"
+ },
+ "riverward|randykutcher": {
+  "type": "family",
+  "note": "his nephew; the abduction is the whole of The Hunt",
+  "src": "sq021_01_hook: 'My nephew, Randy... Disappeared not long past.'"
+ },
+ "randykutcher|riverward": {
+  "type": "family",
+  "note": "the uncle who came for him",
+  "src": "q201_05_cabin_day_7"
+ },
+ "josskutcher|randykutcher": {
+  "type": "family",
+  "note": "her son",
+  "src": "sq021_03_trailer_park"
+ },
+ "randykutcher|josskutcher": {
+  "type": "family",
+  "note": "his mother",
+  "src": "sq021_03_trailer_park"
+ },
+ "riverward|dorian": {
+  "type": "family",
+  "note": "his nephew",
+  "src": "sq021_05_bbq"
+ },
+ "riverward|anthonyharris": {
+  "type": "enemy",
+  "note": "took Randy and the other boys",
+  "src": "sq021_01_hook: 'Harris kidnapped my nephew.'"
+ },
+ "dex|evelynparker": {
+  "type": "crew",
+  "note": "she brought him the Relic job, and burned him on it",
+  "src": "q001_03a_jackie_dex_intro: 'Woman's name's Evelyn Parker.'"
+ },
+ "evelynparker|dex": {
+  "type": "crew",
+  "note": "the fixer she used and meant to cut out",
+  "src": "q004_02_meeting_evelyn: 'Dex had a load to say about you.'"
+ },
+ "nash|panampalmer": {
+  "type": "enemy",
+  "note": "screwed her on the merch run",
+  "src": "q103_06_meet_panam"
+ },
+ "panampalmer|nash": {
+  "type": "enemy",
+  "note": "'Nash, you dirt-eating bastard... I will strangle you.'",
+  "src": "q103_06_meet_panam"
+ },
+ "sandayuoda|takemura": {
+  "type": "crew",
+  "note": "his master, and he says so to his face",
+  "src": "q112_08_parade_speech: 'Takemura - where is he?! Fearful to face his apprentice?!'"
+ },
+ "takemura|sandayuoda": {
+  "type": "crew",
+  "note": "the apprentice he vouches for",
+  "src": "q112_00b_secret_meeting: 'V, you can trust Oda.'"
+ },
+ "crispinsquamaweyland|rogueamendiares": {
+  "type": "crew",
+  "note": "Afterlife merc on her crew",
+  "src": "q115_04_plan: 'And you, Weyland, heat up the Strix.'"
+ },
+ "rogueamendiares|crispinsquamaweyland": {
+  "type": "crew",
+  "note": "one of hers, drawing Arasaka off the tower",
+  "src": "q101_06c_memories_p2"
+ },
+ "kerry|nancyhartleybesisis": {
+  "type": "crew",
+  "note": "Samurai bandmate; he still calls her Nance",
+  "src": "sq011_01_kerry_mansion: 'Just Nance. Changed her name to Bes Isis.'"
+ },
+ "nancyhartleybesisis|kerry": {
+  "type": "crew",
+  "note": "old band, and she wants out of whatever this is",
+  "src": "sq011_07a_royce"
+ },
+ "johnnysilverhand|nancyhartleybesisis": {
+  "type": "crew",
+  "note": "Samurai; he remembers her guitar case",
+  "src": "sts_hey_gle_03_scene"
+ },
+ "nancyhartleybesisis|johnnysilverhand": {
+  "type": "crew",
+  "note": "the story she is still asked about",
+  "src": "sq011_07a_royce: 'Where's Johnny?'"
+ },
+ "denny|kerry": {
+  "type": "crew",
+  "note": "Samurai; the band that will not be the same",
+  "src": "sq011_08b_denny_henry: 'It won't ever be the same, Kerry.'"
+ },
+ "kerry|denny": {
+  "type": "crew",
+  "note": "bandmate, and he is cruel about her taste",
+  "src": "sq011_01_kerry_mansion"
+ },
+ "adamsmasher|johnnysilverhand": {
+  "type": "enemy",
+  "note": "killed him once and is surprised it did not take",
+  "src": "q116_03b_after_bossfight: 'Silverhand? How's this even possible?'"
+ },
+ "johnnysilverhand|adamsmasher": {
+  "type": "enemy",
+  "note": "the thing he came back for",
+  "src": "q112_07a: 'Adam fuckin' Smasher!'"
+ },
+ "andershellman|johnnysilverhand": {
+  "type": "enemy",
+  "note": "built the chip that is killing his host",
+  "src": "q104_08_courier_talks: 'Silverhand? Construct...? That's impossible!'"
+ },
+ "johnnysilverhand|andershellman": {
+  "type": "enemy",
+  "note": "'Saburo's personal assmunch'",
+  "src": "q110_14_alt"
+ },
+ "andershellman|takemura": {
+  "type": "crew",
+  "note": "Arasaka colleague he would rather not see",
+  "src": "q104_08_courier_talks: 'Takemura? What the hell is he doing here?'"
+ },
+ "takemura|andershellman": {
+  "type": "crew",
+  "note": "'He and I have unfinished business.'",
+  "src": "q101_08_takemura_v_room"
+ },
+ "takemura|wakakookada": {
+  "type": "crew",
+  "note": "the fixer he goes through, formally",
+  "src": "q112_00c_wakako: 'We appreciate this, Okada-san.'"
+ },
+ "oswaldforrest|tom": {
+  "type": "crew",
+  "note": "his boss at Clouds",
+  "src": "q105_03b_dollhouse_tom"
+ },
+ "tom|oswaldforrest": {
+  "type": "crew",
+  "note": "'Mr. Forrest. But everybody calls him Woodman.'",
+  "src": "q105_03b_dollhouse_tom"
+ },
+ "judylvarez|tom": {
+  "type": "friend",
+  "note": "Clouds crew, and one of the few she keeps",
+  "src": "q105_05_fingers_enter: 'That's where I met Ev, Tom and the rest of the crew.'"
+ },
+ "judylvarez|oswaldforrest": {
+  "type": "enemy",
+  "note": "the man who broke Evelyn and sold her on",
+  "src": "sq026_01b_roof"
+ },
+ "dumdum|simonroycerandall": {
+  "type": "crew",
+  "note": "Maelstrom; wary of his own boss",
+  "src": "q003_03a_militech_invades: 'With Royce, you're on your toes.'"
+ },
+ "dex|simonroycerandall": {
+  "type": "enemy",
+  "note": "the deal that went bad with Brick's crew",
+  "src": "q001_03a_jackie_dex_intro"
+ },
+ "simonroycerandall|dex": {
+  "type": "enemy",
+  "note": "'tell him I say hi' -- and worse",
+  "src": "q003_03_deal"
+ },
+ "dex|tbug": {
+  "type": "crew",
+  "note": "his netrunner, hired before",
+  "src": "q001_03a_jackie_dex_intro: 'sweet T-Bug helped this brother.'"
+ },
+ "tbug|dex": {
+  "type": "crew",
+  "note": "'Me and Dex've already covered the fine detes.'",
+  "src": "q005_01_plan"
+ },
+ "elizabethperalez|jeffersonperalez": {
+  "type": "romance",
+  "note": "married, and both being rewritten",
+  "src": "sq006_01a_apartment_welcome"
+ },
+ "jeffersonperalez|elizabethperalez": {
+  "type": "romance",
+  "note": "'Elizabeth filled me in.'",
+  "src": "sq006_07a_final_choice"
+ },
+ "altcunningham|brigitte": {
+  "type": "enemy",
+  "note": "the netwatch-baiting Voodoo Boy who came hunting her, and did not survive it",
+  "src": "q110_13_alt_intro"
+ },
+ "brigitte|altcunningham": {
+  "type": "enemy",
+  "note": "'We must find de data on Alt.'",
+  "src": "q110_13_alt_intro"
+ },
+ "andershellman|panampalmer": {
+  "type": "none",
+  "note": "a package she is helping move, not a person she knows",
+  "src": "q103_11_tunnel_drive"
+ },
+ "tbug|yorinobuarasaka": {
+  "type": "none",
+  "note": "a mark on a braindance",
+  "src": "q004_05_bd_yorinobu"
+ },
+ "carolemeka|panampalmer": {
+  "type": "family",
+  "note": "clan; grateful she is taking the risk",
+  "src": "sq004_02_intro"
+ },
+ "panampalmer|carolemeka": {
+  "type": "family",
+  "note": "clan, and trusted with the convoy",
+  "src": "q202_05_convoy"
+ },
+ "brigitte|johnnysilverhand": {
+  "type": "none",
+  "note": "an engram she is mining, not a person she knows",
+  "src": "q110_13_alt_intro"
+ },
+ "meredithstout|anthonygilchrist": {
+  "type": "enemy",
+  "note": "'This piece of shit, Anthony Gilchrist'",
+  "src": "q003_01a_militech"
+ },
+ "andershellman|hanakoarasaka": {
+  "type": "crew",
+  "note": "delivers himself to her and brokers the deal",
+  "src": "q113_03a_haru_kasai_drive: 'Hanako is expecting us.'"
+ },
+ "hanakoarasaka|andershellman": {
+  "type": "crew",
+  "note": "the scientist she trades for V's life",
+  "src": "q113_14_yorinobu: 'You will go with Hellman.'"
+ },
+ "denny|johnnysilverhand": {
+  "type": "crew",
+  "note": "Samurai; and he tried for more than that",
+  "src": "sq011_00_intro: 'Tried to get with Denny.'"
+ },
+ "johnnysilverhand|denny": {
+  "type": "crew",
+  "note": "bandmate, remembered by her singed afro",
+  "src": "mq023_03_street_vendor"
+ },
+ "henry|kerry": {
+  "type": "enemy",
+  "note": "the band grudge that never healed",
+  "src": "sq011_08b_denny_henry: 'Y'know what, Kerry? Fuck you.'"
+ },
+ "denny|henry": {
+  "type": "crew",
+  "note": "bandmates who cannot be in one room",
+  "src": "sq011_08b_denny_henry"
+ },
+ "henry|denny": {
+  "type": "crew",
+  "note": "'Denny wants me outta the gig.'",
+  "src": "sq011_08b_denny_henry"
+ },
+ "johnnysilverhand|placide": {
+  "type": "none",
+  "note": "sizing up a Voodoo Boy he has never met",
+  "src": "q110_00_johnny"
+ },
+ "jackiewelles|saburoarasaka": {
+  "type": "none",
+  "note": "names the man at the top of a world he wants into",
+  "src": "q000_corpo_04_lizzies_club"
+ },
+ "johnnysilverhand|panampalmer": {
+  "type": "none",
+  "note": "dismissive, never hostile -- he calls the Aldecaldos tarmac rats and warns V off relying on them, which is about V, not about her",
+  "src": "q103_06_meet_panam: \"And now, Panam, here is Johnny! Out in the middle of bumfuck nowhere.\" / endgame: \"wanna trust Panam and her tarmac rats? Fine. But it will be their lives weighin heavy on your soul.\" Typed enemy off HER Temperance voicemail, which says nothing about his side."
+ },
+ "panampalmer|johnnysilverhand": {
+  "type": "none",
+  "note": "no relationship at all -- they never meet, and everything she thinks of him is mediated by V. It was typed enemy off ONE of four ending voicemails",
+  "src": "fb_panam, Temperance variant ONLY: \"You know what you are, Johnny? A parasite. A fucking tapeworm!\" -- she says it only where he keeps V body. On the Star, Sun and suicide voicemails she never mentions him. The conditional hostility lives in world_state gated on q116_johnny_merge, which is where it already was."
+ },
+ "viktorvektor|johnnysilverhand": {
+  "type": "none",
+  "note": "a construct he diagnoses, and a legend from his youth",
+  "src": "q101_07_ripperdoc"
+ },
+ "adamsmasher|rogueamendiares": {
+  "type": "enemy",
+  "note": "fifty years of unfinished business",
+  "src": "q113_13_adam_smasher: 'Where is Rogue?!'"
+ },
+ "rogueamendiares|adamsmasher": {
+  "type": "enemy",
+  "note": "the name at the tip of everyone's tongue",
+  "src": "q115_03_rogue"
+ },
+ "takemura|evelynparker": {
+  "type": "none",
+  "note": "a lead he writes off -- 'The Parker woman will not help you.'",
+  "src": "q101_08_takemura_v_room"
+ },
+ "brick|nancyhartleybesisis": {
+  "type": "none",
+  "note": "a hostage-taker and his guest, briefly",
+  "src": "sq011_07b_thugs"
+ },
+ "babsokoye|pacotorres": {
+  "type": "friend",
+  "note": "Dogtown regulars, one warning the other off",
+  "src": "mq301_01_fireplace"
+ },
+ "pacotorres|babsokoye": {
+  "type": "friend",
+  "note": "'Tol' ya, Babs!'",
+  "src": "mq301_01_fireplace"
+ },
+ "josskutcher|dorian": {
+  "type": "family",
+  "note": "her son",
+  "src": "joss_default"
+ },
+ "dorian|josskutcher": {
+  "type": "family",
+  "note": "his mother",
+  "src": "sq021_05_bbq"
+ },
+ "hanakoarasaka|sandayuoda": {
+  "type": "crew",
+  "note": "her bodyguard; she notices the moment he goes silent",
+  "src": "q112_09_parade_abduction"
+ },
+ "sandayuoda|hanakoarasaka": {
+  "type": "crew",
+  "note": "'Hanako-sama should not be here!'",
+  "src": "q112_07a"
+ },
+ "maxjones|reginajones": {
+  "type": "crew",
+  "note": "NOT FAMILY -- the shared surname is the only thing that ever suggested it, and he says outright she was his MENTOR. An estranged one: he thinks she sold out.",
+  "src": "sts_wat_nid_12_max_jones: 'She was the best media I knew! Shit, she was my mentor!' / 'Not gonna break, not like her.'"
+ },
+ "reginajones|maxjones": {
+  "type": "crew",
+  "note": "the protege she trained as a journalist and still sends V after; not a relative. She concedes he is not wrong about all of it.",
+  "src": "sts_wat_nid_12_holocall_debriefs"
+ },
+ "judylvarez|johnnysilverhand": {
+  "type": "none",
+  "note": "a dead rockerboy in someone else's head",
+  "src": "q105_11_judys_evelyn"
+ },
+ "bob|panampalmer": {
+  "type": "family",
+  "note": "clan; backs her plan over Saul's",
+  "src": "sq004_02_intro"
+ },
+ "panampalmer|bob": {
+  "type": "family",
+  "note": "clan she loses in the tunnel",
+  "src": "q114_10_tunnel: 'Teddy and Bob... they knew the risks.'"
+ },
+ "clairerussell|rogueamendiares": {
+  "type": "crew",
+  "note": "Afterlife bar, and the ritual she keeps",
+  "src": "q203_05_afterlife"
+ },
+ "rogueamendiares|clairerussell": {
+  "type": "crew",
+  "note": "her bartender",
+  "src": "q203_05_afterlife"
+ },
+ "maikomaeda|hiromisato": {
+  "type": "crew",
+  "note": "the Tyger Claw she brokers Clouds through",
+  "src": "sq026_08_plan"
+ },
+ "hiromisato|maikomaeda": {
+  "type": "crew",
+  "note": "and is furious at her proposal",
+  "src": "sq026_13_hiromi"
+ },
+ "evelynparker|yorinobuarasaka": {
+  "type": "none",
+  "note": "a mark she was placed on as a doll",
+  "src": "q004_02_meeting_evelyn"
+ },
+ "goon|placide": {
+  "type": "crew",
+  "note": "muscle running his errands",
+  "src": "q110_09a_lookout_intercept"
+ },
+ "andershellman|yorinobuarasaka": {
+  "type": "enemy",
+  "note": "the man he fled, and expects to be dragged back to",
+  "src": "q104_07b_haru_found"
+ },
+ "brigitte|placide": {
+  "type": "crew",
+  "note": "her lieutenant, and she disowns his methods when convenient",
+  "src": "q110_09c_confrontation"
+ },
+ "placide|brigitte": {
+  "type": "crew",
+  "note": "her muscle in Pacifica",
+  "src": "q110_09c_confrontation"
+ },
+ "mrhands|kurthansen": {
+  "type": "crew",
+  "note": "a fixer working around the man who runs Dogtown",
+  "src": "mr_hands_combat_zone_introduction"
+ },
+ "clairerussell|johnnysilverhand": {
+  "type": "none",
+  "note": "a legend she knows through Rogue's ritual",
+  "src": "q203_05_afterlife"
+ },
+ "aaron|angie": {
+  "type": "enemy",
+  "note": "the Animals alpha he owes, who wants the fight thrown",
+  "src": "mq306_03_expo_ripper"
+ },
+ "angie|aaron": {
+  "type": "enemy",
+  "note": "'Aaron owes us.'",
+  "src": "mq306_03_expo_ripper"
+ },
+ "aaron|damir": {
+  "type": "crew",
+  "note": "his ripper before the fight",
+  "src": "mq306_01_intro"
+ },
+ "damir|aaron": {
+  "type": "crew",
+  "note": "a patient built like an ox",
+  "src": "mq306_03_expo_ripper"
+ },
+ "breewhitney|dantecaruso": {
+  "type": "romance",
+  "note": "the ex who turns out to be Militech",
+  "src": "mq305_04_bunker: 'Dante Caruso, Militech Special Agent.'"
+ },
+ "dantecaruso|breewhitney": {
+  "type": "romance",
+  "note": "still waiting for her to come back",
+  "src": "mq305_02_apartment_dante"
+ },
+ "arthurjenkins|susanabernathy": {
+  "type": "enemy",
+  "note": "'make sure Abernathy won't be a problem anymore'",
+  "src": "q000_corpo_03_jenkins"
+ },
+ "theoprice|brendan": {
+  "type": "friend",
+  "note": "the vending machine she confides in",
+  "src": "mq037_01_brendan_scenes: 'you're the sweetest person I know'"
+ },
+ "oswaldforrest|maikomaeda": {
+  "type": "enemy",
+  "note": "relishes what her face will do",
+  "src": "q105_03c_dollhouse_woodman"
+ },
+ "panampalmer|teddysimos": {
+  "type": "family",
+  "note": "clan, and one of the names she counts as lost",
+  "src": "q202_04a_badlands_travel"
+ },
+ "teddysimos|panampalmer": {
+  "type": "family",
+  "note": "clan, and sceptical Saul will let her carry it",
+  "src": "sq027_04_preparations_cassidy_teddy"
+ },
+ "tylerzan|viktorvektor": {
+  "type": "crew",
+  "note": "a patient who threatens to file a complaint",
+  "src": "q307_06_viktor"
+ },
+ "viktorvektor|tylerzan": {
+  "type": "crew",
+  "note": "'I can't now, Tyler. Drop in tomorrow.'",
+  "src": "q307_06_viktor"
+ },
+ "rogueamendiares|andershellman": {
+  "type": "none",
+  "note": "a target she once priced, not a person she knows",
+  "src": "q103_03_rogue: 'Anders Hellman. Pinpoint him for me?'"
+ },
+ "edgartool|linamalina": {
+  "type": "none",
+  "note": "a fan wearing her BDs -- she is not in the room",
+  "src": "mq303_01_hook"
+ },
+ "linamalina|edgartool": {
+  "type": "enemy",
+  "note": "'Your biggest fan, Edgar Tool' -- the man wearing her",
+  "src": "mq303_03_finale"
+ },
+ "joshuastephenson|rachelcasich": {
+  "type": "crew",
+  "note": "the producer running his crucifixion as television",
+  "src": "sq023_07_restaurant"
+ },
+ "rachelcasich|joshuastephenson": {
+  "type": "crew",
+  "note": "'Our actor, Joshua Stephenson'",
+  "src": "sq023_01_rachel_talk_show"
+ },
+ "johnnysilverhand|evelynparker": {
+  "type": "none",
+  "note": "a name on a job he is commenting through",
+  "src": "q105_02_lizzy_meet_judy"
+ },
+ "ncpdofficer|barrylewis": {
+  "type": "crew",
+  "note": "a colleague at the door, too late",
+  "src": "mq010_01_ncpd_door"
+ },
+ "carolemeka|saulbright": {
+  "type": "family",
+  "note": "clan; reads what Mikoshi means to him",
+  "src": "q114_04b_party"
+ },
+ "saulbright|carolemeka": {
+  "type": "family",
+  "note": "clan on the gate with Mitch",
+  "src": "q114_09a_construction"
+ },
+ "johnnysilverhand|mistyolszewski": {
+  "type": "friend",
+  "note": "the one person he sends V to when it is not his scene",
+  "src": "mq014_07_fourth"
+ },
+ "mistyolszewski|johnnysilverhand": {
+  "type": "friend",
+  "note": "reads the cards for both of them at once",
+  "src": "q115_02d_misty: 'a layout especially for you and Johnny'"
+ },
+ "purpleforce|kerry": {
+  "type": "crew",
+  "note": "the band he signed and then walked out on",
+  "src": "sq017_10_us_crack_intro"
+ },
+ "jeremiahgrayson|rogueamendiares": {
+  "type": "enemy",
+  "note": "'You an' me not playin' for the same team anymore?'",
+  "src": "sq031_04_grayson"
+ },
+ "rogueamendiares|jeremiahgrayson": {
+  "type": "enemy",
+  "note": "'Jeremiah Grayson. Works for Smasher.'",
+  "src": "sq031_01d_smack_rogue"
+ },
+ "sebastianibarra|marcusbarros": {
+  "type": "crew",
+  "note": "Valentinos, and the Padre gives the orders",
+  "src": "q000_kid_01c_car"
+ },
+ "marcusbarros|sebastianibarra": {
+  "type": "crew",
+  "note": "'Yes, Padre.'",
+  "src": "q000_kid_01c_car"
+ },
+ "jackiewelles|rogueamendiares": {
+  "type": "none",
+  "note": "a legend he admires from the bar floor",
+  "src": "q005_01a_slice_of_afterlife: 'best fixer in all o' Night City'"
+ },
+ "rogueamendiares|jackiewelles": {
+  "type": "crew",
+  "note": "a name on the Konpeki crew list she reels off",
+  "src": "q103_03_rogue"
+ },
+ "aymericcassel|kurthansen": {
+  "type": "crew",
+  "note": "the man he is doing the deal with, and sizing up",
+  "src": "q304_04_entering_stadium"
+ },
+ "kurthansen|aymericcassel": {
+  "type": "crew",
+  "note": "and doing his own due diligence back",
+  "src": "q304_07_deal"
+ },
+ "henrystints|jackiewelles": {
+  "type": "enemy",
+  "note": "the NCPD detective who keeps picking him up",
+  "src": "q000_kid_02a_confront_jackie: 'my old pal from the hood'"
+ },
+ "jackiewelles|henrystints": {
+  "type": "enemy",
+  "note": "'Detective Stints! Been a while, huh?'",
+  "src": "q000_kid_02a_confront_jackie"
+ },
+ "jackiewelles|wakakookada": {
+  "type": "crew",
+  "note": "the fixer he reports the job to",
+  "src": "q001_00d_leaving"
+ },
+ "dex|delamain": {
+  "type": "crew",
+  "note": "hires the cab because he only works with the best",
+  "src": "q005_01_plan"
+ },
+ "jackiewelles|delamain": {
+  "type": "crew",
+  "note": "the cab that carried him out, and then carried his body",
+  "src": "q005_02_cab_ride"
+ },
+ "alenaxenakis|wilkysliderlaguerre": {
+  "type": "enemy",
+  "note": "'Classic repeat offender, no scruples or principles.'",
+  "src": "q303_02_nighthawks"
+ },
+ "kirksawyer|rickthecripple": {
+  "type": "crew",
+  "note": "his man in the Embers parking structure",
+  "src": "q000_kid_01b_meet_your_fixer"
+ },
+ "oswaldforrest|finngerstatt": {
+  "type": "crew",
+  "note": "sold Evelyn on to him",
+  "src": "q105_03c_dollhouse_woodman: 'Goes by Fingers.'"
+ },
+ "evelynparker|saburoarasaka": {
+  "type": "none",
+  "note": "the father in the family she is spying on",
+  "src": "q004_02_meeting_evelyn"
+ },
+ "brick|simonroycerandall": {
+  "type": "enemy",
+  "note": "deposed him and left him to rot",
+  "src": "q003_05_transition"
+ },
+ "simonroycerandall|brick": {
+  "type": "enemy",
+  "note": "'I don't see any fuckin' Brick around here, do you?!'",
+  "src": "q003_03_deal"
+ },
+ "riverward|rosalindmyers": {
+  "type": "none",
+  "note": "a President he reads about, not a person he knows",
+  "src": "mq055_01_megabuilding"
+ },
+ "oswaldforrest|jotaroshobo": {
+  "type": "crew",
+  "note": "the Tyger Claw before him, and a warning",
+  "src": "q105_03c_dollhouse_woodman: 'Never wanted to be anything like Shobo.'"
+ },
+ "carolemeka|mitchanderson": {
+  "type": "family",
+  "note": "clan; she knows where he will be and it is under a machine",
+  "src": "q114_04b_party"
+ },
+ "mitchanderson|carolemeka": {
+  "type": "family",
+  "note": "'Carol will slice through it like butter.'",
+  "src": "q114_09a_construction"
+ },
+ "nix|rogueamendiares": {
+  "type": "crew",
+  "note": "her netrunner; vouches for whoever she vouches for",
+  "src": "nix_default"
+ },
+ "rogueamendiares|nix": {
+  "type": "crew",
+  "note": "'Nix'll show you the ropes.'",
+  "src": "q115_04_plan"
+ },
+ "stevesanchez|johnnysilverhand": {
+  "type": "none",
+  "note": "a dead rockerboy he sells guitars about",
+  "src": "q204_05_buying_guitar"
+ },
+ "johnnysilverhand|finngerstatt": {
+  "type": "none",
+  "note": "a ripper he is sneering at, never met",
+  "src": "q105_03c_dollhouse_woodman"
+ },
+ "saulbright|santiagoaldecaldo": {
+  "type": "family",
+  "note": "the clan cautionary tale -- 'Then you end up like Santiago.'",
+  "src": "saul_default"
+ },
+ "sovietgeneral|officerericwolfson": {
+  "type": "family",
+  "note": "his son, and the reason he hires anyone",
+  "src": "sts_ep1_06_client: 'It's about my son, Eric.'"
+ },
+ "finngerstatt|mox": {
+  "type": "none",
+  "note": "a gang name he flinches at, not a person",
+  "src": "q105_06b_fingers_interrogation"
+ },
+ "johnnysilverhand|maxjones": {
+  "type": "none",
+  "note": "a false match on the word 'max'",
+  "src": "wat_kab_netrunner_01"
+ },
+ "pacotorres|kurthansen": {
+  "type": "crew",
+  "note": "a foot soldier in Hansen's army",
+  "src": "mq301_01_fireplace"
+ },
+ "johnnysilverhand|rosalindmyers": {
+  "type": "none",
+  "note": "commentary on a politician he never meets",
+  "src": "q305_12_johnny: 'A human suit, with something inhuman inside.'"
+ },
+ "monique|riverward": {
+  "type": "family",
+  "note": "'Uncle River!'",
+  "src": "sq021_03_trailer_park"
+ },
+ "jackiewelles|simonroycerandall": {
+  "type": "none",
+  "note": "gossip about a gang boss he never deals with",
+  "src": "q003_00_call_jackie"
+ },
+ "tbug|konpekiplazaconcierge": {
+  "type": "none",
+  "note": "'Konpeki's dweller' is a netrunner to beat, not a person",
+  "src": "q005_01_plan"
+ },
+ "kerry|drausin": {
+  "type": "crew",
+  "note": "pulled him from Cutthroat for the gig",
+  "src": "sq011_10_concert: 'This is Drausin, from Cutthroat.'"
+ },
+ "drausin|kerry": {
+  "type": "crew",
+  "note": "and got paid for it",
+  "src": "sq011_10_concert"
+ },
+ "mamanbrigitte|placide": {
+  "type": "crew",
+  "note": "her instrument, and she is candid about what he is",
+  "src": "q110_12_voodoo_queen"
+ },
+ "placide|mamanbrigitte": {
+  "type": "crew",
+  "note": "'Maman B is awake.'",
+  "src": "q110_08a_agent"
+ },
+ "gloriaelahamar|joshuastephenson": {
+  "type": "enemy",
+  "note": "the man who killed her son, asking forgiveness on camera",
+  "src": "sq023_04_glorias_house"
+ },
+ "joshuastephenson|gloriaelahamar": {
+  "type": "enemy",
+  "note": "'Just wish I could've talked to Gloria, explained everything.'",
+  "src": "sq023_02_ride_gloria"
+ },
+ "briana|rinder": {
+  "type": "enemy",
+  "note": "Hansen's triggerman, and she wants him dead",
+  "src": "sts_ep1_03_mourner"
+ },
+ "jeremiahgrayson|johnnysilverhand": {
+  "type": "none",
+  "note": "holds his gun, never met the man",
+  "src": "sq031_04_grayson"
+ },
+ "johnnysilverhand|jeremiahgrayson": {
+  "type": "none",
+  "note": "'givin' Grayson too much credit'",
+  "src": "sq031_03_ebunike"
+ },
+ "redmenace|kerry": {
+  "type": "crew",
+  "note": "Us Cracks; starstruck by him",
+  "src": "sq017_10_us_crack_intro"
+ },
+ "johnnysilverhand|kurthansen": {
+  "type": "none",
+  "note": "sneering at a colonel he never meets",
+  "src": "sts_ep1_03_wagner_standoff"
+ },
+ "reed|wilkysliderlaguerre": {
+  "type": "enemy",
+  "note": "'Your spooky shit don't impress anyone, Slider.'",
+  "src": "q303_03a_voodoo_baron"
+ },
+ "wilkysliderlaguerre|reed": {
+  "type": "enemy",
+  "note": "'Dose who speak to Reed have a strange habit of vanishing.'",
+  "src": "q303_03a_voodoo_baron"
+ },
+ "jackiewelles|yorinobuarasaka": {
+  "type": "none",
+  "note": "the good life, seen through a spiderbot camera",
+  "src": "q005_04_spiderbot"
+ },
+ "drausin|simonroycerandall": {
+  "type": "crew",
+  "note": "Maelstrom before the All Foods split",
+  "src": "sq011_07b_thugs"
+ },
+ "drausin|dumdum": {
+  "type": "crew",
+  "note": "'Everyone liked Dum Dum.'",
+  "src": "sq011_07b_thugs"
+ },
+ "viktorvektor|dex": {
+  "type": "enemy",
+  "note": "the fixer who shot his patient in the head",
+  "src": "q101_07_ripperdoc: 'Dex shot you, right?'"
+ },
+ "jackiewelles|sebastianibarra": {
+  "type": "friend",
+  "note": "his Padre; the prayer he says going in",
+  "src": "q005_09_attack"
+ },
+ "sebastianibarra|jackiewelles": {
+  "type": "friend",
+  "note": "'I don't know if God left the meeting happy, but I'm pretty certain Jackie did.'",
+  "src": "sq018_03c_padre"
+ },
+ "oswaldforrest|evelynparker": {
+  "type": "enemy",
+  "note": "broke her and sold her on -- 'Girl you're lookin' for... Parker?'",
+  "src": "q105_03c_dollhouse_woodman"
+ },
+ "saulbright|teddysimos": {
+  "type": "family",
+  "note": "clan; gives him the lookout",
+  "src": "q114_08_morning"
+ },
+ "teddysimos|saulbright": {
+  "type": "family",
+  "note": "clan, and sour about how he treats Panam",
+  "src": "sq027_04_preparations_cassidy_teddy"
+ },
+ "bluemoon|redmenace": {
+  "type": "crew",
+  "note": "Us Cracks, watching each other's backs",
+  "src": "mq028_02_park"
+ },
+ "redmenace|bluemoon": {
+  "type": "crew",
+  "note": "'Just keep an eye on Blue Moon.'",
+  "src": "mq028_02_park"
+ },
+ "rogueamendiares|altcunningham": {
+  "type": "crew",
+  "note": "'your precious Alt' -- Johnny's other woman, and a job",
+  "src": "q108_18c_mainframe_access"
+ },
+ "nancyhartleybesisis|drausin": {
+  "type": "crew",
+  "note": "the Cutthroat guitarist Kerry brought in",
+  "src": "sq011_10_concert"
+ },
+ "riverward|anthonyharrisfather": {
+  "type": "none",
+  "note": "a face in a braindance of the killer's childhood",
+  "src": "sq021_09_bd_school"
+ },
+ "johnmilard|placide": {
+  "type": "crew",
+  "note": "Voodoo Boy on his door",
+  "src": "q110_02_placide"
+ },
+ "sandayuoda|yorinobuarasaka": {
+  "type": "crew",
+  "note": "the master he would take a severed hand to",
+  "src": "q112_00b_secret_meeting"
+ },
+ "dan|nancyhartleybesisis": {
+  "type": "family",
+  "note": "her son, and he will not use any of her names",
+  "src": "dan_default: 'Don't even call her Bes Isis. Or mother.'"
+ },
+ "geraldwinkler|saburoarasaka": {
+  "type": "none",
+  "note": "a devil in a street preacher's sermon",
+  "src": "mq026_01_prophecy"
+ },
+ "mateothiago|mox": {
+  "type": "none",
+  "note": "bar history, not a person",
+  "src": "q004_02_meeting_evelyn"
+ },
+ "rogueamendiares|wakakookada": {
+  "type": "enemy",
+  "note": "rival fixers -- 'don't get in my way'",
+  "src": "q115_03_rogue"
+ },
+ "wakakookada|rogueamendiares": {
+  "type": "enemy",
+  "note": "'Rogue, my sweet, this has got to be a misunderstanding'",
+  "src": "q112_00c_wakako"
+ },
+ "yuri|kurthansen": {
+  "type": "crew",
+  "note": "old enough to ask him how long they have known each other",
+  "src": "mq301_02_initiation"
+ },
+ "brick|dex": {
+  "type": "enemy",
+  "note": "'Classic fuckin' Dex' -- the deal that cost him everything",
+  "src": "q003_05_transition"
+ },
+ "dex|brick": {
+  "type": "enemy",
+  "note": "bought the bot off a leader who got deposed three days later",
+  "src": "q001_03a_jackie_dex_intro"
+ },
+ "nukashankohlone|linamalina": {
+  "type": "crew",
+  "note": "wants her for a collab BD, and does not much mind how",
+  "src": "mq303_01_hook"
+ },
+ "altcunningham|mamanbrigitte": {
+  "type": "enemy",
+  "note": "'here and now you are in mine' -- two queens, one net",
+  "src": "q110_16b_closing_funeral"
+ },
+ "mamanbrigitte|altcunningham": {
+  "type": "enemy",
+  "note": "'only Alt was once human'",
+  "src": "voodoo_queen_default"
+ },
+ "andershellman|saburoarasaka": {
+  "type": "crew",
+  "note": "'Half my life, I worked to give Saburo Arasaka immortality.'",
+  "src": "q201_07_cabin_day_30"
+ },
+ "lucythackery|octaviodelgado": {
+  "type": "friend",
+  "note": "her landlord and neighbour, still learning the ropes",
+  "src": "lucy_thackery_default"
+ },
+ "rogueamendiares|thompson": {
+  "type": "crew",
+  "note": "her doorman, and she is not gentle about it",
+  "src": "q101_06c_memories_p2"
+ },
+ "bob|saulbright": {
+  "type": "family",
+  "note": "clan, and happy to talk back to him",
+  "src": "q114_04_initiation: 'Speak for yourself, Saul!'"
+ },
+ "saulbright|bob": {
+  "type": "family",
+  "note": "clan; the jammer is his job",
+  "src": "q114_08_morning"
+ },
+ "jackiewelles|viktorvektor": {
+  "type": "friend",
+  "note": "'Señor Vektor' -- his ripper before it was V's",
+  "src": "q001_03a_meet_jackie_downstairs"
+ },
+ "viktorvektor|jackiewelles": {
+  "type": "friend",
+  "note": "'Here's to Jackie -- gone off to greener pastures.'",
+  "src": "sq018_03b_victor"
+ },
+ "jacoblong|kurthansen": {
+  "type": "crew",
+  "note": "lives under the colonel's market",
+  "src": "q302_04_squot"
+ },
+ "alenaxenakis|kurthansen": {
+  "type": "enemy",
+  "note": "the man holding the matrix they need",
+  "src": "q304_01_briefing"
+ },
+ "gustavoorta|sebastianibarra": {
+  "type": "crew",
+  "note": "a sinner the Padre files away",
+  "src": "sts_hey_rey_01_03_gustavo"
+ },
+ "sebastianibarra|gustavoorta": {
+  "type": "crew",
+  "note": "'Gustavo Orta nie zyje.' -- another one placed",
+  "src": "sts_hey_rey_01_holocall_debriefs"
+ },
+ "ronaldtyphoonmalone|kurthansen": {
+  "type": "crew",
+  "note": "hanged a man for disrespecting Kurt",
+  "src": "q302_05_bar"
+ },
+ "franknostra|susanabernathy": {
+  "type": "crew",
+  "note": "admires the boss who is purging the department",
+  "src": "q000_corpo_02_to_elevators"
+ },
+ "mitchanderson|teddysimos": {
+  "type": "family",
+  "note": "clan, and he lectures him about it",
+  "src": "q114_03a_panzer"
+ },
+ "judylvarez|roxannesumner": {
+  "type": "friend",
+  "note": "Clouds, longer than any of them",
+  "src": "sq026_08_plan"
+ },
+ "johnnysilverhand|hanakoarasaka": {
+  "type": "none",
+  "note": "a source of directions to Mikoshi",
+  "src": "q115_02b_ripperdoc_roof"
+ },
+ "panampalmer|altcunningham": {
+  "type": "none",
+  "note": "'Johnny, Alt... We're keeping it all in the family, I see.'",
+  "src": "q114_10_tunnel"
+ },
+ "johnnysilverhand|oswaldforrest": {
+  "type": "none",
+  "note": "commentary on a Clouds boss",
+  "src": "q105_03b_dollhouse_tom"
+ },
+ "evelynparker|mateothiago": {
+  "type": "crew",
+  "note": "the barman at Lizzie's who covers for her",
+  "src": "q004_02_meeting_evelyn"
+ },
+ "jackiewelles|adamsmasher": {
+  "type": "none",
+  "note": "a name in a list of legends he wants to join",
+  "src": "q001_00f_ride_with_jackie"
+ },
+ "hanakoarasaka|lesliewawudaorbitalairceo": {
+  "type": "none",
+  "note": "a title in a parade speech",
+  "src": "q112_08_parade_speech"
+ },
+ "delamain|pilot": {
+  "type": "none",
+  "note": "corporate partnership patter",
+  "src": "q203_04_delamain"
+ },
+ "altcunningham|accesspoint": {
+  "type": "none",
+  "note": "an object, not a person",
+  "src": "q114_03d_alt_meeting"
+ },
+ "panampalmer|finngerstatt": {
+  "type": "none",
+  "note": "'Fingers crossed' is not the ripperdoc",
+  "src": "q203_02d_panam"
+ },
+ "announcer|clairerussell": {
+  "type": "none",
+  "note": "a race commentator saying her name",
+  "src": "sq024_02b_santo_domingo_race_end"
+ },
+ "judylvarez|finngerstatt": {
+  "type": "enemy",
+  "note": "the ripper who kept Evelyn four days",
+  "src": "q105_06c_finding_studio"
+ },
+ "jackiewelles|brick": {
+  "type": "none",
+  "note": "a Maelstrom name from the job briefing",
+  "src": "q003_05_transition: 'So you're Brick, yeah?'"
+ },
+ "jackiewelles|evelynparker": {
+  "type": "crew",
+  "note": "the client half of the Konpeki job",
+  "src": "q003_00_call_jackie: 'Maelstrom or Parker, what's first?'"
+ },
+ "tbug|saburoarasaka": {
+  "type": "none",
+  "note": "the old man on the braindance, then in the room",
+  "src": "q005_07_vip_apartment: 'Saburo Arasaka?!'"
+ },
+ "nancyhartleybesisis|simonroycerandall": {
+  "type": "none",
+  "note": "a previous owner of the building she is held in",
+  "src": "sq011_08_nancy_saved"
+ },
+ "brucewelby|dakotasmith": {
+  "type": "crew",
+  "note": "the fixer who brokered him out of a Militech border cage -- not the Wraiths, which is the OTHER Badlands gig (ina_06, Iris Tanner)",
+  "src": "sts_bls_ina_05_holocall_debriefs"
+ },
+ "dakotasmith|brucewelby": {
+  "type": "crew",
+  "note": "contract closed, and she says so drily",
+  "src": "sts_bls_ina_05_holocall_debriefs"
+ },
+ "teddysimos|cassidyrighter": {
+  "type": "best_friend",
+  "note": "the pair the camp treats as one unit -- he is usually within arm's reach of Cassidy, plays straight man to him specifically, and the two of them back Panam's Basilisk plan together (sq027_var_teddy_cassidy_helped)",
+  "src": "sq027_04_preparations_cassidy_teddy"
+ },
+ "cassidyrighter|teddysimos": {
+  "type": "best_friend",
+  "note": "his straight man and the one who lets his speeches land; they run the Gun Music deal and the Basilisk job side by side",
+  "src": "sq027_04_preparations_cassidy_teddy"
+ },
+ "teddysimos|mitchanderson": {
+  "type": "crew",
+  "note": "clan, and the pairing on the panzer -- Teddy salvaged the seventy-millimetre launcher out of a scrapyard and Mitch built it into the Basilisk once Dakota found rockets for it",
+  "src": "q114 panzer prep"
+ },
+ "teddysimos|bob": {
+  "type": "friend",
+  "note": "veterans of the same war in the same family, and he is the one who has to tell Panam that Bobby is gone -- 'None. I'm sorry, Pan.'",
+  "src": "q114_09_convoy"
+ },
+ "bob|teddysimos": {
+  "type": "friend",
+  "note": "clan and fellow Unification War veteran; they die in the same assault at the Maglev Tunnel Construction Site",
+  "src": "q114"
+ },
+ "scorpion|mitchanderson": {
+  "type": "best_friend",
+  "note": "panzerboys together in Mexico for the Free States, given implants as the reward and cyberpsychosis-grade drugs as the price; neither slept right after, and Mitch is the one who hears him scream and says nothing. Mitch buries him",
+  "src": "sq027_04a_camping + I'll Fly Away"
+ },
+ "scorpion|panampalmer": {
+  "type": "friend",
+  "note": "he never held her leaving against him -- he had lost the same argument with Saul himself -- but he still refused her the help she asked for: 'This isn't about Saul, it's about the clan. You know that.'",
+  "src": "q103_06b_nomad_camp"
+ },
+ "scorpion|saulbright": {
+  "type": "enemy",
+  "note": "NOT hatred -- the one argument he lost. He proposed taking the family into Snake Nation and Saul demoted him and gave him no assignments for a year for it. Teddy and Cassidy both call him the last man here to take Saul on",
+  "src": "sq027_04a_camping"
+ },
+ "takemura|dexterdeshawn": {
+  "type": "enemy",
+  "note": "he made the man lead him to V in the landfill, listened to him bargain, and shot him once -- and never says his name in any of his 841 lines",
+  "src": "Takemura codex entry"
+ },
+ "takemura|rogueamendiares": {
+  "type": "none",
+  "note": "ONE-WAY AND BARELY: every lead on Hellman ran to the Afterlife and 'I was quickly... dismissed by the \"Queen of Fixers\" there.' She threw out an anonymous Arasaka man; there is deliberately no rogueamendiares|takemura to answer it",
+  "src": "q101_08_takemura_v_room"
+ },
+ "takemura|jackiewelles": {
+  "type": "none",
+  "note": "the other thief at Konpeki, dead before Takemura ever surfaced -- they never meet. He tells V that Arasaka took the body and can pull an engram off it with Soulkiller",
+  "src": "q112_takemura_told_about_jackie"
+ },
+ "wakakookada|8ug8ear": {
+  "type": "crew",
+  "note": "a netrunner she had a merc pull out from under the Tyger Claws and then kept -- 'She's useless to me dead' is the warmest thing she says about it, and her own target info reads 'real name unknown'",
+  "src": "sts_hey_rey_09 gig posting"
+ },
+ "8ug8ear|wakakookada": {
+  "type": "crew",
+  "note": "the fixer who spent a merc on her before the Tygers ran her clock out; being useful to Wakako is the only footing she has left in Japantown",
+  "src": "sts_hey_rey_09 gig posting + bugbear_default"
+ },
+ "dinodinovic|jackmausser": {
+  "type": "enemy",
+  "note": "WAS crew -- Mausser ran shard jobs for him until he beheaded a driver and blew the truck, and Dino put the hit out to get Zetatech off his own neck",
+  "src": "sts_cct_dtn_02 gig posting"
+ },
+ "jackmausser|dinodinovic": {
+  "type": "enemy",
+  "note": "the fixer who employed him and then sold him to the corp he had embarrassed",
+  "src": "sts_cct_dtn_02 gig posting"
+ },
+ "dinodinovic|kerry": {
+  "type": "friend",
+  "note": "HIS SIDE ONLY, AND ON PURPOSE -- 'I'll get you in. Just gimme a little time. Kerry likes me.' Kerry speaks 1173 lines and never names Dino, so there is deliberately no kerry|dinodinovic entry to answer this one",
+  "src": "dyno_default"
+ },
+ "dakotasmith|archibaldcrane": {
+  "type": "crew",
+  "note": "the paying client on Goodbye, Night City, and the one who set the no-corpo-deaths term she then enforced",
+  "src": "sts_bls_ina_05 gig posting"
+ },
+ "archibaldcrane|dakotasmith": {
+  "type": "crew",
+  "note": "the fixer he went to when Militech caged his friend and he chose the friend",
+  "src": "sts_bls_ina_05 gig posting"
+ },
+ "dakotasmith|iristanner": {
+  "type": "crew",
+  "note": "courted her for years -- 'neither pleading nor money' -- until the Wraiths took her and the favour finally ran the other way",
+  "src": "sts_bls_ina_06_holocall_prebrief"
+ },
+ "iristanner|dakotasmith": {
+  "type": "crew",
+  "note": "the fixer she spent years refusing on principle: she 'won't do business with fixers'",
+  "src": "sts_bls_ina_06_holocall_prebrief"
+ },
+ "dakotasmith|benedictmcadams": {
+  "type": "crew",
+  "note": "a client she lost off her own board, along with the driver she arranged, and then got back",
+  "src": "sts_bls_ina_09_holocall_prebrief"
+ },
+ "benedictmcadams|dakotasmith": {
+  "type": "crew",
+  "note": "the fixer who arranged his way out of the city and came looking when it went dark",
+  "src": "sts_bls_ina_09_holocall_prebrief"
+ },
+ "dakotasmith|bigpete": {
+  "type": "enemy",
+  "note": "LEDGER, NOT GRUDGE -- she wants him gone because 'Pete's enemies are my friends and I owe said friends a favor', which is the nearest thing to personal she gets",
+  "src": "sts_bls_ina_02 gig posting"
+ },
+ "bigpete|dakotasmith": {
+  "type": "enemy",
+  "note": "the Badlands fixer who put money on him for somebody else's sake",
+  "src": "sts_bls_ina_02 gig posting"
+ },
+ "dakotasmith|saulbright": {
+  "type": "family",
+  "note": "clan -- she is Aldecaldos, a static who no longer rides, and he still sends people to her for gear 'no questions asked'",
+  "src": "saul q114 camp"
+ },
+ "saulbright|dakotasmith": {
+  "type": "family",
+  "note": "the Aldecaldo who stopped riding and stayed useful; he trusts her with what he will not let leave the tent",
+  "src": "saul q114 camp"
+ },
+ "dakotasmith|mitchanderson": {
+  "type": "family",
+  "note": "clan, and the supply line -- she found the seventy-millimetre rockets for the Basilisk",
+  "src": "mitch q114 panzer prep"
+ },
+ "mitchanderson|dakotasmith": {
+  "type": "family",
+  "note": "'As luck would have it, Dakota procured some. Don't ask me how' -- he keeps her own rule for her",
+  "src": "mitch q114 panzer prep"
+ },
+ "dakotasmith|sebastianibarra": {
+  "type": "crew",
+  "note": "fixer to fixer across the city line, and the only job where SHE is the one asking",
+  "src": "sts_hey_spr_03 gig posting"
+ },
+ "sebastianibarra|dakotasmith": {
+  "type": "crew",
+  "note": "'Their rep Dakota called me and I promised her I would help' -- and he kept the Valentinos reprisal on his own books",
+  "src": "sts_hey_spr_03 gig posting"
+ },
+ "michikoarasaka|yorinobuarasaka": {
+  "type": "family",
+  "note": "'Yorinobu, that imbecile! He will pay for this!'",
+  "src": "q113_10_jungle_combat"
+ },
+ "yorinobuarasaka|michikoarasaka": {
+  "type": "family",
+  "note": "'Michiko isn't complaining.'",
+  "src": "q112_09_parade_abduction"
+ },
+ "maikomaeda|mox": {
+  "type": "none",
+  "note": "a gang she sneers at, not a person",
+  "src": "sq026_04_maiko"
+ },
+ "tom|evelynparker": {
+  "type": "friend",
+  "note": "Clouds crew; thinks she is on vacation",
+  "src": "q105_03b_dollhouse_tom"
+ },
+ "dex|yorinobuarasaka": {
+  "type": "none",
+  "note": "a penthouse to be robbed",
+  "src": "q005_01_plan"
+ },
+ "stevesanchez|kerry": {
+  "type": "none",
+  "note": "a rockerboy he saw in a shop once",
+  "src": "q204_04_to_music_store"
+ },
+ "riverward|kurthansen": {
+  "type": "none",
+  "note": "Dogtown goons in a case report",
+  "src": "mq055_01_megabuilding"
+ },
+ "finngerstatt|wakakookada": {
+  "type": "crew",
+  "note": "the fixer he offloaded Evelyn through",
+  "src": "q105_06b_fingers_interrogation"
+ },
+ "cherinowlin|mox": {
+  "type": "none",
+  "note": "bar history about how the Mox formed",
+  "src": "q105_01c_lizzies_boss"
+ },
+ "maikomaeda|tygerclaw": {
+  "type": "crew",
+  "note": "the bosses she is selling Clouds to",
+  "src": "sq026_04_maiko"
+ },
+ "monique|dorian": {
+  "type": "family",
+  "note": "her brother",
+  "src": "sq029_03_argame"
+ },
+ "dorian|monique": {
+  "type": "family",
+  "note": "his sister",
+  "src": "sq029_03_argame"
+ },
+ "takemura|adamsmasher": {
+  "type": "none",
+  "note": "'too blunt an instrument to be part of any intrigue'",
+  "src": "q101_08_takemura_v_room"
+ },
+ "alenaxenakis|johnnysilverhand": {
+  "type": "none",
+  "note": "a toast to a dead man she never met",
+  "src": "q306_13_epilogue"
+ },
+ "johnnysilverhand|alenaxenakis": {
+  "type": "none",
+  "note": "watching Reed and Alex from inside V's head",
+  "src": "q303_02_nighthawks"
+ },
+ "johnnysilverhand|linamalina": {
+  "type": "none",
+  "note": "tactical advice about a BD star",
+  "src": "mq303_02_linas_mansion"
+ },
+ "erthaojasma|placide": {
+  "type": "family",
+  "note": "'Placide, pitit mwen' -- my child",
+  "src": "q110_03_market"
+ },
+ "takemura|tbug": {
+  "type": "none",
+  "note": "a name on the heist crew he is reconstructing",
+  "src": "q101_08_takemura_v_room"
+ },
+ "johnnysilverhand|rinder": {
+  "type": "none",
+  "note": "commentary on a scav he never meets",
+  "src": "sts_ep1_03_wagner_standoff"
+ },
+ "reed|faridanazeri": {
+  "type": "crew",
+  "note": "the ripper he sends V to, and he knows what it costs",
+  "src": "q304_02b_car_rental"
+ },
+ "gunner|reed": {
+  "type": "crew",
+  "note": "a hired gun who does not trust his vetting",
+  "src": "q305_04_pre_ambush_meeting"
+ },
+ "alenaxenakis|rogueamendiares": {
+  "type": "none",
+  "note": "'went rogue' is not the fixer",
+  "src": "q303_02_nighthawks"
+ },
+ "kerry|vip": {
+  "type": "none",
+  "note": "a fan at a premiere",
+  "src": "sq017_18_premiere"
+ },
+ "rogueamendiares|shaitan": {
+  "type": "crew",
+  "note": "a name shouted on the 2023 raid",
+  "src": "q101_06c_memories_p2"
+ },
+ "rogueamendiares|lesliewawudaorbitalairceo": {
+  "type": "crew",
+  "note": "'a certain... acquaintance at Orbital Air'",
+  "src": "q115_04_plan"
+ },
+ "joshuastephenson|lesliewawudaorbitalairceo": {
+  "type": "none",
+  "note": "corps in the abstract, in a sermon about them",
+  "src": "sq023_04_glorias_house"
+ },
+ "brendan|jerrytechie": {
+  "type": "friend",
+  "note": "the vending machine knows about his marriage",
+  "src": "mq037_01_brendan_scenes"
+ },
+ "wakakookada|brandon": {
+  "type": "none",
+  "note": "a street corner, not a person",
+  "src": "sq023_03_call"
+ },
+ "mrhands|konpekiplazaconcierge": {
+  "type": "none",
+  "note": "a place name in a warning",
+  "src": "q303_04b_call_hands"
+ },
+ "rogueamendiares|accesspoint": {
+  "type": "none",
+  "note": "an objective, not a person",
+  "src": "q115_04_plan"
+ },
+ "slice543|johnnysilverhand": {
+  "type": "crew",
+  "note": "a netrunner on the 2023 raid",
+  "src": "q101_06c_memories_p2"
+ },
+ "slice543|accesspoint": {
+  "type": "none",
+  "note": "an objective",
+  "src": "q101_06c_memories_p2"
+ },
+ "riverward|monique": {
+  "type": "family",
+  "note": "his niece",
+  "src": "sq021_03_trailer_park: 'Monique, Dorian. Hey, guys.'"
+ },
+ "chesterbennett|jagoszab": {
+  "type": "enemy",
+  "note": "Dogtown rivals",
+  "src": "mq304_05_bennett"
+ },
+ "jagoszab|chesterbennett": {
+  "type": "enemy",
+  "note": "'Bennett is an Arasaka pawn.'",
+  "src": "mq304_03_jago"
+ },
+ "mrhands|jagoszab": {
+  "type": "crew",
+  "note": "a competitor he sends V to talk down",
+  "src": "mq304_02_hands_briefing"
+ },
+ "haroldhan|riverward": {
+  "type": "crew",
+  "note": "his NCPD partner -- an idealist he warns off twice, the second time explicitly as a friend",
+  "src": "sq012_04a_meet_river: \"heed my advice, as your friend's. Just let the case go.\""
+ },
+ "riverward|haroldhan": {
+  "type": "crew",
+  "note": "his partner, until he learned Han moved the mayor's body; he had thought of him as a friend",
+  "src": "mq055_02_northside: \"I considered him a close partner. Maybe even a friend.\" / \"He acts like nothing happened, like he didn't cover up the mayor's death.\""
+ },
+ "haroldhan|weldonholt": {
+  "type": "crew",
+  "note": "the deputy mayor gave him the order and he carried it out; he never says the name, not even when confronted",
+  "src": "wiki Weldon Holt (read 2026-09-07): \"Holt sent Detective Harold Han to secure the corpse and cover up the incident\" / sq012_07a_conclusions: he refuses to answer \"who gave you the order?\""
+ },
+ "weldonholt|haroldhan": {
+  "type": "crew",
+  "note": "the detective he sent to the club, who came back with a heart attack and was told to bury the location",
+  "src": "wiki Lucius Rhyne (read 2026-09-07): \"the Deputy Mayor in turn had Detective Harold Han personally investigate the matter... ordered Han to cover it up\""
+ },
+ "haroldhan|luciusrhyne": {
+  "type": "none",
+  "note": "the mayor, whom he admired and never knew -- he handled the body and thinks he spared the man's name",
+  "src": "sq012_07a_conclusions: \"He fought for this city, cleanly at times, dirty at others, but always with a lotta heart. Wouldn't've wanted him to get dragged through the muck.\""
+ },
+ "weldonholt|luciusrhyne": {
+  "type": "crew",
+  "note": "his mayor for seven years -- he advises restraint, is overruled, and inherits the chair",
+  "src": "sq012 braindance: \"You're spreading yourself too thin.\" / \"Yes, of course.\""
+ },
+ "luciusrhyne|weldonholt": {
+  "type": "crew",
+  "note": "his deputy, and the man he settles arguments with by rank",
+  "src": "sq012 braindance: \"That's why I'm mayor and you're not. Now's when we need the visibility.\""
+ },
+ "weldonholt|jeffersonperalez": {
+  "type": "enemy",
+  "note": "the councilman running against him for the mayor's office, and the target of his dirty tricks",
+  "src": "wiki Weldon Holt (read 2026-09-07): an associate asked a 6th Street member to destroy the reputation of the pro-Peralez union president Ivan Vassiliev"
+ },
+ "jeffersonperalez|weldonholt": {
+  "type": "enemy",
+  "note": "the acting mayor he is running against, and the man he is trying to prove buried a murder",
+  "src": "sq012_fact_holt_killed_mayor / sq006: V can report to him that Holt covered up Rhyne's death"
+ },
+ "riverward|luciusrhyne": {
+  "type": "none",
+  "note": "the mayor whose life he saved and whose death he would not let go; it cost him the badge",
+  "src": "wiki Lucius Rhyne (read 2026-09-07): \"Ward gunned Horvath down before he got close enough to hurt Rhyne. In gratitude, Rhyne presented Ward with the Medal of Merit.\""
+ },
+ "riverward|yawenpackard": {
+  "type": "none",
+  "note": "his ex-girlfriend, whose NCPD lab he breaks into and whose med exams he uses against her",
+  "src": "wiki Yawen Packard (read 2026-09-07): partner River Ward (ex-boyfriend), sourced to his phone message after The Hunt"
+ },
+ "yawenpackard|riverward": {
+  "type": "enemy",
+  "note": "her ex, and she says so to a stranger mid-argument -- 'This man is a bastard!'",
+  "src": "sq021_01_hook: 'Do not believe any promise he makes!' / 'Hah! I thought us friends, too!'"
+ },
+ "christinemarkov|peterhorvath": {
+  "type": "crew",
+  "note": "her former stall employee, and she is the only witness to what jail did to him",
+  "src": "sq012_05b_market_interview: 'the post-jail Horvath versus the pre-jail Horvath? Gonks both, but completely different gonks.'"
+ },
+ "peterhorvath|christinemarkov": {
+  "type": "crew",
+  "note": "the woman whose stall he worked, and the last person he told about the chrome",
+  "src": "sq012_05b_market_interview: 'He said somebody had finally seen what he was worth.'"
+ },
+ "neilwhite|riverward": {
+  "type": "none",
+  "note": "the detective who runs him through Igor, and whose last approach cost him his fingers",
+  "src": "sq012_05a_sex_shop: 'Heeey, Neil.' / 'Then those motherfuckers showed, broke all my fingers.'"
+ },
+ "riverward|neilwhite": {
+  "type": "none",
+  "note": "his CI, reached through Igor -- he knows what the last approach cost him and uses him anyway",
+  "src": "sq012_05a_sex_shop: 'last we met, it didn't go so well. For him. People he ratted out got wind of it.'"
+ },
+ "placide|brycemosley": {
+  "type": "enemy",
+  "note": "the Watcher -- a corp gun paid by other corps, and the heart he sends a ranyon in to rip out",
+  "src": "q110_08b_truck: 'He is de heart. You must rip him out.'"
+ },
+ "brycemosley|placide": {
+  "type": "enemy",
+  "note": "the Voodoo Boy who wired the merc as a virus vector and sent them in; the reason he tries to buy V out",
+  "src": "q110_08a_agent: the shard offer, 'the Voodoo Boys are planning to double-cross you'"
+ },
+ "placide|mrhands": {
+  "type": "crew",
+  "note": "the city fixer who got an outsider through the door, and whose word on a merc he weighs before his own",
+  "src": "q110_04_netrunners_den: 'Hands say you not in dis for cash.'"
+ },
+ "mrhands|placide": {
+  "type": "crew",
+  "note": "Brigitte's man on the ground in Pacifica -- the door he can occasionally get somebody through",
+  "src": "q110_00_fixer: he arranges the only meeting the Voodoo Boys take with an outsider"
+ },
+ "placide|erthaojasma": {
+  "type": "family",
+  "note": "Grann Ertha, who calls him her child; he names her unprompted crossing the market",
+  "src": "q110_03_market: 'Grann Ertha.'"
+ },
+ "billmitchel|stellaramos": {
+  "type": "family",
+  "note": "His wife. They met on the force and time their shifts to share an evening in their megablock unit",
+  "src": "wiki: Bill Mitchel infobox partner = Stella Ramos (wife); his Database Entry"
+ },
+ "stellaramos|billmitchel": {
+  "type": "family",
+  "note": "Her husband, and why she hired a fixer -- Mr. Hands calls her the fiancee of one of the two officers",
+  "src": "wiki: Gig: Waiting for Dodger journal entry; Bill Mitchel infobox"
+ },
+ "aydendaniels|reyes": {
+  "type": "crew",
+  "note": "Years of it: Reyes moves the cars, Daniels moves the paperwork away from them",
+  "src": "wiki: Ayden Daniels Database Entry -- worked closely with Muamar Reyes for years"
+ },
+ "reyes|aydendaniels": {
+  "type": "crew",
+  "note": "The badge half of the Santo Domingo operation; the clinic is the shared point of it",
+  "src": "wiki: Ayden Daniels Database Entry; Baby Let Me Take You"
+ },
+ "katyakarelina|borisribakov": {
+  "type": "enemy",
+  "note": "SovOil contracted him to terminate her; the shard Contract Objective: Terminate Katya Karelina is looted off his body",
+  "src": "wiki: Gig: Spy in the Jungle; Boris Ribakov biography"
+ },
+ "borisribakov|katyakarelina": {
+  "type": "enemy",
+  "note": "The contract, and the only reason he has the Organitopia sealed",
+  "src": "wiki: Boris Ribakov biography -- contracted by SovOil to assassinate Katya Karelina"
+ },
+ "michaelmaldonado|georginazembinsky": {
+  "type": "enemy",
+  "note": "The D.A. who took the statement about his son; he says under torture, she says he was paid",
+  "src": "wiki: Gig: Heaviest of Hearts walkthrough -- both accounts are in the scene"
+ },
+ "milkoalexis|alannol": {
+  "type": "crew",
+  "note": "Noel piggybacks his Net connection undercover; Milko does not know",
+  "src": "wiki: Gig: Treating Symptoms -- I piggyback whenever he jacks into the Net"
+ },
+ "anthonygilchrist|meredithstout": {
+  "type": "enemy",
+  "note": "the one officer in the company hunting him, and he has her killed if he wins",
+  "src": "q003_07aa_final_traitor: 'I made sure it blew up in her face.'"
+ },
+ "anthonygilchrist|brick": {
+  "type": "crew",
+  "note": "his buyer inside Maelstrom -- schedules out, a cut of the resale back",
+  "src": "All Foods Plant/Computers; wiki: Brick established contact with Gilchrist"
+ },
+ "brick|anthonygilchrist": {
+  "type": "crew",
+  "note": "the Militech man he opened the line to, and the source of the Flathead he sold Dex",
+  "src": "All Foods Plant/Computers"
+ },
+ "anthonygilchrist|patricia": {
+  "type": "crew",
+  "note": "the courier, and the only part of the arrangement he never put in writing",
+  "src": "All Foods Plant/Computers: Patricia acted as contact between Brick and Gilchrist"
+ },
+ "patricia|anthonygilchrist": {
+  "type": "crew",
+  "note": "the corpo at the far end of what she carried, on foot, both ways",
+  "src": "All Foods Plant/Computers"
+ },
+ "anthonygilchrist|simonroycerandall": {
+  "type": "enemy",
+  "note": "the man who took the gang off his partner and is now holding the prototype",
+  "src": "q003_07aa_final_traitor: 'By the way, where's Royce? Need a word with him, too.'"
+ },
+ "simonroycerandall|anthonygilchrist": {
+  "type": "crew",
+  "note": "Brick's corpo, inherited with the crew -- and somebody who knows far too much",
+  "src": "All Foods Plant/Computers; Royce runs the resale after deposing Brick"
+ },
+ "anthonygilchrist|adamsmasher": {
+  "type": "enemy",
+  "note": "whoever took Mallory to make a Militech board vote go the other way",
+  "src": "sq031_03_ebunike recording: 'you can't blackmail the entire Militech board by kidnapping one--'"
+ },
+ "adamsmasher|anthonygilchrist": {
+  "type": "enemy",
+  "note": "a board vote with a hostage's name attached, and it worked",
+  "src": "sq031_03_ebunike; wiki: Smasher blackmailed Gilchrist over Mallory"
+ },
+ "jeremiahgrayson|adamsmasher": {
+  "type": "crew",
+  "note": "who he works for, and the only thing he has left to sell",
+  "src": "sq031_04_grayson: 'Smasher's got something that was Johnny's.'"
+ },
+ "adamsmasher|jeremiahgrayson": {
+  "type": "crew",
+  "note": "his merc -- minds the Ebunike, got the Malorian for a job well done, is told nothing that matters",
+  "src": "sq031_04_grayson: 'Reward for a special job well done.' / 'he don't trust me enough to...'"
+ },
+ "jeremiahgrayson|ruby": {
+  "type": "romance",
+  "note": "his girl at Empathy, who knew where the ship was",
+  "src": "wiki: Ruby Collins, girlfriend/lover; killed for revealing the Ebunike's location if he lives"
+ },
+ "patricia|brick": {
+  "type": "crew",
+  "note": "the boss she warned about Royce and then kept the crew together for",
+  "src": "All Foods Plant/Computers; sq011_07b_thugs: 'Brick took over for Royce after the All Foods incident.'"
+ },
+ "brick|patricia": {
+  "type": "crew",
+  "note": "Maelstrom's own, and the one who decides who gets as far as his door",
+  "src": "sq011_07b_thugs: 'Brick. Got another guest.' / 'She's here. But you talk to Brick first.'"
+ },
+ "patricia|simonroycerandall": {
+  "type": "enemy",
+  "note": "the feral animal she told Brick to shoot, a year before he took the gang",
+  "src": "All Foods Plant/Computers; sq011_07b_thugs: 'Getting Royce outta the way. Was about time.'"
+ },
+ "simonroycerandall|patricia": {
+  "type": "crew",
+  "note": "one of the old crew who stayed and never once said what she thought of him",
+  "src": "All Foods Plant/Computers; she warned Brick and remained in the gang under Royce"
+ },
+ "patricia|dumdum": {
+  "type": "crew",
+  "note": "the one in that crew anybody could talk to, and she asks what he ever did to deserve it",
+  "src": "sq011_07b_thugs: 'But Dum Dum? What'd he ever do to you? Everyone liked Dum Dum.'"
+ },
+ "dumdum|patricia": {
+  "type": "crew",
+  "note": "Maelstrom, longer than most of them, and no trouble",
+  "src": "sq011_07b_thugs; they are the same crew across both Pickup outcomes"
+ },
+ "patricia|nancyhartleybesisis": {
+  "type": "enemy",
+  "note": "a journalist she had searched, and searched badly -- and beaten, on the branch where she runs the place",
+  "src": "sq011_07b_thugs: 'How in the fuck you search her, Tondar?'"
+ },
+ "nancyhartleybesisis|patricia": {
+  "type": "enemy",
+  "note": "Paranoid Patty, who took her and beat her",
+  "src": "wiki: Bes Isis calls her Paranoid Patty; Second Conflict, the branch where Patricia leads"
+ },
+ "denny|nancyhartleybesisis": {
+  "type": "crew",
+  "note": "the one who kept Samurai organised, and the only person she would trust to book this",
+  "src": "sq011_08b_denny_henry: 'All right. What about Nancy?'"
+ },
+ "nancyhartleybesisis|denny": {
+  "type": "crew",
+  "note": "Samurai's drummer, who she would book for anything and who will not be in a room with Henry",
+  "src": "sq011_10_concert; Second Conflict, the Denny-or-Henry choice"
+ },
+ "henry|nancyhartleybesisis": {
+  "type": "crew",
+  "note": "the one who kept Samurai upright, and the only name in this that never had a problem with him",
+  "src": "sq011_08b_denny_henry: 'What about Nance? She on board?'"
+ },
+ "nancyhartleybesisis|henry": {
+  "type": "crew",
+  "note": "the bassist who has been somebody's problem for fifty years and never hers",
+  "src": "sq011_08b_denny_henry; Second Conflict, the Denny-or-Henry choice"
+ },
+ "profsachikokusama|hanakoarasaka": {
+  "type": "crew",
+  "note": "the level the case came from, and where the results go back to",
+  "src": "wiki: Sachiko was put in charge of the operation of a mercenary named V"
+ },
+ "hanakoarasaka|profsachikokusama": {
+  "type": "crew",
+  "note": "the surgeon she gave the patient to",
+  "src": "wiki: Sachiko Kusama, Arasaka Orbital Station medical research; Where is My Mind?"
+ },
+ "sheriff|mechanic": {
+  "type": "none",
+  "note": "Mike, who runs the garage -- a fixed point in this town, and no trouble",
+  "src": "AndrewJones trust rung: 'A drifter in Mike's garage'; q000_nomad_01b_roadhouse_chats"
+ },
+ "mechanic|sheriff": {
+  "type": "none",
+  "note": "the law in Yucca, and a man you do what he says around",
+  "src": "q000_nomad_01b_roadhouse_chats: 'Don't cross the sheriff. Better off doin' what he says.'"
+ }
+}

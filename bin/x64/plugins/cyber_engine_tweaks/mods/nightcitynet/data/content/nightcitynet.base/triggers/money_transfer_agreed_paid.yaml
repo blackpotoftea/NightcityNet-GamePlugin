@@ -1,0 +1,13 @@
+name: money_transfer_agreed_paid
+description: "agreed to pay, and paid"
+eventCriteria:
+  eventType: "money.transfer"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "agreed_paid" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (V has already handed you the {{ event_json.eddies }} eddies)
+nightcitynet:
+  who: ["payee"]

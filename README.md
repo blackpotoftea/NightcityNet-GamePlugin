@@ -8,7 +8,9 @@ permission.
 
 Get the latest build from **[Releases](https://github.com/blackpotoftea/NightcityNet-GamePlugin/releases/latest)**.
 
-Each release has one zip per game patch. Pick the one whose name matches your game:
+This repository holds the unpacked contents of the game 2.5 zip, so you can browse the shipped
+templates, characters and other data without downloading anything. Each release attaches the zips
+themselves; pick the one whose name matches your game:
 
 | Zip | Game version |
 |---|---|
@@ -16,19 +18,19 @@ Each release has one zip per game patch. Pick the one whose name matches your ga
 | `NightCityNet-<version>-game2.5.zip` | Cyberpunk 2077 2.5 |
 | `NightCityNet-<pack>-adapter-<version>.zip` | Optional — maps a sound pack you own (see the README in the zip) |
 
-## Required mods
+## Requirements
 
-Install these first.
+For game version **2.5**. Install these first.
 
-| Mod | Why |
-|---|---|
-| [RED4ext](https://github.com/WopsS/RED4ext) | loads the brain DLL |
-| [Cyber Engine Tweaks](https://github.com/maximegmd/CyberEngineTweaks) | the Lua bridge |
-| [redscript](https://github.com/jac3km4/redscript) | compiles our scripts |
-| [Codeware](https://github.com/psiberx/cp2077-codeware) | the UI |
-| [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) | mounts our archives |
-| [TweakXL](https://github.com/psiberx/cp2077-tweak-xl) | applies our tweaks |
-| [Boneware v0.1.3](https://github.com/Mozz3d/Boneware/releases/tag/v0.1.3) | NPC faces. **Not on Nexus, and the one most people miss — without it nothing of ours loads** |
+| Mod | Version | Why |
+|---|---|---|
+| [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380) | 1.31.0 | loads the brain DLL |
+| [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) | 1.38.1 | the Lua bridge |
+| [redscript](https://www.nexusmods.com/cyberpunk2077/mods/1511) | 0.5.32 | compiles our scripts |
+| [Codeware](https://www.nexusmods.com/cyberpunk2077/mods/7780) | 1.21.1 | the UI |
+| [ArchiveXL](https://www.nexusmods.com/cyberpunk2077/mods/4198) | 1.28.1 | mounts our archives |
+| [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197) | 1.12.0 | applies our tweaks |
+| [Boneware, unofficial 2.5 build](https://github.com/user-attachments/files/33927164/Boneware-patch-2.5-ef91fad.zip) | ef91fad | NPC faces and lipsync. Not on Nexus, and the mod author is still working on it. **Without it nothing of ours loads** |
 
 Optional: [Input Loader](https://github.com/jackhumbert/cyberpunk2077-input-loader) for default key
 bindings and clean hold-to-talk.

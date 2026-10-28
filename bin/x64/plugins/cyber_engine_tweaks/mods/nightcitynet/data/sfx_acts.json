@@ -1,0 +1,124 @@
+{
+  "_comment": "WHICH SOUNDS AN ACT PLAYS, AND WHEN -- the authored join between data/anim_library.json and data/sfx_cues.json. Keyed on the ACT TAG, not the animation id: all seven doggy variants want the same sounds, so authoring 37 rows would be the same five answers repeated and drifting. A new `ponc_doggy_08` inherits this the moment it carries the `doggy` tag.",
+  "_model_note": "AN ACT DECLARES PLAYERS, NOT CUES. Modelled directly on OStim NG / OSSO, read at source -- docs/design/intimacy-sound.md \u00a75.3.3 carries the measurements. The first model derived ONE cue from the measured stroke period (fast=wet, slow=impact) and fired on both edges, giving 2 sounds per cycle at ~3/second, and heard in game it was an unlistenable mish-mash. The cause was the RATE and the DOUBLE VOICING -- both players said `wet`, because the period never crossed the threshold so `impact` never won. OSSO instead gives each SOUND its own player with its own trigger rule and lets the rate gates decide which ones may speak.",
+  "_player_note": "`on` is which edge fires it: `in` (the deepest point of a cycle), `out` (the withdrawal), or `loop` (not rhythm-driven at all). `min_ms`/`max_ms` are the rate gate and it DROPS rather than delays -- a cycle outside the band plays NOTHING rather than falling through to another player. OSSO's own vaginalsex puts max_ms 700 on the wet inserts and min_ms 800 on the thrust; we keep that shape and those numbers because they were tuned against these very recordings. NOTE there is no silent band between 700 and 800: their pull-out players carry no interval at all and fire at every tempo, so a cycle in the gap is the withdrawal without the insert, not silence. An earlier version of this file and the design doc both claimed otherwise.",
+  "_take_note": "A PLAYER ROTATES WITHIN ITS CUE, and omitting `take` is how you say so. A cue is a FOLDER of alike-by-design variants -- OSSO ships effects/thrust/thrust_0..19 and effects/wet/wet_1/wet_0..30 -- which is exactly what a Skyrim sound DESCRIPTOR holds and what their engine picks between. Rotation is what makes a repeated impact sound like a body instead of a loop. `take: N` pins one file and is the EXCEPTION, for a specific one-shot; out-of-range clamps rather than fails. CORRECTION: an earlier version of this file pinned every player and blamed '31 rotating takes' for the mish-mash heard in game. That was wrong -- those 31 are one sound's variants, and the real causes were the RATE (~3/s) and TWO players both voicing `wet`.",
+  "_loop_note": "`loop` players replay on `delay_ms` and refuse to start while their own cue is still audible, so the delay measures from the END of playback -- 35 of OSSO's 47 actions are loops, so the majority of body sound is not per-stroke at all. `settle_ms` is the cooldown after a POSE change (not an act change: a doggy_04 -> doggy_05 swap is the normal case) before any player may fire. OStim uses 1000ms under a comment that says half a second; ours is 600.",
+  "_min_ms_note": "A player with no `min_ms` gets a floor of 50ms, which is OStim's own default and carries their reason verbatim: 'to prevent sound double playing from weird animation behavior'. 10 of OSSO's 12 bonedistance players rely on it rather than setting one.",
+  "_tuning_note": "THE THRUST IS THE CORE SOUND and it is deliberately UNGATED, so it plays once per cycle whatever the tempo. It used to carry OSSO's min_ms 800 and therefore never played at all: measured in game, every pose runs faster than that -- cowgirl_06 at 422ms, doggy_04 at 609ms, doggy_07 at 754ms, missionary_04 at 769ms, nothing reaching 800. One of three players was dead at every tempo actually played, and the two that were left both said `wet`, three times a second. The wet pull-out is now a garnish at min_ms 1500 rather than a second voice on every cycle: it speaks only when the rhythm slows past 1.5s, which is where a withdrawal is long enough to hear as one.",
+  "_climax_note": "EMPTY ON EVERY ACT, ON PURPOSE. `climax` names the pack's fluid effect -- effects/cum/womb and effects/cum/throat -- and heard in game those are ridiculous, so they are off. This costs the EFFECT only: SfxOnClimax plays the person's own voiced climax through AudioOut on a separate path, which is the half that carries the voice and moves the mouth. Put a cue name back to re-enable one.",
+  "settle_ms": 600,
+  "acts": {
+    "missionary": {
+      "what": "penetrative, facing",
+      "penetrative": true,
+      "pairs": [
+        "shaft-groin"
+      ],
+      "climax": "",
+      "players": [
+        {
+          "info": "thrust",
+          "cue": "impact",
+          "on": "in"
+        },
+        {
+          "info": "wet pull out",
+          "cue": "wet",
+          "on": "out",
+          "min_ms": 1500
+        }
+      ]
+    },
+    "doggy": {
+      "what": "penetrative, from behind",
+      "penetrative": true,
+      "pairs": [
+        "shaft-groin"
+      ],
+      "climax": "",
+      "players": [
+        {
+          "info": "thrust",
+          "cue": "impact",
+          "on": "in"
+        },
+        {
+          "info": "wet pull out",
+          "cue": "wet",
+          "on": "out",
+          "min_ms": 1500
+        }
+      ]
+    },
+    "cowgirl": {
+      "what": "penetrative, this side riding",
+      "penetrative": true,
+      "pairs": [
+        "shaft-groin"
+      ],
+      "climax": "",
+      "players": [
+        {
+          "info": "thrust",
+          "cue": "impact",
+          "on": "in"
+        },
+        {
+          "info": "wet pull out",
+          "cue": "wet",
+          "on": "out",
+          "min_ms": 1500
+        }
+      ]
+    },
+    "joytoy": {
+      "what": "penetrative, the paid scenes",
+      "penetrative": true,
+      "pairs": [
+        "shaft-groin"
+      ],
+      "climax": "",
+      "players": [
+        {
+          "info": "thrust",
+          "cue": "impact",
+          "on": "in"
+        },
+        {
+          "info": "wet pull out",
+          "cue": "wet",
+          "on": "out",
+          "min_ms": 1500
+        }
+      ]
+    },
+    "oral": {
+      "what": "mouth on genitals, either direction -- ponc_oral_08 is both at once",
+      "penetrative": false,
+      "pairs": [
+        "face-groin",
+        "shaft-face"
+      ],
+      "climax": "",
+      "_why_loop": "OSSO plays cunnilingus and fellatio as LOOPS on a 700ms delay rather than per stroke: an oral rhythm is not a thrust and does not want a distinct impact per cycle.",
+      "players": [
+        {
+          "info": "oral loop",
+          "cue": "oral",
+          "on": "loop",
+          "delay_ms": 700
+        }
+      ]
+    }
+  },
+  "surfaces": {
+    "_note": "Furniture is ASSERTED by the scene (Scene.SetSurface), never inferred from the animation row's `place` -- that says a pose was authored FOR furniture, not that a bed is under these bodies, and reading one as the other made a scene on the floor creak. Nothing asserts it yet, so nothing creaks. The creak fires on the THRUST edge rather than on a free-running loop: a bed creaks because someone moved, and a 500ms loop tied to nothing was both too fast (samples run 0.8-1.7s) and audible through a paused game. min_ms 1200 means it answers the rhythm without answering every stroke.",
+    "furniture": {
+      "cue": "creak_bed",
+      "on": "in",
+      "min_ms": 1200
+    },
+    "self": null
+  }
+}

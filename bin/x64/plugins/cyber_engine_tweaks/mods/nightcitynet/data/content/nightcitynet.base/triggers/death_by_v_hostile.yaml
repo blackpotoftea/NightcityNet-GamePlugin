@@ -1,0 +1,15 @@
+name: death_by_v_hostile
+description: "V killed an enemy in a fight"
+eventCriteria:
+  eventType: "death"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "by_v_hostile" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if named %}(V has just killed {{ event_json.who }}, in front of you){% else %}{% if reader.hardened %}{% else %}(V has just killed {{ event_json.who }} in a fight, in front of you. This is not a thing you are used to seeing.){% endif %}{% endif %}
+nightcitynet:
+  who: ["partner", "party", "named"]
+  window_s: 5
+  holdInFight: true

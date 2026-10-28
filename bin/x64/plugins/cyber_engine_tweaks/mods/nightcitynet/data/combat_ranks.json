@@ -1,0 +1,12 @@
+{
+  "_doc": "Combat rank + style -> the archetype and rarity written onto a person's record (docs/design/npc-combat-archetype.md §2). Every rank's abilities contain the rank below's: tools/test_combat_ranks.py checks it against the shipped tweaks.",
+  "civilian": { "archetype": "", "rarity": "NPCRarity.Trash" },
+  "styles": {
+    "ranged": {
+      "armed":    { "archetype": "ArchetypeData.GenericRangedT1", "rarity": "NPCRarity.Weak" },
+      "capable":  { "archetype": "ArchetypeData.GenericRangedT2", "rarity": "NPCRarity.Normal" },
+      "hardened": { "archetype": "ArchetypeData.GenericRangedT2", "rarity": "NPCRarity.Rare" },
+      "veteran":  { "archetype": "ArchetypeData.GenericRangedT3", "rarity": "NPCRarity.Elite" }
+    }
+  }
+}

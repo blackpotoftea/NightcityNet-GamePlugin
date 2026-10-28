@@ -1,0 +1,13 @@
+name: pose_paired_intimate_begins
+description: "two people start having sex"
+eventCriteria:
+  eventType: "pose.paired"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "intimate_begins" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if reader.role == "a" %}({{ event_json.bName }} starts having sex with you -- {{ event_json.what }}){% else if reader.role == "b" %}({{ event_json.aName }} starts having sex with you -- {{ event_json.what }}){% endif %}
+nightcitynet:
+  who: ["b", "a"]

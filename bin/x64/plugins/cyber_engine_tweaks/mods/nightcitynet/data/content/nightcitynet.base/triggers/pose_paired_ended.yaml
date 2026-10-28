@@ -1,0 +1,13 @@
+name: pose_paired_ended
+description: "two people finish what they were doing together"
+eventCriteria:
+  eventType: "pose.paired"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "ended" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if reader.role == "a" %}(you and {{ event_json.bName }} just finished {{ event_json.what }}){% else if reader.role == "b" %}(you and {{ event_json.aName }} just finished {{ event_json.what }}){% endif %}
+nightcitynet:
+  who: ["a", "b"]

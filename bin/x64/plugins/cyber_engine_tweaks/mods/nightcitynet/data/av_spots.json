@@ -1,0 +1,15 @@
+{
+  "note": "Landing spots chosen by hand for a destination: tried before the vanilla pads and the spiral, and not held to the goal's height. place = the destination's name as world/PlaceFind returns it; x, y, z = the surface the AV sets down on (V's feet where it was recorded); yaw = the way its nose points. How to record one: docs/design/av-autopilot.md §4b.",
+  "spots": [
+    {"place": "Lizzie's Bar", "x": -1175.4, "y": 1571.8, "z": 31.32, "yaw": 12},
+    {"place": "Megabuilding H10", "x": -1360.9, "y": 1285.8, "z": 41.50, "yaw": -97},
+    {"place": "Megabuilding H10: Atrium", "x": -1360.9, "y": 1285.8, "z": 41.50, "yaw": -97},
+    {"place": "Afterlife", "x": -1483.4, "y": 1025.9, "z": 22.50, "yaw": 173},
+    {"place": "Corpo Plaza", "x": -1564.8, "y": 280.2, "z": 8.22, "yaw": 81},
+    {"place": "Union32 Luxury Suites", "x": -1564.8, "y": 280.2, "z": 8.22, "yaw": 81},
+    {"place": "The Glen", "x": -1474.4, "y": -890.4, "z": 8.53, "yaw": 149},
+    {"place": "Glenview Lofts", "x": -1474.4, "y": -890.4, "z": 8.53, "yaw": 149},
+    {"place": "Nomad Camp", "x": 1851.7, "y": 2243.3, "z": 179.98, "yaw": 122},
+    {"place": "Aldecaldo Camp", "x": 1851.7, "y": 2243.3, "z": 179.98, "yaw": 122}
+  ]
+}

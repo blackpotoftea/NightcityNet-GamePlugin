@@ -1,0 +1,13 @@
+name: police_stop_onfoot
+description: "somebody came up to a police officer"
+eventCriteria:
+  eventType: "police.stop"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "onfoot" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (You are an NCPD officer{{ event_json.dutyLine }}{{ event_json.partnerLine }}. On foot near you, {{ event_json.metres }} m off: {{ event_json.who }}{{ event_json.weaponLine }}.{{ event_json.gunLine }}{{ event_json.reachLine }}{{ event_json.chargeLine }}{{ event_json.reportLine }}{{ event_json.matchLine }}{{ event_json.idLine }} Who you stop is yours to judge: whether they fit what was called in, and what you know of them. Someone who does not, and is nothing to you, goes about their business -- any weapon put away. One who does is told to stop, put away or drop any weapon, and surrender. Anyone who refuses an order gets your gun on them; still armed under it at the next warning, or shooting or hitting one of you, and you open fire. You do not fire before that. One who complies you may walk up to, then write a citation or take their weapon.)
+nightcitynet:
+  who: ["officer"]

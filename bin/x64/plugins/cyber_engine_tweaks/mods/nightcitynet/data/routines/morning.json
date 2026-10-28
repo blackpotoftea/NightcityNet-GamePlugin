@@ -1,0 +1,74 @@
+{
+  "$doc": "docs/design/npc-routines.md §3. Status: docs/design/npc-sandbox.md §4.",
+  "$note": "AUTHORED AS THE CLOSURE TEST (npc-sandbox.md §4.1). Every condition below validates at load -- Predicates.cpp refuses an unknown leaf loudly rather than evaluating it false forever.",
+  "$intent_gap": "ONE INTENT DOES NOT EXIST: `get_up` has no row in data/anim_library.json, so `wake` refuses and is SKIPPED rather than silently succeeding. A skipped step still completes and still unlocks (Routines.cpp, CompleteStep on the skip path), so the chain below survives it.",
+
+  "$dress_was_a_phantom": "There was a `dress` step on intent `get_dressed`, and no such action exists -- measured in game 2026-08-17: `morning/dress -> refused (unknown action: get_dressed)`. Building it would have been wrong twice over. Dressing is not an animation, it is an appearance change (outfit-undress-mechanics.md); and it ALREADY HAPPENS -- AnimLibrary.Perform calls detachActive before the next action, which redresses whatever the previous one undressed (AnimLibrary.lua:1614, and :449 for the redress itself). So the shower's clothes go back on when coffee starts, whether or not a step says so. The step was a no-op that read as a feature.",
+  "$trimmed": "score/weight/once_per/fidelity_floor removed (npc-routines.md §12). `score` became `when` -- an entry guard, not a rank. `once_per` went with its cause: nothing re-fires a routine now that nothing scores. `unlock` STAYS: it is the only ordering this file expresses.",
+
+  "id": "morning",
+
+  "fired_by": ["state:Sleeping", "gm", "debug"],
+
+  "$when": "Not a score: it refuses to START the unit and never ranks this against anything. `presence` keeps a virtual NPC out of a routine whose every step needs furniture.",
+  "$when_gap": "WANTED `residence` -- somewhere THEY live. No such region kind: regions.json has v_apartment(5), venue(4), location(99) and 2821 kindless boxes. So this says V's flat, and a routine for somebody's OWN home cannot be written today. npc-sandbox.md 4.1 finding 6.",
+  "when": { "all": [
+    { "time_between": [6, 11] },
+    { "region": "v_apartment", "of": "npc" },
+    { "presence": "live" }
+  ]},
+
+  "$exit": "Morning ends, or the world takes her. A scene and combat both end it: the gate would refuse the steps anyway, and a routine that stays entered while refused reads as frozen.",
+  "exit": { "any": [
+    { "not": { "time_between": [6, 11] } },
+    { "in_combat": true, "of": "npc" },
+    { "scene_active": true }
+  ]},
+
+  "on_fail": "skip",
+
+  "$hold": "SECONDS. No workspot step reports completion -- markPlaying marks at DISPATCH and the clip loops -- so the hold IS the step's length, not a timeout on top of one. npc-routines.md §3c fact 1.",
+
+  "steps": [
+    {
+      "id": "wake",
+      "$req": "Only if she is actually asleep, which needs the CURRENT ANIM and not just the mode -- `state: Anim` is true of standing at a window too. `anim` reports what was last REQUESTED (world-predicates.md §3.2); for `sleep` that does not bite, since nothing else requests it.",
+      "requirement": { "anim": "sleep" },
+      "intent": "get_up",
+      "hold": 4,
+      "$unlock": "SHOWER ONLY. This also unlocked `coffee`, which made the two available at once and let breakfast happen before the wash -- the DAG said they were alternatives when the routine means them in order.",
+      "unlock": ["shower"]
+    },
+    {
+      "id": "shower",
+      "$req_was_a_noop": "THIS CARRIED `has_spot: shower` AND IT COULD NEVER FAIL: `shower` is place:self, and AvailableActions only consults spots for place:furniture, so the clause was true everywhere and the 8 real shower spots were never consulted (npc-sandbox.md 4.1 finding 7). Removed rather than kept as a gate that gates nothing.",
+      "$req_modesty": "`not near player` ALONE TREATS A LOVER LIKE AN INTRUDER -- a modesty rule with nobody's name on it. Who somebody is to her is the whole question, and the ladder answers it: a lover showers with V in the room, anyone else waits until V is not standing over them.",
+      "requirement": { "any": [
+        { "lover": true },
+        { "not": { "near": "player", "within_m": 3, "of": "npc" } }
+      ]},
+      "$hold": "THE STEP'S LENGTH, not a timeout on one. No workspot reports completion, so the wash runs until this expires and the next step's dispatch is what stops it -- and stopping it is also what puts her clothes back on.",
+      "intent": "shower",
+      "hold": 90,
+      "unlock": ["coffee"]
+    },
+    {
+      "id": "coffee",
+      "$intent": "SEATED, and that is the whole change. `drink` is place:self -- a standing bottle mime played wherever the body happens to be -- so this step had her drinking on her feet in the middle of the room while a chair went unused. `drink_seated` is place:furniture on the same `sit_chair` spots, so the engine walks her to the chair, sits her down, and the drink plays there. One action, not sit-then-drink: a second workspot entered on a seated body is what stands them up again.",
+      "requirement": { "has_spot": "sit_chair" },
+      "intent": "drink_seated",
+      "hold": 60,
+      "slot": { "place": { "has_spot": "sit_chair" } },
+      "unlock": ["window"]
+    },
+    {
+      "id": "window",
+      "$opt": "No wall to lean on and the routine still completes -- an optional step's failure never trips on_fail, whatever on_fail says.",
+      "optional": true,
+      "requirement": { "has_spot": "lean_wall" },
+      "intent": "lean_wall",
+      "hold": 45,
+      "unlock": []
+    }
+  ]
+}

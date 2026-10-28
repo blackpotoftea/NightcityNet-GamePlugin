@@ -1,0 +1,171 @@
+/* voices: the two registries + the shared Inworld account. Mirrors npcs.css's two-pane shape. */
+/* ---------------- voices ---------------- */
+
+#view-voices { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 12px; overflow: hidden; }
+#view-voices[hidden] { display: none; }
+
+.voice-list { display: flex; flex-direction: column; overflow: hidden; }
+.voice-list input[type=search] {
+  margin: 8px 10px 6px; font: 12px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px;
+}
+
+.voice-pools { display: flex; gap: 4px; padding: 0 10px 8px; border-bottom: 1px solid var(--line); }
+.vpool {
+  flex: 1; font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dimmer); background: transparent; border: 1px solid var(--line);
+  border-radius: 3px; padding: 4px 0; cursor: pointer;
+}
+.vpool:hover { color: var(--dim); }
+.vpool.on { color: var(--accent); border-color: rgba(92,216,226,.4); background: rgba(92,216,226,.08); }
+
+.voice-list .near { flex: 1; overflow: auto; }
+.voice-row { display: flex; align-items: baseline; gap: 8px; padding: 7px 14px;
+             border-bottom: 1px solid var(--line2); cursor: pointer; }
+.voice-row:hover { background: rgba(255,255,255,.03); }
+.voice-row.on { background: rgba(92,216,226,.1); box-shadow: inset 2px 0 0 var(--accent); }
+.voice-row .nm { font-size: 12px; font-family: var(--mono); color: var(--text); flex: 1; min-width: 0;
+                 overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The state badge carries the whole diagnosis, so the four states must not look alike. */
+.vbadge { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; flex: none;
+          border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; color: var(--dimmer); }
+.vbadge.static      { color: var(--accent); border-color: rgba(92,216,226,.35); }
+.vbadge.dynamic     { color: var(--purple); border-color: rgba(177,138,232,.35); }
+.vbadge.sample-only { color: var(--amber);  border-color: rgba(226,180,92,.3); }
+.vbadge.unmapped    { color: var(--dimmer); }
+
+.voice-foot { display: flex; gap: 12px; padding: 7px 14px; border-top: 1px solid var(--line);
+              font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.voice-foot b { color: var(--dim); font-weight: 400; }
+.voice-foot .warn b { color: var(--amber); }
+
+/* The right column is now two stacked cards. The slots card is content-sized; the detail card takes
+   whatever is left, which is what makes it smaller rather than the page taller. */
+.voice-right { display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow: hidden; }
+.voice-slots { flex: none; }
+.vo-permission { flex: none; padding: 10px 14px; font-size: 12px; }
+.vo-permission[hidden] { display: none; }
+.vo-why { margin: 6px 0 0; color: var(--dim); }
+.vslots { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+.vslot-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.vslot { display: flex; align-items: baseline; gap: 5px; font-family: var(--mono); font-size: 10px;
+         letter-spacing: .06em; text-transform: uppercase; color: var(--dimmer); cursor: help; }
+.vslot b { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none;
+           color: var(--text); }
+.vslot i { font-style: normal; }
+/* Headroom running out is the one thing on this card worth a colour: a clone that fails does so
+   mid-turn, on somebody who is waiting to speak. */
+.vslot.warn b { color: var(--amber); }
+.vslot.bad  b { color: var(--red); }
+.vslot-note { flex-basis: 100%; font-size: 11px; color: var(--dimmer); text-transform: none;
+              letter-spacing: 0; }
+.vslot-note.warn { color: var(--amber); }
+
+.vcap-row { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+            border-top: 1px solid var(--line2); padding-top: 10px; }
+.vcap { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--dim);
+        cursor: help; }
+.vcap input { width: 64px; font: 12px var(--mono); color: var(--text); background: #0b0d12;
+              border: 1px solid var(--line); border-radius: 3px; padding: 3px 6px; }
+.vcap input:focus { outline: none; border-color: rgba(92,216,226,.5); }
+.vcap-st { font-style: normal; font-size: 10px; font-family: var(--mono); color: var(--dimmer); }
+.vcap-st.ok  { color: var(--accent); }
+.vcap-st.bad { color: var(--amber); }
+
+.voice-detail { overflow: hidden; flex: 1; min-height: 0; }
+.voice-detail .card-head { display: flex; align-items: center; gap: 8px; }
+.vstate { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.vstate.static { color: var(--accent); }
+.vstate.dynamic { color: var(--purple); }
+.vstate.sample-only { color: var(--amber); }
+
+.voice-body { overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+.voice-body .empty { color: var(--dimmer); font-size: 12px; line-height: 1.6; margin: 0; }
+/* The NPC pane's game-line picker, embedded: its .npc-body styles, without a second scroll box. */
+.voice-body .vo-embed { padding: 0; overflow: visible; }
+.voice-body .meta { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--mono);
+                    font-size: 10px; color: var(--dimmer); }
+.voice-body .meta b { color: var(--dim); font-weight: 400; }
+.voice-body .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.voice-body .chip { font-family: var(--mono); font-size: 10px; color: var(--dim);
+                    border: 1px solid var(--line); border-radius: 3px; padding: 2px 7px; }
+
+.vline h3 { margin: 0 0 5px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+            color: var(--dimmer); }
+/* Wide enough for a real sentence: the box is where you judge a clone on the sounds it is bad at,
+   and a 20-character field makes everyone test it on the same three words. */
+.vline input {
+  width: min(620px, 100%); font: 12px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
+}
+.vline input:focus { outline: none; border-color: rgba(92,216,226,.45); }
+.vline input::placeholder { color: var(--dimmer); }
+
+.vattach h3 { margin: 0 0 3px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+              color: var(--dimmer); }
+.vattach .vhint { margin: 0 0 7px; font-size: 11px; color: var(--dimmer); }
+.vpick {
+  min-width: 260px; max-width: 100%; font: 11px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 3px; padding: 5px 7px;
+}
+.vpick:focus { outline: none; border-color: rgba(92,216,226,.45); }
+.vpick optgroup { color: var(--dimmer); font-style: normal; }
+.vpick option { color: var(--text); }
+
+.vnote { font-size: 11.5px; line-height: 1.6; color: var(--dim);
+         border-left: 2px solid var(--line); padding-left: 10px; }
+.vnote.warn { color: var(--amber); border-left-color: var(--amber); }
+
+.vactions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vbtn {
+  font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--dim);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 3px;
+  padding: 5px 10px; cursor: pointer;
+}
+.vbtn:hover { color: var(--text); border-color: rgba(255,255,255,.16); }
+.vbtn.go     { color: var(--accent); border-color: rgba(92,216,226,.3); }
+.vbtn.warn   { color: var(--amber);  border-color: rgba(226,180,92,.28); }
+.vbtn.danger { color: var(--red);    border-color: rgba(226,100,92,.3); }
+/* An armed button must not be mistakable for its unarmed self -- it is one click from destroying a
+   clone that cost a real API call. */
+.vbtn.armed { color: #0b0d12; background: var(--red); border-color: var(--red); font-weight: 600; }
+
+.vstatus { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.vstatus.busy { color: var(--accent); animation: ncPulse 1s ease-in-out infinite; }
+.vstatus.ok   { color: var(--accent); }
+.vstatus.err  { color: var(--red); }
+
+/* Fixed columns, monospace, numbers right-aligned: this is a table you SCAN down for the outlier,
+   and a proportional font with ragged columns defeats that. */
+.vstats { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 4px;
+          overflow: hidden; }
+.vstats-row { display: grid; grid-template-columns: minmax(190px,1.8fr) repeat(8, minmax(52px,1fr));
+              gap: 8px; padding: 5px 10px; border-bottom: 1px solid var(--line2);
+              font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
+.vstats-row:last-child { border-bottom: none; }
+.vstats-row span:not(.op) { text-align: right; }
+.vstats-row .op { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vstats-row.head { color: var(--dimmer); font-size: 9px; letter-spacing: .08em;
+                   text-transform: uppercase; background: rgba(255,255,255,.02); }
+.vstats-row.head span { text-align: right; }
+.vstats-row.head span:first-child { text-align: left; }
+.vstats-row.bad .op { color: var(--amber); }
+.vstats-row .err { color: var(--red); }
+.vstats-row .prov { color: var(--dimmer); font-weight: 400; }
+.vstats-row .ttfb { color: var(--accent); }
+
+.vremote { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 4px;
+           overflow: hidden; }
+.vremote-row { display: flex; align-items: baseline; gap: 10px; padding: 5px 10px;
+               border-bottom: 1px solid var(--line2); font-family: var(--mono); font-size: 10.5px; }
+.vremote-row:last-child { border-bottom: none; }
+.vremote-row .nm  { flex: 0 0 200px; color: var(--text); overflow: hidden;
+                    text-overflow: ellipsis; white-space: nowrap; }
+.vremote-row .cls { flex: 0 0 72px; color: var(--dimmer); }
+.vremote-row .vid { flex: 1; min-width: 0; color: var(--dimmer); overflow: hidden;
+                    text-overflow: ellipsis; white-space: nowrap; }
+.vremote-row .lock { flex: none; color: var(--dimmer); font-size: 9px; letter-spacing: .08em; }
+.vremote-row.orphan  .cls { color: var(--amber); }
+.vremote-row.skyrim  .cls { color: var(--pink); }
+.vremote-row.in-use  .cls { color: var(--accent); }

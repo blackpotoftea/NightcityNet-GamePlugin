@@ -1,0 +1,5 @@
+# CDPR's three holocall studio lights, cloned into an always-loaded sector at OUR studio
+# with autoHideDistance raised from 5m -- the field that kept the originals invisible.
+streaming:
+  blocks:
+    - ncn\holo\ncn_holo_lights.streamingblock

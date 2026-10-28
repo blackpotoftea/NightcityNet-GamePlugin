@@ -1,0 +1,104 @@
+{
+  "_comment": "THE CUE VOCABULARY -- the one place our sound names are declared. docs/design/intimacy-sound.md §5.3 is this file in prose; if the two disagree, this one is what the code reads and the prose is what gets fixed. A pack's own folder names live in its adapter (data/sfx_packs/*.json) and NOWHERE else: the wiring names cues, so swapping packs is a data change rather than a code one.",
+
+  "_why_note": "Written after an adapter typo'd a cue name and nothing noticed -- an unnamed cue is one that silently never plays. With this file: an adapter naming a cue that is not declared here is an error WITH THE NAME IN IT, and a cue declared here that no installed pack provides is reported missing on load rather than hand-listed per adapter.",
+
+  "_driver_note": "What makes it fire. `contact` cues need the measuring to be running (docs/design/intimacy-sound.md §4); `scene` and `event` cues do not. `act` means an act or an [ACTION] verb triggers it and no contact pair could -- those are blocked on animations, not on sound.",
+
+  "_status_note": "`ready` -- a trigger exists and an act resolves to it today. `needs_pair` -- the volumes resolve but the pair is not named in the measuring loop yet; one row each. `needs_act` -- no animation we ship resolves to it, so a cue with no way to fire. `needs_event` -- the trigger exists but nothing raises it yet.",
+
+  "cues": {
+    "impact": {
+      "what": "flesh-on-flesh, the slower and heavier stroke",
+      "driver": "contact", "on": "stroke", "pair": "shaft-groin",
+      "when": "a player in data/sfx_acts.json asks for it -- the `thrust` player, gated to cycles slower than its min_ms",
+      "status": "ready", "required": true
+    },
+    "wet": {
+      "what": "the wet sound: the faster stroke, the withdrawal, and the first insert",
+      "driver": "contact", "on": ["stroke", "retreat", "begin"], "pair": "shaft-groin",
+      "when": "the `wet insert` player (cycles faster than its max_ms) and the `wet pull out` player (every withdrawal, ungated) -- data/sfx_acts.json",
+      "status": "ready", "required": true
+    },
+    "squelch": {
+      "what": "occasional wet garnish, deliberately NOT on the beat -- keeps a bed of sound from becoming a metronome",
+      "driver": "scene", "on": "probability roll", "when": "a penetrative act is live",
+      "status": "ready", "required": false
+    },
+    "oral": {
+      "what": "mouth on genitals; also its exit one-shot",
+      "driver": "contact", "on": ["begin", "stroke", "end"], "pair": ["face-groin", "shaft-face"],
+      "_end_note": "the exit fires only on reason='parted' -- the sweep's end means we stopped being able to measure, which happens mid-healthy-scene",
+      "status": "ready", "required": true
+    },
+    "creak_bed": {
+      "what": "furniture under a scene, looped",
+      "driver": "scene", "on": "loop", "when": "the pose is mounted on a bed",
+      "anchor": "the furniture, not either body", "status": "ready", "required": false
+    },
+    "creak_table": {
+      "what": "as creak_bed, for the other surface",
+      "driver": "scene", "on": "loop", "when": "the pose is mounted on a table",
+      "anchor": "the furniture, not either body", "status": "ready", "required": false
+    },
+    "climax_womb": {
+      "what": "the finish, penetrative",
+      "driver": "event", "on": "climax", "when": "the act is penetrative",
+      "status": "ready", "required": false
+    },
+    "climax_throat": {
+      "what": "the finish, oral",
+      "driver": "event", "on": "climax", "when": "the act is oral_penis",
+      "status": "ready", "required": false
+    },
+    "sleeping": {
+      "what": "breathing, asleep -- the one cue whose home is outside intimacy",
+      "driver": "event", "on": "sleep", "anchor": "the sleeping body's head",
+      "status": "ready", "required": false
+    },
+
+    "kiss": {
+      "what": "mouth on mouth",
+      "driver": "contact", "on": "stroke", "pair": "HEAD-HEAD",
+      "status": "needs_pair", "required": false,
+      "_blocked_note": "HEAD resolves on both rigs; the pair is simply not named in the measuring loop yet"
+    },
+    "kiss_skin": {
+      "what": "mouth on body",
+      "driver": "contact", "on": "stroke", "pair": "HEAD-BODY",
+      "status": "needs_pair", "required": false
+    },
+    "rub": {
+      "what": "skin moving against skin, and the shift when a pose changes",
+      "driver": "contact", "on": "deepest", "pair": "any",
+      "status": "needs_event", "required": false,
+      "_blocked_note": "the deepest rig pair is measured every frame and only logged -- it needs an event, not a measurement"
+    },
+
+    "manual": {
+      "what": "hand on genitals",
+      "driver": "contact", "on": "stroke", "pair": "hand-shaft",
+      "status": "needs_act", "required": false,
+      "_blocked_note": "the hand volume resolves (LARM_LOWER/RARM_LOWER) but no shipped animation resolves to a manual act"
+    },
+    "fingering":  { "what": "fingers", "driver": "act", "status": "needs_act", "required": false,
+                    "_blocked_note": "no act, and the fingertip volumes are among the four that resolve on neither rig" },
+    "licking":    { "what": "tongue", "driver": "act", "status": "needs_act", "required": false },
+    "boobjob":    { "what": "chest", "driver": "act", "status": "needs_act", "required": false,
+                    "_blocked_note": "no act, and no chest volume -- the torso is undifferentiated" },
+    "grinding":   { "what": "clothed friction", "driver": "act", "status": "needs_act", "required": false },
+
+    "spank":      { "what": "a strike", "driver": "act", "status": "needs_act", "required": false,
+                    "anchor": "the struck region, not the striking hand" },
+    "head_pat":   { "what": "a hand on the head", "driver": "act", "status": "needs_act", "required": false },
+    "giggle":     { "what": "a laugh, after rather than during", "driver": "event",
+                    "status": "needs_event", "required": false,
+                    "_blocked_note": "deliberately has NO `on`: OSSO fires it after boobjob/handjob, neither of which we have, and ours would want an afterglow trigger that does not exist. Given `on: climax` a router would fire it on every climax beside climax_womb/climax_throat, which is not the same event at all" },
+
+    "hair_rustle": {
+      "what": "hair moving",
+      "driver": "act", "status": "needs_act", "required": false,
+      "_blocked_note": "declared by OSSO's own config with zero audio behind it -- kept here so a pack that DOES ship it is used, and so its absence is reported rather than invisible"
+    }
+  }
+}

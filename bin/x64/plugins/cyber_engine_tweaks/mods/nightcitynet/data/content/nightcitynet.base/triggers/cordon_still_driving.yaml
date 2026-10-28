@@ -1,0 +1,13 @@
+name: cordon_still_driving
+description: "somebody is still at the police roadblock in a car"
+eventCriteria:
+  eventType: "cordon.still"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "driving" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (At your roadblock, {{ event_json.voiceLine }}, still in the car, {{ event_json.metres }} m off: {{ event_json.who }}{{ event_json.stillLine }}.{{ event_json.gunLine }}{{ event_json.reachLine }}{{ event_json.chargeLine }}{{ event_json.idLine }} One who does not fit the call and is nothing to you may go through. Refusing an order gets your gun on them; armed under it at the next warning, or shooting or hitting one of you, and the box opens fire.)
+nightcitynet:
+  who: ["officer"]

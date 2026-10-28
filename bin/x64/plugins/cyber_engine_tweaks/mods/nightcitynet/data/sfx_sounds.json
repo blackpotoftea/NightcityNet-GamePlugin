@@ -1,0 +1,89 @@
+{
+  "$note": "Sound effects by name (docs/design/sound-effects.md §3.1). A caller asks for a name and never an event. game: a Wwise event played on an entity's emitter, which is always named; stop = the authored event that ends it with its fade (none = a cut); loop = it plays until stopped and gets a handle. inputs: what a caller sets, sent to a game parameter as value * scale once it moves `step`. Events and levels measured 2026-10-16 (av-sound.md §6).",
+  "sounds": {
+    "av.excalibur.door.open": {
+      "game": { "event": "v_av_rayfield_excalibur_door_open", "emitter": "vehicle_general_emitter" }
+    },
+    "av.excalibur.door.close": {
+      "$note": "door_close measured silent; _fast plays with the engine start and is not heard apart from it (av-sound.md §6)",
+      "game": { "event": "v_av_rayfield_excalibur_door_close_fast", "emitter": "vehicle_general_emitter" }
+    },
+    "av.excalibur.engine.idle": {
+      "$note": "the hover hum while the AV is on: a quiet loop (-24 dB at 9 m against -30 ambience), and its authored stop ends it",
+      "game": {
+        "event": "v_av_rayfield_excalibur_sc_113_ext_int_engine_idle_start",
+        "stop": "v_av_rayfield_excalibur_sc_113_ext_int_engine_idle_stop",
+        "emitter": "vehicle_general_emitter",
+        "loop": true
+      },
+      "inputs": { "inside": { "param": "veh_interior", "step": 0.5 } }
+    },
+    "av.excalibur.engine.fly": {
+      "$note": "full level within a second of starting; its stop is the landing wind-down, which ends it (its stop list names it)",
+      "game": {
+        "event": "v_av_rayfield_excalibur_sc_int_engine_start_idle_to_fly",
+        "stop": "v_av_rayfield_excalibur_sc_int_engine_landing_to_off",
+        "emitter": "vehicle_general_emitter",
+        "loop": true
+      },
+      "inputs": { "inside": { "param": "veh_interior", "step": 0.5 } }
+    },
+    "av.excalibur.engine.speed": {
+      "$note": "the Basilisk's engine under the Excalibur's: the one loop that follows speed (-28 dB at 0, -16 at 100). speed in m/s",
+      "game": {
+        "event": "v_av_panzer_01_engine_loop_start",
+        "stop": "v_av_panzer_01_engine_loop_stop",
+        "emitter": "vehicle_general_emitter",
+        "loop": true
+      },
+      "inputs": {
+        "speed": { "param": "v_av_panzer_speed", "scale": 3.0, "step": 3.0 },
+        "inside": { "param": "veh_interior", "step": 0.5 }
+      }
+    },
+
+    "av.manticore.engine.idle": {
+      "$note": "-21 dB at 12 m against -28: a moderate hum (run 6)",
+      "game": { "event": "av_q305_manticore_hover_loop", "stop": "av_q305_manticore_hover_loop_stop", "emitter": "vehicle_general_emitter", "loop": true },
+      "inputs": { "inside": { "param": "veh_interior", "step": 0.5 } }
+    },
+    "av.manticore.engine.fly": {
+      "$note": "red-alert hover: -19.6 dB at 12 m, rises over ~2 s, its stop fades over ~1 s (run 6). av_maxtac_hover_idle is louder (-13.4) but has no stop, so landing cut it",
+      "game": { "event": "av_q302_red_alert_hover_start", "stop": "av_q302_red_alert_hover_stop", "emitter": "vehicle_general_emitter", "loop": true },
+      "inputs": { "inside": { "param": "veh_interior", "step": 0.5 } }
+    },
+    "av.manticore.engine.speed": {
+      "game": { "event": "v_av_panzer_01_engine_loop_start", "stop": "v_av_panzer_01_engine_loop_stop", "emitter": "vehicle_general_emitter", "loop": true },
+      "inputs": {
+        "speed": { "param": "v_av_panzer_speed", "scale": 3.0, "step": 3.0 },
+        "inside": { "param": "veh_interior", "step": 0.5 }
+      }
+    },
+
+    "av.atlus.door.open": {
+      "$note": "the Atlus's hatch (the game's sound tags spell it altus); peaks -12.2 dB (run 6)",
+      "game": { "event": "av_q306_sc_11_altus_01_open_hatch", "emitter": "vehicle_general_emitter" }
+    },
+    "av.atlus.door.close": {
+      "$note": "peaks -13.4 dB with a 7 s tail (run 6)",
+      "game": { "event": "av_q306_sc_11_altus_02_close_hatch", "emitter": "vehicle_general_emitter" }
+    },
+    "av.atlus.engine.fly": {
+      "$note": "no engine.idle: its template's own vehicle audio (v_av_news_station_01) already hums, -21 dB at spawn (run 6). This loop -15.0 dB, deep",
+      "game": {
+        "event": "v_av_zetatech_altus_traffic_engine_01_av_dplr_01",
+        "stop": "v_av_zetatech_altus_traffic_engine_01_av_dplr_01_stop",
+        "emitter": "vehicle_general_emitter",
+        "loop": true
+      },
+      "inputs": { "inside": { "param": "veh_interior", "step": 0.5 } }
+    },
+    "av.atlus.engine.speed": {
+      "game": { "event": "v_av_panzer_01_engine_loop_start", "stop": "v_av_panzer_01_engine_loop_stop", "emitter": "vehicle_general_emitter", "loop": true },
+      "inputs": {
+        "speed": { "param": "v_av_panzer_speed", "scale": 3.0, "step": 3.0 },
+        "inside": { "param": "veh_interior", "step": 0.5 }
+      }
+    }
+  }
+}

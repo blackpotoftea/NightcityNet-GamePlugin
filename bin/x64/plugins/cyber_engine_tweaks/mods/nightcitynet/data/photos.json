@@ -1,0 +1,388 @@
+{
+  "slots": [
+    {
+      "slot": 0,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 1,
+      "src": "0815_011757_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 2,
+      "src": "0815_013742_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 3,
+      "src": "0815_093501_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 4,
+      "src": "0815_104642_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 5,
+      "src": "0815_115612_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 6,
+      "src": "ncn_panam_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 7,
+      "src": "photomode_ncn_test_569228750.png",
+      "npc": "test",
+      "tags": []
+    },
+    {
+      "slot": 8,
+      "src": "test_card_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 9,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 10,
+      "src": "0815_011757_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 11,
+      "src": "0815_013742_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 12,
+      "src": "0815_093501_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 13,
+      "src": "0815_104642_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 14,
+      "src": "0815_115612_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 15,
+      "src": "ncn_panam_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 16,
+      "src": "photomode_ncn_test_569228750.png",
+      "npc": "test",
+      "tags": []
+    },
+    {
+      "slot": 17,
+      "src": "test_card_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 18,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 19,
+      "src": "0815_011757_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 20,
+      "src": "0815_013742_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 21,
+      "src": "0815_093501_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 22,
+      "src": "0815_104642_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 23,
+      "src": "0815_115612_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 24,
+      "src": "ncn_panam_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 25,
+      "src": "photomode_ncn_test_569228750.png",
+      "npc": "test",
+      "tags": []
+    },
+    {
+      "slot": 26,
+      "src": "test_card_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 27,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 28,
+      "src": "0815_011757_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 29,
+      "src": "0815_013742_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 30,
+      "src": "0815_093501_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 31,
+      "src": "0815_104642_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 32,
+      "src": "0815_115612_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 33,
+      "src": "ncn_panam_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 34,
+      "src": "photomode_ncn_test_569228750.png",
+      "npc": "test",
+      "tags": []
+    },
+    {
+      "slot": 35,
+      "src": "test_card_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 36,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 37,
+      "src": "0815_011757_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 38,
+      "src": "0815_013742_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 39,
+      "src": "0815_093501_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 40,
+      "src": "0815_104642_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 41,
+      "src": "0815_115612_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 42,
+      "src": "ncn_panam_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 43,
+      "src": "photomode_ncn_test_569228750.png",
+      "npc": "test",
+      "tags": []
+    },
+    {
+      "slot": 44,
+      "src": "test_card_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 45,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 46,
+      "src": "0815_011757_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 47,
+      "src": "0815_013742_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 48,
+      "src": "0815_093501_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 49,
+      "src": "0815_104642_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 50,
+      "src": "0815_115612_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 51,
+      "src": "ncn_panam_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 52,
+      "src": "photomode_ncn_test_569228750.png",
+      "npc": "test",
+      "tags": []
+    },
+    {
+      "slot": 53,
+      "src": "test_card_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 54,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 55,
+      "src": "0815_011757_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 56,
+      "src": "0815_013742_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 57,
+      "src": "0815_093501_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 58,
+      "src": "0815_104642_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 59,
+      "src": "0815_115612_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    },
+    {
+      "slot": 60,
+      "src": "ncn_panam_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 61,
+      "src": "photomode_ncn_test_569228750.png",
+      "npc": "test",
+      "tags": []
+    },
+    {
+      "slot": 62,
+      "src": "test_card_0000.png",
+      "npc": "0000",
+      "tags": []
+    },
+    {
+      "slot": 63,
+      "src": "0815_010553_panam_0000.png",
+      "npc": "panam",
+      "tags": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "_comment": "What a bug report takes and what it masks. Read by NightCityNet-CrashReport.ps1, the DLL's /api/report and tools/make_dist.ps1's secrets gate: one home, docs/design/bug-report-zip.md. Session = one file per launch, so the copy written in a crashed session is taken on top of the newest keep. Redact = a JSON config: every copy matching the leaf is read for secret values (masked in every file taken), and the copy taken has them blanked.",
+  "secretKey": "(?i)^(.*_)?(api_?key|secret|token|password|workspace)$",
+  "minSecretLength": 8,
+  "sessionGraceSeconds": 120,
+  "crashes": 2,
+  "maxAgeDays": 7,
+  "rules": [
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "nightcitynet-lua*.log",   "keep": 2, "what": "every Lua print, dated; the last line before a crash names the step" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet",       "leaf": "nightcitynet.log",        "keep": 1, "what": "CET's log for this mod: Lua errors with stack traces" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "nightcitynet-brain*.log", "keep": 2, "session": true, "what": "native side: turns, identity, memory, LLM and TTS errors" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "nightcitynet-web*.log",   "keep": 1, "session": true, "what": "web panel requests" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "nightcitynet-redfs*.log", "keep": 1, "session": true, "what": "archive reader: mounts and unreadable files" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "sectortrace*.log",        "keep": 2, "what": "native sector hooks per thread: was the crashing thread in our code" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "steptrace.log",           "keep": 1, "what": "per-step trace of the first frames after a load" },
+    { "dir": "r6\\config\\nightcitynet",                                      "leaf": "config.user.json",        "keep": 1, "redact": true, "what": "your settings, every secret blanked" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "config.json*",            "keep": 1, "redact": true, "what": "the settings file of a version before 0.2.1, or its lifted copy; every secret blanked" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "turns.jsonl*",            "keep": 1, "private": true, "what": "every prompt and reply" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks\\mods\\nightcitynet\\data", "leaf": "speech.jsonl*",           "keep": 1, "private": true, "what": "every spoken line" },
+    { "dir": "red4ext\\logs",                                                "leaf": "red4ext*.log",            "keep": 1, "session": true, "what": "RED4ext: which plugins loaded, and our DLL's version" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks",                         "leaf": "cyber_engine_tweaks*.log", "keep": 1, "what": "CET startup and mod load failures" },
+    { "dir": "bin\\x64\\plugins\\cyber_engine_tweaks",                         "leaf": "scripting*.log",          "keep": 1, "what": "CET console output from every mod" },
+    { "dir": "r6\\logs",                                                     "leaf": "redscript_rCURRENT.log",  "keep": 1, "what": "redscript compile: one error drops a whole file" },
+    { "dir": "red4ext\\plugins\\ArchiveXL",                                  "leaf": "ArchiveXL*.log",          "keep": 1, "session": true, "what": "archive load errors" },
+    { "dir": "red4ext\\plugins\\TweakXL",                                    "leaf": "TweakXL*.log",            "keep": 1, "session": true, "what": "TweakDB record errors" },
+    { "dir": "red4ext\\plugins\\Codeware",                                   "leaf": "Codeware*.log",           "keep": 1, "session": true, "what": "Codeware load errors" }
+  ]
+}

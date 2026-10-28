@@ -1,0 +1,13 @@
+name: cordon_still_onfoot
+description: "somebody is still at the police roadblock"
+eventCriteria:
+  eventType: "cordon.still"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "onfoot" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (At your roadblock, {{ event_json.voiceLine }}, still there on foot, {{ event_json.metres }} m off: {{ event_json.who }}{{ event_json.weaponLine }}{{ event_json.stillLine }}.{{ event_json.gunLine }}{{ event_json.reachLine }}{{ event_json.chargeLine }}{{ event_json.idLine }} One who does not fit the call and is nothing to you may go through. Refusing an order gets your gun on them; still armed under it at the next warning, or shooting or hitting one of you, and the box opens fire.)
+nightcitynet:
+  who: ["officer"]

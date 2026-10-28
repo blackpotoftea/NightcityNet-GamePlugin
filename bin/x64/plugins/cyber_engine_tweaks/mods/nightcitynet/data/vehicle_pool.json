@@ -1,0 +1,1172 @@
+{
+  "_source": "base\\vehicles\\appearances\\{standard,sport,sportbike,utility}\\*.app",
+  "_tool": "tools/bake_vehicle_pool.py",
+  "_doc": "docs/research/cast-vehicles.md; docs/design/npc-journey-legs.md \"Who has a car\"",
+  "_model": "WEALTH picks the vehicle, FACTION picks the livery. There is no `rich` livery band because money shows as the machine, not the paint.",
+  "_proxy_warning": "`tiers` is derived from the vehicle CLASS, which is a PROXY for price. The real price is in TweakDB and tweakdb.bin stores hashes, never strings, so it cannot be read offline. Tune against what NPCs actually turn up in.",
+  "_named_cast": "A character with an entry in data/npc_vehicles.json (kind==\"personal\") takes that instead. This pool is for everybody else.",
+  "_stats": {
+    "families": 43,
+    "faction:TygerClaws": 20,
+    "livery:poor": 129,
+    "livery:suburban": 119,
+    "livery:urban": 77,
+    "faction:Wraiths": 39,
+    "faction:Arasaka": 8,
+    "faction:Militech": 3,
+    "faction:Valentinos": 6,
+    "faction:Maelstrom": 2,
+    "faction:Aldecaldos": 2,
+    "faction:VoodooBoys": 1,
+    "faction:SixthStreet": 1,
+    "faction:Animals": 5
+  },
+  "by_tier": {
+    "lawless": [
+      "arch_nemesis_basic",
+      "archer_bandit",
+      "archer_hella__basic",
+      "archer_quartz__basic",
+      "archer_quartz_nomad",
+      "brennan_apollo_basic",
+      "brennan_apollo_police_basic",
+      "chevalier_emperor__basic",
+      "chevalier_thrax__basic",
+      "chevalier_thrax__dex_limo",
+      "mahir_supron__basic",
+      "makigai_maimai__basic",
+      "militech_hellhound__basic",
+      "thorton_colby__basic",
+      "thorton_colby_pickup",
+      "thorton_colby_pickup_nomad",
+      "thorton_galena__basic",
+      "thorton_galena_nomad",
+      "thorton_mackinaw__basic",
+      "thorton_mackinaw_nomad",
+      "thorton_merrimac_basic",
+      "v_standard3_thorton_mackinaw_larimore",
+      "villefort_columbus__basic",
+      "villefort_cortes__basic",
+      "yaiba_kusanagi_basic"
+    ],
+    "normal": [
+      "arch_nemesis_basic",
+      "archer_bandit",
+      "archer_hella__basic",
+      "archer_quartz__basic",
+      "archer_quartz_nomad",
+      "brennan_apollo_basic",
+      "brennan_apollo_police_basic",
+      "chevalier_emperor__basic",
+      "chevalier_legatus_basic",
+      "chevalier_thrax__basic",
+      "chevalier_thrax__dex_limo",
+      "kaukaz_bratsk__basic",
+      "kaukaz_bratsk_extended",
+      "kaukaz_zeya__basic",
+      "mahir_supron__basic",
+      "makigai_maimai__basic",
+      "militech_behemoth_basic",
+      "militech_hellhound__basic",
+      "thorton_colby__basic",
+      "thorton_colby_pickup",
+      "thorton_colby_pickup_nomad",
+      "thorton_galena__basic",
+      "thorton_galena_nomad",
+      "thorton_mackinaw__basic",
+      "thorton_mackinaw_bmf",
+      "thorton_mackinaw_nomad",
+      "thorton_merrimac_basic",
+      "v_standard3_thorton_mackinaw_larimore",
+      "villefort_columbus__basic",
+      "villefort_cortes__basic",
+      "yaiba_kusanagi_basic"
+    ],
+    "poor": [
+      "archer_bandit",
+      "archer_hella__basic",
+      "archer_quartz__basic",
+      "archer_quartz_nomad",
+      "chevalier_emperor__basic",
+      "chevalier_legatus_basic",
+      "chevalier_thrax__basic",
+      "chevalier_thrax__dex_limo",
+      "kaukaz_bratsk__basic",
+      "kaukaz_bratsk_extended",
+      "kaukaz_zeya__basic",
+      "mahir_supron__basic",
+      "makigai_maimai__basic",
+      "militech_behemoth_basic",
+      "militech_hellhound__basic",
+      "thorton_colby__basic",
+      "thorton_colby_pickup",
+      "thorton_colby_pickup_nomad",
+      "thorton_galena__basic",
+      "thorton_galena_nomad",
+      "thorton_mackinaw__basic",
+      "thorton_mackinaw_bmf",
+      "thorton_mackinaw_nomad",
+      "thorton_merrimac_basic",
+      "v_standard3_thorton_mackinaw_larimore",
+      "villefort_columbus__basic",
+      "villefort_cortes__basic"
+    ],
+    "rich": [
+      "herrera_outlaw__basic",
+      "mizutani_shion__basic",
+      "mizutani_shion_nomad",
+      "porsche_911turbo__basic",
+      "quadra_turbo_basic",
+      "quadra_type66__basic",
+      "quadra_type66_nomad",
+      "quadra_type66_vtech",
+      "rayfield_aerondight__basic",
+      "rayfield_caliburn__basic",
+      "villefort_alvarado__basic",
+      "yaiba_semimaru_basic"
+    ]
+  },
+  "families": {
+    "arch_nemesis_basic": {
+      "class": "sportbike",
+      "tiers": [
+        "normal",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {
+        "TygerClaws": [
+          "burnt_tygerclaws_01",
+          "tygerclaws_boss_01",
+          "tygerclaws_green_01",
+          "tygerclaws_pink_01",
+          "tygerclaws_red_02",
+          "tygerclaws_violet_01"
+        ]
+      },
+      "appearance_count": 31
+    },
+    "archer_bandit": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 3
+    },
+    "archer_hella__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_1",
+          "poor_1_1",
+          "poor_1_2",
+          "poor_1_3",
+          "poor_1_4",
+          "poor_1_5",
+          "poor_1_6",
+          "poor_1_7",
+          "poor_2",
+          "poor_2_1",
+          "poor_2_2",
+          "poor_2_3",
+          "poor_2_4",
+          "poor_3",
+          "poor_3_1",
+          "poor_3_2",
+          "poor_3_3",
+          "poor_3_4",
+          "poor_4",
+          "poor_4_1",
+          "poor_4_2"
+        ],
+        "suburban": [
+          "suburban_1",
+          "suburban_1_1",
+          "suburban_1_2",
+          "suburban_1_3",
+          "suburban_1_4",
+          "suburban_2",
+          "suburban_2_1",
+          "suburban_2_2",
+          "suburban_2_3",
+          "suburban_2_4"
+        ]
+      },
+      "faction_liveries": {},
+      "appearance_count": 45
+    },
+    "archer_quartz__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_1",
+          "poor_1_1",
+          "poor_1_2",
+          "poor_1_3",
+          "poor_1_4",
+          "poor_1_5",
+          "poor_2",
+          "poor_2_1",
+          "poor_2_2",
+          "poor_2_3",
+          "poor_2_4",
+          "poor_3",
+          "poor_3_1",
+          "poor_3_2",
+          "poor_3_3",
+          "poor_3_4"
+        ],
+        "suburban": [
+          "suburban_1",
+          "suburban_1_1",
+          "suburban_1_2",
+          "suburban_1_3"
+        ],
+        "urban": [
+          "urban_1",
+          "urban_1_1",
+          "urban_1_2",
+          "urban_1_3",
+          "urban_1_5",
+          "urban_1_6"
+        ]
+      },
+      "faction_liveries": {
+        "TygerClaws": [
+          "tygerclaws_01",
+          "tygerclaws_02"
+        ]
+      },
+      "appearance_count": 33
+    },
+    "archer_quartz_nomad": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {
+        "Wraiths": [
+          "wraiths_01",
+          "wraiths_01_1",
+          "wraiths_01_missiles",
+          "wraiths_02",
+          "wraiths_02_missiles",
+          "wraiths_03",
+          "wraiths_03_missiles",
+          "wraiths_04",
+          "wraiths_05",
+          "wraiths_05_missiles"
+        ]
+      },
+      "appearance_count": 24
+    },
+    "brennan_apollo_basic": {
+      "class": "sportbike",
+      "tiers": [
+        "normal",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 20
+    },
+    "brennan_apollo_police_basic": {
+      "class": "sportbike",
+      "tiers": [
+        "normal",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 4
+    },
+    "chevalier_emperor__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "suburban": [
+          "suburban_1",
+          "suburban_1_2",
+          "suburban_1_3",
+          "suburban_1_4",
+          "suburban_1_5",
+          "suburban_1_6"
+        ],
+        "urban": [
+          "urban_1",
+          "urban_1_3",
+          "urban_1_4",
+          "urban_1_5",
+          "urban_1_6"
+        ]
+      },
+      "faction_liveries": {
+        "Arasaka": [
+          "arasaka_01",
+          "arasaka_q000_chase_01",
+          "arasaka_q000_chase_02",
+          "arasaka_q000_chase_03"
+        ],
+        "Militech": [
+          "militech",
+          "militech_camo_01",
+          "militech_q003"
+        ]
+      },
+      "appearance_count": 30
+    },
+    "chevalier_legatus_basic": {
+      "class": "utility",
+      "tiers": [
+        "poor",
+        "normal"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 4
+    },
+    "chevalier_thrax__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06",
+          "suburban_07"
+        ],
+        "urban": [
+          "urban_01"
+        ]
+      },
+      "faction_liveries": {
+        "Valentinos": [
+          "valentinos_01",
+          "valentinos_02"
+        ],
+        "Maelstrom": [
+          "maelstrom_01"
+        ]
+      },
+      "appearance_count": 21
+    },
+    "chevalier_thrax__dex_limo": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 2
+    },
+    "herrera_outlaw__basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 12
+    },
+    "kaukaz_bratsk__basic": {
+      "class": "utility",
+      "tiers": [
+        "poor",
+        "normal"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 28
+    },
+    "kaukaz_bratsk_extended": {
+      "class": "utility",
+      "tiers": [
+        "poor",
+        "normal"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 6
+    },
+    "kaukaz_zeya__basic": {
+      "class": "utility",
+      "tiers": [
+        "poor",
+        "normal"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 27
+    },
+    "mahir_supron__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05",
+          "poor_06",
+          "poor_07",
+          "poor_08",
+          "poor_09",
+          "poor_10"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06",
+          "suburban_07",
+          "suburban_rave_ow_01"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_02",
+          "urban_03",
+          "urban_04",
+          "urban_05",
+          "urban_06",
+          "urban_07"
+        ]
+      },
+      "faction_liveries": {
+        "Aldecaldos": [
+          "aldecaldos_01"
+        ]
+      },
+      "appearance_count": 31
+    },
+    "makigai_maimai__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05",
+          "poor_06",
+          "poor_07"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06",
+          "suburban_07"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_02",
+          "urban_03",
+          "urban_05"
+        ]
+      },
+      "faction_liveries": {},
+      "appearance_count": 22
+    },
+    "militech_behemoth_basic": {
+      "class": "utility",
+      "tiers": [
+        "poor",
+        "normal"
+      ],
+      "liveries": {},
+      "faction_liveries": {
+        "Arasaka": [
+          "arasaka"
+        ]
+      },
+      "appearance_count": 10
+    },
+    "militech_hellhound__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 4
+    },
+    "mizutani_shion__basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06",
+          "suburban_07"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_03",
+          "urban_04",
+          "urban_05",
+          "urban_base_do_not_include"
+        ]
+      },
+      "faction_liveries": {
+        "TygerClaws": [
+          "tygerclaws_01",
+          "tygerclaws_02",
+          "tygerclaws_03",
+          "tygerclaws_04"
+        ]
+      },
+      "appearance_count": 30
+    },
+    "mizutani_shion_nomad": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {},
+      "faction_liveries": {
+        "Wraiths": [
+          "wraiths_01",
+          "wraiths_02",
+          "wraiths_02_missiles",
+          "wraiths_03",
+          "wraiths_03_missiles",
+          "wraiths_04",
+          "wraiths_05",
+          "wraiths_05_missiles"
+        ]
+      },
+      "appearance_count": 21
+    },
+    "porsche_911turbo__basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 6
+    },
+    "quadra_turbo_basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_03",
+          "urban_04",
+          "urban_05",
+          "urban_06",
+          "urban_07",
+          "urban_08",
+          "urban_09",
+          "urban_10"
+        ]
+      },
+      "faction_liveries": {
+        "TygerClaws": [
+          "tygerclaws_01",
+          "tygerclaws_02",
+          "tygerclaws_03",
+          "tygerclaws_04",
+          "tygerclaws_05",
+          "tygerclaws_06"
+        ]
+      },
+      "appearance_count": 26
+    },
+    "quadra_type66__basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_11"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_02",
+          "urban_03",
+          "urban_04",
+          "urban_05"
+        ]
+      },
+      "faction_liveries": {},
+      "appearance_count": 22
+    },
+    "quadra_type66_nomad": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {},
+      "faction_liveries": {
+        "Wraiths": [
+          "wraiths_01",
+          "wraiths_02",
+          "wraiths_03",
+          "wraiths_04"
+        ]
+      },
+      "appearance_count": 13
+    },
+    "quadra_type66_vtech": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 6
+    },
+    "rayfield_aerondight__basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {
+        "urban": [
+          "urban_01",
+          "urban_02",
+          "urban_03",
+          "urban_04",
+          "urban_05",
+          "urban_06",
+          "urban_07"
+        ]
+      },
+      "faction_liveries": {},
+      "appearance_count": 12
+    },
+    "rayfield_caliburn__basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 13
+    },
+    "thorton_colby__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_1",
+          "poor_1_1",
+          "poor_1_2",
+          "poor_1_3",
+          "poor_1_4",
+          "poor_2",
+          "poor_2_1",
+          "poor_2_2",
+          "poor_2_3",
+          "poor_2_4"
+        ],
+        "suburban": [
+          "suburban_1",
+          "suburban_1_1",
+          "suburban_1_2",
+          "suburban_1_3",
+          "suburban_1_4",
+          "suburban_2",
+          "suburban_2_1",
+          "suburban_2_2",
+          "suburban_2_3",
+          "suburban_2_4"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_01_1"
+        ]
+      },
+      "faction_liveries": {
+        "Valentinos": [
+          "valentinos_01"
+        ]
+      },
+      "appearance_count": 28
+    },
+    "thorton_colby_pickup": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_1",
+          "poor_1_1",
+          "poor_1_2",
+          "poor_1_3",
+          "poor_1_4"
+        ],
+        "suburban": [
+          "suburban_1",
+          "suburban_1_1",
+          "suburban_1_2",
+          "suburban_2"
+        ]
+      },
+      "faction_liveries": {},
+      "appearance_count": 17
+    },
+    "thorton_colby_pickup_nomad": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {
+        "Wraiths": [
+          "wraiths_01",
+          "wraiths_01_missiles",
+          "wraiths_02",
+          "wraiths_02_missiles",
+          "wraiths_03",
+          "wraiths_04",
+          "wraiths_04_missiles",
+          "wraiths_05",
+          "wraiths_05_missiles"
+        ]
+      },
+      "appearance_count": 22
+    },
+    "thorton_galena__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05",
+          "poor_06",
+          "poor_07",
+          "poor_08_gt",
+          "poor_09",
+          "poor_10",
+          "poor_11",
+          "poor_12",
+          "poor_13",
+          "poor_14"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06",
+          "suburban_07"
+        ]
+      },
+      "faction_liveries": {
+        "Maelstrom": [
+          "maelstrom_01"
+        ],
+        "VoodooBoys": [
+          "voodoo_01"
+        ]
+      },
+      "appearance_count": 35
+    },
+    "thorton_galena_nomad": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {
+        "Wraiths": [
+          "wraiths_01",
+          "wraiths_01_missiles",
+          "wraiths_02",
+          "wraiths_03",
+          "wraiths_03_missiles",
+          "wraiths_04",
+          "wraiths_04_missiles",
+          "wraiths_05"
+        ]
+      },
+      "appearance_count": 20
+    },
+    "thorton_mackinaw__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_1",
+          "poor_1_2",
+          "poor_1_3",
+          "poor_1_4",
+          "poor_1_5",
+          "poor_1_6",
+          "poor_1_7"
+        ],
+        "suburban": [
+          "suburban_1",
+          "suburban_1_2",
+          "suburban_1_3",
+          "suburban_1_4",
+          "suburban_1_5"
+        ],
+        "urban": [
+          "urban_1",
+          "urban_1_2",
+          "urban_1_3"
+        ]
+      },
+      "faction_liveries": {
+        "Valentinos": [
+          "valentinos_01"
+        ],
+        "SixthStreet": [
+          "sixth_street"
+        ]
+      },
+      "appearance_count": 21
+    },
+    "thorton_mackinaw_bmf": {
+      "class": "utility",
+      "tiers": [
+        "poor",
+        "normal"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 2
+    },
+    "thorton_mackinaw_nomad": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 6
+    },
+    "thorton_merrimac_basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {},
+      "faction_liveries": {},
+      "appearance_count": 2
+    },
+    "v_standard3_thorton_mackinaw_larimore": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05",
+          "poor_06"
+        ],
+        "suburban": [
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06",
+          "suburban_07",
+          "suburban_08"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_02",
+          "urban_03",
+          "urban_04",
+          "urban_05",
+          "urban_06"
+        ]
+      },
+      "faction_liveries": {},
+      "appearance_count": 22
+    },
+    "villefort_alvarado__basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05",
+          "suburban_06",
+          "suburban_07",
+          "suburban_08",
+          "suburban_09",
+          "suburban_10",
+          "suburban_11"
+        ],
+        "urban": [
+          "urban_01",
+          "urban_02",
+          "urban_03",
+          "urban_04",
+          "urban_05",
+          "urban_06",
+          "urban_07"
+        ]
+      },
+      "faction_liveries": {
+        "Valentinos": [
+          "valentinos_01",
+          "valentinos_02"
+        ]
+      },
+      "appearance_count": 34
+    },
+    "villefort_columbus__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_01",
+          "poor_02",
+          "poor_03",
+          "poor_04",
+          "poor_05"
+        ],
+        "suburban": [
+          "suburban_01",
+          "suburban_01_2",
+          "suburban_02",
+          "suburban_02_2",
+          "suburban_02_3",
+          "suburban_02_4",
+          "suburban_02_5"
+        ]
+      },
+      "faction_liveries": {
+        "TygerClaws": [
+          "tygerclaws_01"
+        ],
+        "Arasaka": [
+          "arasaka_01"
+        ],
+        "Aldecaldos": [
+          "aldecaldos_01"
+        ]
+      },
+      "appearance_count": 34
+    },
+    "villefort_cortes__basic": {
+      "class": "standard",
+      "tiers": [
+        "normal",
+        "poor",
+        "lawless"
+      ],
+      "liveries": {
+        "poor": [
+          "poor_1_01",
+          "poor_1_02",
+          "poor_1_03",
+          "poor_1_04",
+          "poor_1_05",
+          "poor_1_06"
+        ],
+        "suburban": [
+          "suburban_1_01",
+          "suburban_1_02",
+          "suburban_1_03",
+          "suburban_1_04",
+          "suburban_1_05",
+          "suburban_1_06",
+          "suburban_1_07",
+          "suburban_1_08"
+        ],
+        "urban": [
+          "urban_1_01",
+          "urban_1_02",
+          "urban_1_03",
+          "urban_1_04",
+          "urban_1_05"
+        ]
+      },
+      "faction_liveries": {
+        "Arasaka": [
+          "arasaka_01",
+          "q108_15c_arasaka"
+        ]
+      },
+      "appearance_count": 45
+    },
+    "yaiba_kusanagi_basic": {
+      "class": "sportbike",
+      "tiers": [
+        "normal",
+        "lawless"
+      ],
+      "liveries": {
+        "suburban": [
+          "suburban_01",
+          "suburban_02",
+          "suburban_03",
+          "suburban_04",
+          "suburban_05"
+        ]
+      },
+      "faction_liveries": {
+        "TygerClaws": [
+          "tyger_01"
+        ],
+        "Animals": [
+          "animals_01",
+          "animals_02",
+          "animals_03",
+          "burnt_animals_01",
+          "burnt_animals_02"
+        ]
+      },
+      "appearance_count": 39
+    },
+    "yaiba_semimaru_basic": {
+      "class": "sport",
+      "tiers": [
+        "rich"
+      ],
+      "liveries": {
+        "urban": [
+          "urban_01",
+          "urban_02",
+          "urban_03",
+          "urban_04",
+          "urban_05"
+        ]
+      },
+      "faction_liveries": {},
+      "appearance_count": 6
+    }
+  }
+}

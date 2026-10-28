@@ -1,0 +1,7 @@
+# Attaches our quest phase to every root quest at once.
+# The BARE `cyberpunk2077.quest` is an ArchiveXL 1.22.0+ alias covering base game,
+# ep1_standalone and the New Game+ quests. Do not write `base\quest\cyberpunk2077.quest`.
+quest:
+  phases:
+    - path: ncn\quest\ncn_holo.questphase
+      parent: cyberpunk2077.quest

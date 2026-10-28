@@ -1,0 +1,13 @@
+{# news.weather.prompt — a weather story's copy as chat messages, through SkyrimNet's prompt service
+   (docs/design/context-port.md §6.7). The text is news.system.tpl and news.weather.tpl; each sits in
+   [ raw ], so a line shaped like a marker stays words. #}
+[ system ]
+[ raw ]
+{% include "news/news.system.tpl" %}
+[ end raw ]
+[ end system ]
+[ user ]
+[ raw ]
+{% include "news/news.weather.tpl" %}
+[ end raw ]
+[ end user ]

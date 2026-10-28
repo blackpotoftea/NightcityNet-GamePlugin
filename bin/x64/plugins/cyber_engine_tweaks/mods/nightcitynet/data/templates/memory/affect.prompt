@@ -1,0 +1,13 @@
+{# affect.prompt — what a stretch did to the people in it, as chat messages, through SkyrimNet's
+   prompt service (docs/design/context-port.md §6.7). The text is affect.system.tpl and affect.user.tpl;
+   each sits in [ raw ], so a transcript line shaped like a marker stays words. #}
+[ system ]
+[ raw ]
+{% include "memory/affect.system.tpl" %}
+[ end raw ]
+[ end system ]
+[ user ]
+[ raw ]
+{% include "memory/affect.user.tpl" %}
+[ end raw ]
+[ end user ]

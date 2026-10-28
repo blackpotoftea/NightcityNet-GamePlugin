@@ -1,0 +1,38 @@
+{
+  "_comment": "WHOSE ACTIONS NOBODY MAY WITNESS. An npcId listed here still gets its own memory of what it did -- it is the BYSTANDERS who are refused. Read by native/src/identity/Unwitnessed.cpp, applied in EventDispatch where the perceivers Lua resolved would otherwise be admitted.",
+  "_why": "`visibility` in data/event_types.json is declared per TYPE, and this question is per EVENT. `pose.started` must stay public for the whole city and reach nobody when the actor is an engram only V can see. The alternative is a private twin of every type, which does not scale past the two pose types.",
+  "_scope": "Sets of ids and nothing else -- no conditions, no per-type rules. `perceivedBy` below excepts named PEOPLE, which is still a set membership; a condition would need a resolved leaf bag, and the only one in the process is per-npcId and lives only while that NPC runs a routine, so every condition written here would answer Unknown forever.",
+  "_reload": "Read in ModHost::Create, and there is deliberately NO reload native: NCN_Configure calls BuildHost, which runs Create again -- so saving config in the web panel already re-reads this file. An empty array is the off switch.",
+  "_editing": "THIS IS A REPO FILE, not a panel-authored one -- it is NOT in deploy.ps1's $authored backup list and will not be. Editing the deployed copy is fine for trying something inside one session (save config to reload it), but the next deploy overwrites it with no warning. Anything you want to keep goes in the repo copy and ships on the next deploy.",
+  "_trap": "The npcId is the durable key -- `johnny`, the cast.json / voiceTag spelling -- never a display name. And the body must be registered with IgnoreBody(body, true), the BOOLEAN form: the third-argument name form makes StandsFor resolve, which nulls the npcId in AnimLibrary.actorOf and leaves this list with nothing to match. See docs/design/johnny-presence.md 3a.1.",
+
+  "npcIds": [
+    "johnny"
+  ],
+
+  "_perceivedBy": "THE EXCEPTION, and it is a PAIR: keyed by the hidden person, valued by who may perceive them anyway. `johnny: [alt]` = Alt Cunningham sees and hears him, nobody else does. A flat list of excepted ids would instead grant Alt every engram listed after this one. Both spellings are the durable npcId (cast.json / voiceTag), never `Character.Alt`; a key that is not in `npcIds` is warned about at load, being otherwise silent. docs/design/johnny-presence.md 3a.7.",
+
+  "perceivedBy": {
+    "johnny": [
+      "alt"
+    ]
+  },
+
+  "_ambient_reversal": "RING-ONLY IS REVERSED AND BUILT (2026-08-31), so the paragraph below is history: he now keeps DURABLE rows for both halves. The want changed -- he must form a VIEW over days, processing what V has been doing while V sleeps, and a ring slot expires by displacement and cannot be distilled into anything. Two lines: he is no longer marked ring-only in EventDispatch, and an AmbientWitnesses() loop sits beside Brain's witness sweep. docs/design/johnny-presence.md 3.1-3.2. OPEN: the volume is NOT bounded for him -- SweepForgotten only deletes rows whose familiarity rung is not 'familiar', and his is 'familiar' by story fact (q101_done), permanently. Measured 2026-08-31: 4.3 KB from one short conversation, none of it ever swept.",
+
+  "_ambient": "THE OTHER DIRECTION: who perceives every public event regardless of geometry, and now KEEPS it (see the reversal above). A SEPARATE list on purpose: Johnny is in both today, but 'nobody may perceive him' and 'he perceives everyone' are independent properties. He joins by id because the IgnoreBody marker takes his body out of the scan, so geometry can never find him. Never applied to a `private` type, and never a REACTION candidate -- present for everything is not entitled to speak about it.",
+
+  "ambient": [
+    "johnny"
+  ],
+
+  "_ambientNames": "WHAT TO CALL THEM IN THEIR OWN MEMORY. `npcName` is whose memory is being distilled -- it selects the diary row and names the speaker on their own lines. Every other consolidation caller gets one from a turn; the ambient sweep has no turn of its own, so it comes from here. OPTIONAL: a missing entry falls back to the npcId, which reads badly but never as the ': line' an empty name produces.",
+
+  "ambientNames": {
+    "johnny": "Johnny Silverhand"
+  },
+
+  "_ambient_fidelity": "HOW MUCH of V's life an ambient witness takes. 'low' (default): ONE third-person summary per conversation, written when it ends -- he learns what V DID, at about one row per conversation, with no facts or affect pass. 'high': the verbatim pair every other witness gets, per turn, with the full consolidate/rollup/facts/affect treatment -- about sixteen rows per conversation. A SWITCH rather than a decision because the two differ in what he ends up KNOWING, not only in cost, and that is judged by reading what he says rather than by argument. Anything that is not exactly 'high' is low. docs/design/johnny-presence.md 3.2.",
+
+  "ambient_fidelity": "low"
+}

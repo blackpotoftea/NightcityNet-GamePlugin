@@ -1,0 +1,13 @@
+{# rollup.prompt — the rolling summary's call as chat messages, through SkyrimNet's prompt service
+   (docs/design/context-port.md §6.7). The text is rollup.system.tpl and rollup.user.tpl; each sits in
+   [ raw ], so a transcript line shaped like a marker stays words. #}
+[ system ]
+[ raw ]
+{% include "memory/rollup.system.tpl" %}
+[ end raw ]
+[ end system ]
+[ user ]
+[ raw ]
+{% include "memory/rollup.user.tpl" %}
+[ end raw ]
+[ end user ]

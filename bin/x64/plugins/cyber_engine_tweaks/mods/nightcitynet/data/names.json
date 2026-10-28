@@ -1,0 +1,79 @@
+{
+  "_source": "authored FALLBACK, and normally unused. The earlier claim here -- that gamedataEthnicNames_Record ships empty and this file is therefore the pool -- was WRONG. Those records are populated: the live load reports source=TweakDB, 52 gender x ethnicity pools, ~1,530 female and ~1,630 male given names, ~2,140 surnames. The DLL reads them (rtti ReadEthnicNamePools, docs/design/name-pools-native.md); this file only answers if TweakDB stays empty for 30 s.",
+  "_keys": "Group names are the gamedataEthnicity enum verbatim (orphans.swift:4314), the same plain names the TweakDB pools are keyed by.",
+  "_shape": "ethnicities.<Ethnicity> = { F = given names, M = given names, last = surnames }. Surnames are per-ethnicity, not per-sex, matching EthnicNames_Record.",
+  "_note": "Most picks come from the ANY union (nothing narrows a crowd body's ethnicity), so total volume matters more than per-group depth. ~13k combinations per sex.",
+
+  "ethnicities": {
+    "AmericanEnglish": {
+      "F": ["Dana", "Marla", "Trish", "Corinne", "Jolene", "Shelby", "Randi", "Delia", "Maxine", "Roxie"],
+      "M": ["Dale", "Wes", "Curtis", "Randall", "Grady", "Merle", "Duane", "Otis", "Lonnie", "Buck"],
+      "last": ["Kessler", "Marsh", "Whitlock", "Doyle", "Rourke", "Hobbs", "Vance", "Pryor", "Stroud", "Beckett", "Lundy", "Cobb"]
+    },
+    "BritishEnglish": {
+      "F": ["Nell", "Fiona", "Bridget", "Imogen", "Clara", "Wynn", "Tamsin", "Edie"],
+      "M": ["Alistair", "Reg", "Colm", "Nigel", "Bram", "Desmond", "Rhys", "Sefton"],
+      "last": ["Ashcroft", "Blackwood", "Pennington", "Faulkner", "Wren", "Hollis", "Ravenscroft", "Thorne", "Quill", "Grimsby"]
+    },
+    "AfricanAmerican": {
+      "F": ["Latoya", "Imani", "Danielle", "Renetta", "Keisha", "Aaliyah", "Monique", "Jazmine"],
+      "M": ["Deshawn", "Marcus", "Tyrell", "Jamal", "Cordell", "Malik", "Rashad", "Terrence"],
+      "last": ["Boone", "Freeman", "Gaines", "Mayfield", "Pettiford", "Rucker", "Wade", "Sheppard", "Toussaint", "Bledsoe"]
+    },
+    "African": {
+      "F": ["Ayana", "Nkechi", "Zola", "Thandi", "Folasade", "Amara", "Chiamaka", "Nadia"],
+      "M": ["Kwame", "Oluwa", "Sipho", "Tendai", "Chike", "Babatunde", "Musa", "Kofi"],
+      "last": ["Adeyemi", "Okonkwo", "Mensah", "Dlamini", "Nwosu", "Achebe", "Kamau", "Sankara", "Diallo", "Mabuza"]
+    },
+    "Mexican": {
+      "F": ["Lupita", "Araceli", "Xiomara", "Rosalba", "Consuelo", "Itzel", "Marisol", "Yolanda"],
+      "M": ["Emiliano", "Chuy", "Rogelio", "Nacho", "Ramiro", "Efrain", "Cuauhtemoc", "Beto"],
+      "last": ["Zavala", "Quintero", "Berrios", "Guzman", "Salcido", "Nuno", "Villalobos", "Barajas", "Escamilla", "Tejeda", "Cardenas", "Olmos"]
+    },
+    "Brasilian": {
+      "F": ["Solange", "Vitoria", "Ines", "Bruna", "Iracema", "Neide", "Tatiana", "Jandira"],
+      "M": ["Wellington", "Thiago", "Nilton", "Cicero", "Alceu", "Deivid", "Josimar", "Rubem"],
+      "last": ["Vasconcelos", "Feitosa", "Marinho", "Nascimento", "Bicalho", "Queiroz", "Sardinha", "Furtado", "Bittencourt", "Pacheco"]
+    },
+    "Caribbean": {
+      "F": ["Marielle", "Yanique", "Simone", "Anacaona", "Shanelle", "Josette", "Dulce", "Kemba"],
+      "M": ["Dujon", "Anselme", "Ricardo", "Winston", "Fabrice", "Omari", "Ezra", "Clive"],
+      "last": ["Beauvais", "Charlemagne", "Grandison", "Toussaint", "Bonhomme", "Meloncon", "Saint-Juste", "Whyte", "Alleyne", "Padmore"]
+    },
+    "Japanese": {
+      "F": ["Rika", "Hitomi", "Ayaka", "Nozomi", "Chiyo", "Sanae", "Kaori", "Mizuki"],
+      "M": ["Katsuo", "Hideki", "Toru", "Renji", "Shinobu", "Masato", "Junichi", "Goro"],
+      "last": ["Kurihara", "Aizawa", "Hoshino", "Ogawa", "Sakaguchi", "Fujimoto", "Kanemoto", "Nishimura", "Tachibana", "Onodera", "Kirisawa", "Mochizuki"]
+    },
+    "Chinese": {
+      "F": ["Lianhua", "Xiuying", "Meiling", "Qiaolian", "Yanmei", "Zhihui", "Ruolan", "Jinyu"],
+      "M": ["Weiming", "Jianguo", "Zhenhua", "Kaiwen", "Bolin", "Shengli", "Junjie", "Haoran"],
+      "last": ["Zhao", "Xie", "Tang", "Kwok", "Mah", "Situ", "Ouyang", "Fong", "Jiang", "Ng", "Lok", "Hsu"]
+    },
+    "Russian": {
+      "F": ["Yelena", "Vasilisa", "Zoya", "Lyudmila", "Ksenia", "Marfa", "Alyona", "Nadya"],
+      "M": ["Arkady", "Yefim", "Ruslan", "Grisha", "Vsevolod", "Timur", "Zakhar", "Lev"],
+      "last": ["Volkov", "Zhirov", "Baranov", "Tsvetkov", "Yermakov", "Golubev", "Shishkin", "Rybak", "Ostrovsky", "Kaminski", "Prokofiev", "Zima"]
+    },
+    "Arabic": {
+      "F": ["Yasmin", "Nawal", "Rukiya", "Samira", "Dalal", "Hafsa", "Nour", "Zaynab"],
+      "M": ["Tariq", "Bassam", "Idris", "Faisal", "Mounir", "Zaid", "Anwar", "Rafiq"],
+      "last": ["Haddad", "Nasser", "Mansour", "Zubair", "El-Amin", "Qasim", "Sabbagh", "Farouk", "Bakri", "Halabi"]
+    },
+    "Indian": {
+      "F": ["Anjali", "Devika", "Pooja", "Sunitha", "Kavita", "Meenakshi", "Ishani", "Radha"],
+      "M": ["Rohit", "Vikram", "Arjun", "Deepak", "Sanjay", "Nikhil", "Bhaskar", "Kabir"],
+      "last": ["Chatterjee", "Iyer", "Bhatt", "Rathore", "Nair", "Deshpande", "Kulkarni", "Sengupta", "Ranganathan", "Grewal"]
+    },
+    "NativeAmerican": {
+      "F": ["Winona", "Aiyana", "Dahlia", "Shawnee", "Talulah", "Kaya", "Onawa", "Nita"],
+      "M": ["Nakai", "Tahoma", "Elan", "Chayton", "Nashoba", "Yuma", "Kanoa", "Dyami"],
+      "last": ["Greyeyes", "Bearclaw", "Tallchief", "Yazzie", "Whitehorse", "Redcloud", "Bitsui", "Sandoval", "Manytrees", "Runningwater"]
+    },
+    "Default": {
+      "F": ["Nix", "Sable", "Wren", "Juno", "Kestrel", "Vega"],
+      "M": ["Deck", "Sol", "Rook", "Cinder", "Ash", "Rider"],
+      "last": ["Nightingale", "Glass", "Sparrow", "Static", "Wire", "Halcyon", "Nine", "Ember"]
+    }
+  }
+}

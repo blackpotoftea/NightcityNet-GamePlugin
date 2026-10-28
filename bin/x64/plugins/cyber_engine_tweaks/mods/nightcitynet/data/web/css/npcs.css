@@ -1,0 +1,385 @@
+/* npcs: cast list + character sheet. */
+/* ---------------- npcs ---------------- */
+
+
+#view-npcs { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 12px; overflow: hidden; }
+#view-npcs[hidden] { display: none; }
+
+.npc-list input[type=search] {
+  margin: 8px 10px; font: 12px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px;
+}
+.npc-row { display: flex; align-items: baseline; gap: 8px; padding: 7px 14px;
+           border-bottom: 1px solid var(--line2); cursor: pointer; }
+.npc-row:hover { background: rgba(255,255,255,.03); }
+.npc-row.on { background: rgba(92,216,226,.1); box-shadow: inset 2px 0 0 var(--accent); }
+/* Has a record, has no authored persona: equipment only. Dimmed so the sheeted cast still reads as
+   the foreground, not so these look broken -- there is nothing wrong with them. */
+.npc-row.no-sheet .nm { color: var(--dim); }
+.npc-sep { padding: 10px 14px 4px; color: var(--dimmer); font-size: 10px; text-transform: uppercase;
+           letter-spacing: .08em; border-top: 1px solid var(--line); margin-top: 4px; }
+.npc-row .nm { font-size: 12px; color: var(--text); flex: 1; min-width: 0;
+               overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The voice mark. Colour carries WHICH list, and it matches the Voices tab's badges so the two
+   pages read as one system: accent = cast, purple = pool, amber = pinned in the sheet.
+   `none` is deliberately present and deliberately faint -- a missing badge reads as "unknown", and
+   "this one has no voice" is the most useful thing this column says. */
+.npc-row .vo { font-size: 11px; line-height: 1; flex: none; cursor: help; }
+.npc-row .vo.static  { color: var(--accent); }
+.npc-row .vo.dynamic { color: var(--purple); }
+.npc-row .vo.pinned  { color: var(--amber); }
+.npc-row .vo.none    { color: var(--dimmer); opacity: .5; }
+/* NOT ASKED, which is not the same as `none` and must not look like it. */
+.npc-row .vo.unread  { color: var(--dimmer); opacity: .35; }
+.npc-row.fallback .nm { color: var(--dimmer); font-style: italic; }
+/* The favorite. Faint until hovered so 5,900 empty stars do not become the loudest thing on the
+   page, and full amber once set -- a filed row should be findable by colour alone while scrolling. */
+.npc-row .fav { font-size: 12px; line-height: 1; flex: none; cursor: pointer;
+                color: var(--dimmer); opacity: .35; }
+.npc-row:hover .fav { opacity: .8; }
+.npc-row .fav.on, .npc-row:hover .fav.on { color: var(--amber); opacity: 1; }
+/* Why a section below is empty. Dim, one line, above the headings it explains. */
+.npc-note { padding: 8px 14px; font-size: 11px; color: var(--amber); opacity: .8; }
+/* The lint note is not advisory like the kept one: it names people who are ABSENT from the list
+   below because their sheet will not parse. Full opacity, and the red the panel reserves for a
+   fault rather than the amber it uses for a caveat. */
+.npc-note.bad { color: var(--red); opacity: 1; background: rgba(226, 100, 92, .10); }
+.npc-note-line { font-family: var(--mono); font-size: 10px; margin-top: 4px; word-break: break-word; }
+/* A row whose sheet loads but has lost a key. A glyph as well as a colour -- hue alone is the one
+   difference a reader can be unable to see. */
+.npc-row.lint-warn .nm { color: var(--amber); }
+.npc-row.lint-warn .nm::after { content: ' ⚠'; }
+
+.npc-detail { overflow: hidden; }
+/* The detail pane's own tabs. The card-head above stays the character's identity; these switch what
+   is being said ABOUT them, so they sit under it rather than beside the app's top-level tabs. */
+.npc-tabs { display: flex; gap: 2px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+/* display:flex beats the UA's [hidden]{display:none}, so the strip showed before a character was
+   picked. Every rule that sets display on a hideable element needs this line. */
+.npc-tabs[hidden] { display: none; }
+.npc-tab { background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer;
+           font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--dimmer);
+           padding: 8px 12px; }
+.npc-tab:hover { color: var(--dim); }
+
+/* --- editing the sheet ---------------------------------------------------------------------- */
+
+/* The character's own header line: gloss on the left, EDIT hard right. `align-items: baseline` so
+   the button sits on the gloss's line rather than floating above it. */
+.gloss-row { display: flex; align-items: baseline; gap: 12px; }
+.gloss-row .gloss { flex: 1; min-width: 0; }
+
+/* --accent, the same blue the selected tab uses -- the panel's one "this is the live thing"
+   colour, so an action wearing it needs no learning. Text and border take it; the fill is the
+   faintest wash of the same hue rather than a second colour. */
+.npc-edit {
+  flex: none; align-self: baseline;
+  background: rgba(92, 216, 226, .10);
+  border: 1px solid var(--accent); border-radius: 3px;
+  color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; padding: 5px 18px; cursor: pointer;
+}
+.npc-edit:hover { background: var(--accent); color: var(--bg); }
+.npc-edit[hidden] { display: none; }
+.npc-edit:disabled { opacity: .5; cursor: default; }
+/* What the last summon or unsummon answered. Clipped, with the whole of it in the tooltip: a refusal
+   names its cause, and the header is one line. */
+.npc-verb-said { font-family: var(--mono); font-size: 11px; color: var(--dim);
+                 max-width: 28em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.npc-verb-said.bad { color: var(--red); }
+
+/* MIND DUMP: the DLL's text as written, so its column alignment survives. */
+.mind-bar  { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.mind-said { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.mind-bad  { color: var(--red); }
+.mind-text { font-family: var(--mono); font-size: 11.5px; line-height: 1.45; color: var(--text);
+             white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+
+/* THE EDITABLE BLOCK, in place and WITHOUT A BORDER. A box drawn round three paragraphs turned the
+   pane into a form, which is the thing this stopped doing -- the prose keeps its own shape and a
+   wash of the accent says it is live. Nothing moves when editing starts. */
+.txt.editing {
+  background: rgba(92, 216, 226, .06);
+  border: 0; border-radius: 3px;
+  padding: 6px 8px; margin: 0 -8px;   /* negative margin: the text stays on the same left edge */
+  outline: none;
+  white-space: pre-wrap;              /* newlines a person types must survive being read back */
+  cursor: text;
+}
+.txt.editing:focus { background: rgba(92, 216, 226, .12); }
+
+.npc-edit-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 9px 12px; margin-bottom: 12px;
+  background: rgba(92, 216, 226, .07);
+  border: 1px solid var(--accent); border-radius: 4px;
+  position: sticky; top: 0; z-index: 2;   /* these sheets run long; the bar must not scroll away */
+}
+.npc-btn-save, .npc-btn-cancel {
+  border-radius: 3px; font-family: var(--mono); font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; padding: 5px 20px; cursor: pointer;
+}
+/* SAVE is filled accent -- the one primary action on screen. CANCEL stays an outline so the two
+   never compete for the eye, and only turns red on hover, where it is about to discard. */
+.npc-btn-save   { background: var(--accent); border: 1px solid var(--accent); color: var(--bg); }
+.npc-btn-save:hover:not(:disabled)   { filter: brightness(1.12); }
+.npc-btn-cancel { background: none; border: 1px solid var(--line); color: var(--dim); }
+.npc-btn-cancel:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+.npc-edit-bar button:disabled { opacity: .5; cursor: default; }
+
+.npc-edit-where  { font-family: var(--mono); font-size: 10px; color: var(--dimmer); margin-left: auto; }
+.npc-edit-status { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.npc-edit-status.bad { color: var(--red); }
+/* BACKGROUND RESET IS LOAD-BEARING. status.css:50 styles `button.on` globally with a filled accent
+   background, and every stylesheet here is global -- so the selected tab rendered as a solid cyan
+   block with cyan text on it, i.e. no readable label at all. */
+.npc-tab.on { color: var(--accent); background: none; border-bottom-color: var(--accent); }
+
+/* One person, more than one self: which phase's sheet is drawn (npcPhases.js). Styled as the tabs are, and with the
+   same `background: none` on .on for the same reason. */
+.npc-phases { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+.npc-phases-h { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--dimmer); margin-right: 6px; }
+.npc-phase { background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer;
+             font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--dimmer); padding: 4px 8px; }
+.npc-phase:hover { color: var(--dim); }
+.npc-phase.on { color: var(--accent); background: none; border-bottom-color: var(--accent); }
+
+.npc-body { overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+/* Same trap as .npc-tabs[hidden] above, and it is the reason the panes did not switch: setPane sets
+   .hidden on these, and display:flex wins over the UA's [hidden]{display:none}. Both panes rendered
+   at once, with the tab strip correctly highlighting a tab whose content was underneath the other. */
+.npc-body[hidden] { display: none; }
+.npc-body .txt.dim { color: var(--dimmer); font-size: 11.5px; }
+/* One row per candidate clip: name, scene, size, play. The name is the only part that can be long,
+   so it takes the slack and the rest stays put down the column. */
+/* Capped, because the pane is as wide as the window: without it the scene and size ended up hundreds
+   of pixels from the filename they describe, which is a table you have to track across with a
+   finger. */
+.npc-body .vo-lines { display: flex; flex-direction: column; gap: 4px; max-width: 720px; }
+.npc-body .vo-line { display: flex; align-items: center; gap: 10px; font-family: var(--mono);
+                     font-size: 11px; color: var(--dim); border: 1px solid var(--line);
+                     border-radius: 3px; padding: 4px 8px; }
+.npc-body .vo-line .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.npc-body .vo-line .sc { color: var(--accent); }
+.npc-body .vo-line .by { color: var(--dimmer); }
+.npc-body .vo-line input[type=checkbox] { accent-color: var(--accent); cursor: pointer; margin: 0; }
+/* Already cloned from. PURPLE, and unused elsewhere in this list, so the eye separates "what the
+   voice was actually built from" (authored) from "what the recipe suggests" (cyan) without reading.
+   Both are on screen at once and that is the point -- the suggestions sit beside it, unticked. */
+.npc-body .vo-line.authored { border-color: var(--purple);
+                              box-shadow: inset 2px 0 0 var(--purple);
+                              background: rgba(177,138,232,.07); }
+.npc-body .vo-line.authored .nm { color: var(--purple); }
+.npc-body .vo-line.authored .sc { color: var(--purple); }
+.npc-body .vo-line.authored input[type=checkbox] { accent-color: var(--purple); }
+/* The pane's one status line. Empty by default and it takes no space until something is said. */
+.npc-body .vo-note { font-size: 11.5px; color: var(--dim); min-height: 0; }
+.npc-body .vo-note:empty { display: none; }
+.npc-body .vo-note.bad { color: var(--amber); }
+/* The do-it-yourself fallback under a failed fetch. Monospace and selectable on purpose: somebody is
+   about to copy the path into a file explorer and the URL into a browser. */
+.npc-body .vo-manual { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.npc-body .vo-manual b { color: var(--dimmer); font-weight: 400; font-size: 10px;
+                         font-family: var(--mono); letter-spacing: .06em; }
+.npc-body .vo-manual code { font-family: var(--mono); font-size: 11px; color: var(--accent);
+                            user-select: all; overflow-wrap: anywhere; }
+/* Shown from the first frame while the pane fetches. A blank pane and a broken one look identical,
+   and the first open of a session waits on a 65,974-line catalog build.
+   PULSES, not animated `content`: Blink does not animate the content property at all, so the dots
+   version was a static '·' in the only browser this panel is used in. */
+.npc-body .vo-loading { font-size: 11.5px; color: var(--dimmer); font-style: italic;
+                        animation: vo-pulse 1.2s ease-in-out infinite; }
+@keyframes vo-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+/* A decode is a process spawn on the other end, so the wait needs to read as work rather than a dead
+   click. The BUTTON must not be what spins -- rotating the element rotates its border, background and
+   padding -- and the label must not be replaced, or "▶ hear this voice" collapses to one glyph and
+   reflows the row on every press. A pseudo-element spins beside the label instead, and the label
+   stays put so nothing moves. */
+.vbtn.busy { color: var(--accent); position: relative; padding-right: 20px; }
+.vbtn.busy::after {
+  content: '◜'; position: absolute; right: 7px; top: 50%; margin-top: -.55em;
+  display: inline-block; animation: vo-spin .8s linear infinite;
+}
+@keyframes vo-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+/* Over the service's trim: the audio past it is discarded, so say so before the clone is spent. */
+.npc-body .meta .over, .npc-body .meta .over b { color: var(--amber); }
+/* Under its floor. Dimmer than .over on purpose -- the clone tops up and succeeds, so this is a note. */
+.npc-body .meta .warn, .npc-body .meta .warn b { color: var(--accent); }
+.npc-body .gloss { font-size: 13px; color: var(--accent); line-height: 1.5; }
+.npc-body .meta { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--mono);
+                  font-size: 10px; color: var(--dimmer); }
+.npc-body .meta b { color: var(--dim); font-weight: 400; }
+.npc-body h3 { margin: 0 0 4px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+               color: var(--dimmer); }
+.npc-body .txt { font-size: 12.5px; line-height: 1.65; color: #c4cad6; white-space: pre-wrap;
+                 overflow-wrap: anywhere; }
+.npc-body .note { border-left: 2px solid var(--amber); padding-left: 10px; }
+.npc-body .note .txt { color: var(--amber); font-size: 12px; }
+.npc-body .src { border-left: 2px solid var(--line); padding-left: 10px; }
+.npc-body .src .txt { color: var(--dimmer); font-size: 11px; }
+.npc-body .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.npc-body .chip { font-family: var(--mono); font-size: 10px; color: var(--dim);
+                  border: 1px solid var(--line); border-radius: 3px; padding: 2px 7px; }
+.npc-body code { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.npc-body pre { margin: 0; font-family: var(--mono); font-size: 11px; color: var(--dim);
+                background: #0b0d12; border: 1px solid var(--line); border-radius: 4px;
+                padding: 8px 10px; overflow: auto; max-height: 240px; }
+.npc-body .chip.on { color: var(--accent); border-color: var(--accent); }
+
+/* EQUIPMENT pane -- three sources per row, and the point is where they disagree.
+   THE TWO KINDS OF BLANK GET DIFFERENT COLOURS ON PURPOSE. `—` (absent) is dim and quiet: the
+   source answered, and the answer is no. `?` (unknown) is amber: we could not ask, which is a
+   different claim and must never be mistaken for the first. Making them one grey is exactly the
+   collapse that once told the model a dressed woman was naked. */
+.eq-sources { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.eq-src { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line);
+          border-radius: 3px; padding: 2px 7px; cursor: help; }
+.eq-src.on  { color: var(--accent); border-color: rgba(92,216,226,.35); }
+.eq-src.off { color: var(--dimmer); }
+
+.eq-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.eq-pick > b { color: var(--dimmer); font-weight: 400; font-size: 10px;
+               text-transform: uppercase; letter-spacing: .06em; }
+.eq-look-pick { font-family: var(--mono); font-size: 11.5px; color: var(--text);
+                background: #0b0d12; border: 1px solid var(--line); border-radius: 3px;
+                padding: 4px 8px; min-width: 280px; }
+.eq-look-pick:focus { outline: none; border-color: var(--accent); }
+
+.eq-look { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 11.5px; }
+.eq-lookcell { display: inline-flex; gap: 6px; align-items: baseline; }
+.eq-lookcell b { color: var(--dimmer); font-weight: 400; font-size: 10px;
+                 text-transform: uppercase; letter-spacing: .06em; }
+
+.eq-verdict { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+              font-size: 12px; color: var(--dim); margin-top: 4px; }
+.eq-verdict.bad .rd { color: var(--amber); }
+.eq-verdict .fx { color: var(--accent); font-size: 11.5px; }
+.eq-verdict .bs { color: var(--dimmer); font-family: var(--mono); font-size: 10px; cursor: help; }
+
+.eq-table { display: flex; flex-direction: column; border: 1px solid var(--line);
+            border-radius: 4px; overflow: hidden; }
+.eq-row { display: grid; grid-template-columns: minmax(0,2.4fr) 62px 68px 62px minmax(0,2fr);
+          gap: 8px; align-items: baseline; padding: 5px 10px;
+          border-top: 1px solid var(--line2); font-size: 11.5px; }
+.eq-row:first-child { border-top: 0; }
+.eq-row.head { color: var(--dimmer); font-size: 10px; text-transform: uppercase;
+               letter-spacing: .06em; background: rgba(255,255,255,.02); }
+/* The carried table has TWO sources, not three -- nothing files a weapon. Its own column count, so
+   the missing one is missing rather than drawn as an empty third cell that would read as a source
+   with nothing to say. */
+.eq-row.pair { grid-template-columns: minmax(0,2.4fr) 68px 62px minmax(0,2fr); }
+/* A group heading -- cyberware, torso, legs. Spans the cell columns rather than sitting in the
+   component column, because it is a divider and not a row of data. */
+.eq-row.group { grid-template-columns: minmax(0,1fr) auto; color: var(--accent);
+                font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+                background: rgba(92,216,226,.05); border-top: 1px solid var(--line); }
+.eq-row.group .eq-name { color: var(--accent); font-family: var(--sans); }
+.eq-row.group .eq-read { color: var(--dimmer); font-size: 10px; }
+/* A faulted row is marked on the LEFT EDGE, not by colouring the whole line: the cells have to keep
+   saying which source said what, and a wash over them hides that. */
+.eq-row.bad { box-shadow: inset 2px 0 0 var(--amber); }
+.eq-name { font-family: var(--mono); font-size: 11px; color: var(--text);
+           overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eq-read { color: var(--dim); overflow-wrap: anywhere; }
+.eq-row.bad .eq-read { color: var(--amber); }
+.eq-cell { font-family: var(--mono); font-size: 10.5px; }
+.eq-cell.has     { color: var(--accent); }
+.eq-cell.hidden  { color: var(--purple); }
+.eq-cell.absent  { color: var(--dimmer); cursor: help; }
+.eq-cell.unknown { color: var(--amber); cursor: help; }
+
+/* PROGRESS pane: one line per horizon and one per filed fight. Monospace because the numbers are
+   read against each other down the column, not each on its own. */
+.prog-line { font-family: var(--mono); font-size: 11px; color: var(--text);
+             padding: 3px 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.prog-line b { color: var(--accent); font-weight: 400; }
+.prog-line.dim { color: var(--dimmer); }
+.prog-level { font-family: var(--mono); font-size: 12px; color: var(--dim);
+              padding: 8px 14px 4px; }
+.prog-level b { color: var(--accent); font-weight: 400; font-size: 13px; }
+/* The bar is the only non-text thing in the pane, so it stays thin and unlabelled -- the numbers
+   above it are the answer; this is the shape of them. */
+.prog-bar { height: 4px; margin: 0 14px 8px; background: var(--line); border-radius: 2px;
+            overflow: hidden; }
+.prog-bar-fill { height: 100%; background: var(--accent); }
+
+/* MEMORIES pane. An old key's rows stay readable but dim: they exist, recall never reads them. */
+.npc-body .mem-head { display: flex; align-items: center; gap: 12px; font-family: var(--mono);
+                      font-size: 11px; color: var(--dim); }
+.npc-body .mem-head .mem-new-btn { margin-left: auto; }
+.npc-body .chip.live { color: var(--accent); border-color: var(--accent); }
+.npc-body .chip.old { color: var(--amber); border-style: dashed; }
+.gr-table.npc-mem-table td:nth-child(-n+6),
+.gr-table.npc-hist-table td:nth-child(-n+3) { font-family: var(--mono); font-size: 10px;
+                                              white-space: nowrap; color: var(--dim); }
+.gr-table.npc-hist-table td:last-child { font-size: 12px; white-space: normal; color: var(--text); }
+
+/* What gets deleted, and what the prompt carries from before. */
+.npc-body .mem-forget { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+                        font-size: 11px; color: var(--dim); }
+.npc-body .mem-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--red); }
+.npc-body .mem-delete { margin-left: auto; color: var(--red); }
+.npc-body .mem-hist-key { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.npc-body .mem-summary { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--dim); }
+.npc-body .mem-summary-text { font-size: 12px; color: var(--text); white-space: pre-wrap;
+                              border-left: 2px solid var(--line); padding-left: 8px; }
+.gr-table.npc-mem-table td:last-child { font-family: inherit; font-size: 12px; white-space: normal;
+                                        color: var(--text); }
+.gr-table.npc-mem-table tr.gr-implied td:last-child { color: var(--dimmer); }
+.npc-body .mem-key { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--amber);
+                     margin-top: 2px; }
+.npc-body .mem-pager { display: flex; align-items: center; gap: 10px; font-family: var(--mono);
+                       font-size: 10px; color: var(--dimmer); }
+.npc-body .mem-recall-bar { display: flex; gap: 8px; }
+.npc-body .mem-recall-bar input { flex: 1; min-width: 0; }
+.npc-body .mem-recall-key { font-family: var(--mono); font-size: 11px; }
+
+/* One memory, opened under its row. */
+.gr-table.npc-mem-table tr.mem-row { cursor: pointer; }
+.gr-table.npc-mem-table tr.mem-row:hover td { background: rgba(255,255,255,.03); }
+.gr-table.npc-mem-table tr.mem-edit-row td { white-space: normal; font-family: inherit; }
+.npc-body .mem-edit { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+                      border: 1px solid var(--line); border-left: 2px solid var(--accent);
+                      border-radius: 3px; margin: 4px 0 8px; }
+.npc-body .mem-edit-facts { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.npc-body .mem-edit-field { display: grid; grid-template-columns: 170px 1fr; gap: 10px;
+                            align-items: start; font-size: 11px; color: var(--dim); }
+.npc-body .mem-edit-field input, .npc-body .mem-edit-field select,
+.npc-body .mem-edit-text { width: 100%; box-sizing: border-box; font-family: inherit; }
+.npc-body .mem-edit-text { min-height: 64px; resize: vertical; font-size: 12px; }
+.npc-body .mem-chip-x { margin-left: 5px; background: none; border: 0; color: var(--dimmer);
+                        cursor: pointer; padding: 0; }
+.npc-body .mem-chip-x:hover { color: var(--red); }
+.npc-body .mem-add { display: flex; gap: 8px; margin-left: 180px; }
+.npc-body .mem-add input { flex: 1; min-width: 0; }
+.npc-body .mem-edit-buttons { display: flex; gap: 8px; align-items: center; }
+.npc-body .mem-flash { color: var(--accent); }
+.npc-body .mem-edit.mem-edit-new { border-left-color: var(--purple); }
+@media (max-width: 640px) {
+  .npc-body .mem-edit-field { grid-template-columns: 1fr; gap: 4px; }
+  .npc-body .mem-add { margin-left: 0; }
+}
+
+/* NEW PROFILE / CORRECT (views/npc-new-profile.js): one dialog over the tab. */
+.npc-list .card-head #npc-new-profile { margin-left: 10px; padding: 2px 10px; font-size: 11px; }
+.npp-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 50;
+               display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px; }
+.npp-card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; width: min(760px, 100%);
+            max-height: 88vh; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.npp-head { display: flex; justify-content: space-between; align-items: center;
+            font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--dim); }
+.npp-list { display: flex; flex-direction: column; gap: 4px; max-height: 30vh; overflow: auto; }
+.npp-list[hidden] { display: none; }
+.npp-row { text-align: left; background: none; border: 1px solid var(--line); border-radius: 3px;
+           color: var(--text); font-family: var(--mono); font-size: 12px; padding: 6px 10px; cursor: pointer; }
+.npp-row:hover { border-color: var(--accent); }
+.npp-row.on { border-color: var(--accent); background: rgba(92, 216, 226, .10); }
+.npp-text { min-height: 6em; resize: vertical; background: var(--panel); color: var(--text);
+            border: 1px solid var(--line); border-radius: 3px; padding: 8px; font-family: var(--sans); font-size: 13px; }
+.npp-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.npp-status { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.npp-status.bad { color: var(--red); }
+.npp-field h3 { margin: 8px 0 4px; }
+.npp-before, .npp-after { white-space: pre-wrap; font-size: 13px; padding: 6px 8px; border-left: 3px solid; }
+.npp-before { border-color: var(--red); color: var(--dim); }
+.npp-after { border-color: var(--good); }

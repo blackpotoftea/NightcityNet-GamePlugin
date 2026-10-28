@@ -1,0 +1,106 @@
+{
+  "$doc": "docs/design/gunpoint.md. The test routine for the gunpoint block -- one step, one rule list.",
+  "$what": "Somebody walks up to V, puts a weapon on them, and the rules decide what ends it. It exists to exercise the block from the routine side; nothing fires it but the debug button.",
+  "$off": "Gunpoint.SetEnabled(false) is the default, so firing this without the Dev-panel toggle refuses with `gunpoint is switched off`. That is the off switch, not a bug.",
+  "id": "shakedown",
+  "$fired_by": "NO `gm`. GameMaster phase 1 is speak-only -- the acts table is {Speak, Continue} and no candidate's can[] carries an act (game-master.md:7) -- so listing it would be a lie the panel then has to explain.",
+  "fired_by": [
+    "debug"
+  ],
+  "$when": "Close enough to be a confrontation and not a sniping, in a world where they are actually loaded. NOT gated on time of day: the point is to fire it from a button and watch, and `it is the wrong hour` is never the answer that button wants.",
+  "when": {
+    "all": [
+      {
+        "presence": "live"
+      },
+      {
+        "near": "player",
+        "within_m": 25
+      },
+      {
+        "not": {
+          "in_combat": true,
+          "of": "npc"
+        }
+      },
+      {
+        "not": {
+          "scene_active": true
+        }
+      }
+    ]
+  },
+  "$exit": "NO `in_combat` ROW. Every other routine wants one and this one must not have it: the aim command flips the attitude, so the NPC IS in combat for the whole standoff -- that is the state, not the end of it. Measured 2026-09-01: with that row the unit ended in the same tick it started, which released the standoff and handed the trigger back one tick after taking it away.",
+  "$exit_chain": "There is no `then` here on purpose. Chaining off `exit` would restart the shakedown BECAUSE the firefight ended (npc-routines.md:399).",
+  "exit": {
+    "any": [
+      {
+        "scene_active": true
+      },
+      {
+        "not": {
+          "near": "player",
+          "within_m": 60
+        }
+      }
+    ]
+  },
+  "$on_fail": "abort, NOT the engine default `skip`. A gunpoint step that refuses -- no archetype, crowd body, the gate said no -- would otherwise be skipped and the NEXT step would run, which is somebody walking up to V and then wandering off. Every routine using this verb wants abort.",
+  "on_fail": "abort",
+  "steps": [
+    {
+      "id": "hold_up",
+      "intent": "gunpoint",
+      "$hold": "THE BACKSTOP, not the length. Unlike every workspot step, this one reports its own completion -- the native standoff reports the step when it ends. `hold` is what saves a template whose rules all have typos.",
+      "hold": 45,
+      "args": {
+        "$at": "V IS THE ONLY TARGET A TEMPLATE MAY NAME. `#player` is special-cased by GetGameObjectFromEntityReference (questSystem.swift:12); anything else needs a selector the routine grammar does not have (npc-sandbox.md \u00a76.6 finding 5).",
+        "at": "V",
+        "$rung": "down | aimed -- the posture the pose starts in. STARTS AIMED: `down` is aim_low, authored barrel-at-the-ground, and a shakedown that opens by pointing at the pavement is not one. The down -> aimed chain still works and is exercised by changing this to `down`.",
+        "rung": "aimed",
+        "reason": "shaking V down",
+        "$approach": "A STEP BEFORE THE STANCE, not a mode of it. An AICommand sent while another runs REPLACES it (Commands.lua:910), so a MoveTo during an aim drops the weapon -- they walk in first, and the standoff's anchor is taken when the gun comes up, not when the walk starts.",
+        "approach": {
+          "to_m": 4
+        },
+        "$rules": "ORDERED, first match wins. No `advance` row: the pose starts AIMED, so there is nowhere to raise to. Set rung to `down` and add one back to exercise the chain.",
+        "rules": [
+          {
+            "$": "V DREW ON THEM. vanilla's own definition of being threatened -- UpperBody==6 with a ranged weapon, or melee 7/9, or left-hand cyberware 5 (reactionComponent.swift:3908).",
+            "when": {
+              "target_aiming": true
+            },
+            "then": "escalate",
+            "why": "V aimed back"
+          },
+          {
+            "$": "V RAN. gap_delta_m is signed and measured from where the gap was when the weapon came up -- positive is backing off. NOT target_moved_m: V circling at a constant distance moves a long way and is not fleeing.",
+            "when": {
+              "gap_delta_m": {
+                "op": "gte",
+                "value": 8
+              }
+            },
+            "then": "escalate",
+            "why": "V ran"
+          },
+          {
+            "$": "PAID. The block does not know what money is; a caller latches the flag and this reads it. Gunpoint.Latch(npcId, 'paid', true).",
+            "when": {
+              "flag:paid": true
+            },
+            "then": "release",
+            "why": "V paid"
+          },
+          {
+            "$": "TALKING BUYS TIME -- and it is the only reason `Threat -> Dialogue` is a Push in the gate. Without this row the next rule fires mid-sentence.",
+            "when": {
+              "flag:talking": true
+            },
+            "then": "hold"
+          }
+        ]
+      }
+    }
+  ]
+}

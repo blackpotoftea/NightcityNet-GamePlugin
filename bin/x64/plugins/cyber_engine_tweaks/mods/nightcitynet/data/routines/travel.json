@@ -1,0 +1,63 @@
+{
+  "$doc": "docs/design/npc-routines.md, \"`travel` as a routine\". ONE routine for going somewhere, not one per direction.",
+  "$why_one": "\"To V\" and \"from V\" are the same verb with different destinations -- `to: V` is an arrival, `to: home` is a departure -- so a direction flag would be a second way to say what the goal already says. The executor branches only on whether V IS the destination, because that case alone has a last-few-metres approach and a double-spawn guard behind it.",
+  "id": "travel",
+  "fired_by": [
+    "gm",
+    "debug"
+  ],
+  "$when": "Somebody who is not already taken out of our hands. Deliberately NOT `presence: live`, unlike `leave`: the whole point of this routine is that it works for a dot as readily as for a body, and requiring a live one would refuse exactly the case the virtual half exists for.",
+  "when": {
+    "all": [
+      {
+        "not": {
+          "in_combat": true,
+          "of": "npc"
+        }
+      },
+      {
+        "not": {
+          "scene_active": true
+        }
+      }
+    ]
+  },
+  "$exit": "The world taking them ends it, same two guards as `leave`. Arriving does NOT exit -- the journey is watched by the locator, and the cursor ending is not what stops a trip.",
+  "exit": {
+    "any": [
+      {
+        "in_combat": true,
+        "of": "npc"
+      },
+      {
+        "scene_active": true
+      }
+    ]
+  },
+  "$needs_goal": "A JOURNEY WITH NO DESTINATION IS NOT A SHORTER JOURNEY. `set_off` refuses without one anyway, so firing this goal-less only ever shed the body first -- an invisible dot two paces from V with no trip to be on.",
+  "needs_goal": true,
+  "on_fail": "skip",
+  "steps": [
+    {
+      "id": "shed_body",
+      "$why": "GO VIRTUAL FIRST, and this is the step that makes `travel` work on somebody standing in front of you. A virtual journey for a body is a split brain -- the dot walks to the diner while the person stays put -- so npc/Travel refuses one, and without this step every embodied firing was simply refused.\n\nOPTIONAL AND UNCONDITIONAL: npc/Embodiment is idempotent, so a dot that is already virtual passes straight through having had nothing done to it, and a body the WORLD owns refuses -- which skips to set_off, where Travel names the same refusal properly.",
+      "$authored": "A STEP RATHER THAN A HIDDEN THRESHOLD. Whether somebody may be dematerialised where they stand is a question about the fiction, not about distance: `leave` earns its release by walking them to a mapped exit first, and this routine does it on the spot. Two templates, one visible difference -- not a constant somebody has to find.",
+      "optional": true,
+      "intent": "go_virtual",
+      "hold": 3,
+      "unlock": [
+        "set_off"
+      ]
+    },
+    {
+      "id": "set_off",
+      "$why": "ONE STEP, and that is not an oversight. The routine's entire content is 'start going to the goal on the cursor' -- the journey itself is the locator's, and the arrival is npc/Arrive's or Locator.SetOnJourneyEnd's. A second step here would be this file inventing a progress model for a trip it does not own.",
+      "$req": "None. Every real refusal -- no destination, an embodied traveller, metro -- is the executor's to name, because only it knows which of them applied. A requirement here could only re-ask a question RoutineTravel answers better.",
+      "$hold": "Long, because it is a BACKSTOP and not a duration: the step ends when the executor reports, and a trip across the city that nobody reports is the case this number is for.",
+      "intent": "travel",
+      "hold": 60,
+      "unlock": []
+    }
+  ],
+  "$mode": "`foot` or `car`, and it rides on the GOAL rather than on the step: where they are going and how they get there are one decision, made at the firing. `metro` is accepted as a word and REFUSED with a reason -- data/poi_categories.json has NCART Station as a POI kind, so the destinations exist to query and the travel does not. Walking them instead would read as working."
+}

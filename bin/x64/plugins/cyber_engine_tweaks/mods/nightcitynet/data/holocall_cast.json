@@ -1,0 +1,1408 @@
+{
+ "_source": "tools/build_holocall_cast.py -- facts from raw *_holocall.questphase CNames, staging census from *_holocall.scene; see docs/design/holo-studio.md 1.3",
+ "_use": "SetFactStr(calls[x].holo.start, 1) rings V with a staged lit body; .audio.start is the voice-only call; .end hangs up. holo_setup_active/started are the global mutexes -- one call at a time. calls[x].anim is the character's call pose as an anim-library ACTION id (defaults included) -- mount it with AnimLibrary.Perform.",
+ "_counts": {
+  "characters": 87,
+  "staged": 60,
+  "video": 87,
+  "audio": 84,
+  "unmatched_in_cast": 12,
+  "no_trigger": 2,
+  "with_workspot": 55
+ },
+ "_workspotDefault": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__02.workspot",
+ "calls": {
+  "8ug8ear": {
+   "castKey": "8ug8ear",
+   "name": "8ug8ear",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_8ug8ear_calls_v_start_activate",
+    "end": "holo_8ug8ear_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_8ug8ear_calls_v_start_activate",
+    "end": "audio_8ug8ear_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "alex": {
+   "castKey": "alex",
+   "name": "Alena Xenakis",
+   "game": "ep1",
+   "staged": true,
+   "holo": {
+    "start": "holo_alex_calls_v_start_activate",
+    "end": "holo_alex_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_alex_calls_v_start_activate",
+    "end": "audio_alex_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "anders_hellman": {
+   "castKey": "anders_hellman",
+   "name": "Anders Hellman",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_anders_hellman_calls_v_start_activate",
+    "end": "holo_anders_hellman_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_anders_hellman_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "anthony_gilchrist": {
+   "castKey": "anthony_gilchrist",
+   "name": "Anthony Gilchrist",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_anthony_calls_v_start_activate",
+    "end": "holo_anthony_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_anthony_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__02.workspot",
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "ari": {
+   "castKey": null,
+   "name": "ari",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_ari_calls_v_start_activate",
+    "end": "holo_ari_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_ari_calls_v_start_activate",
+    "end": "audio_ari_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "blue_moon": {
+   "castKey": "blue_moon",
+   "name": "Blue Moon",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_blue_moon_calls_v_start_activate",
+    "end": "holo_blue_moon_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_blue_moon_calls_v_start_activate",
+    "end": "audio_blue_moon_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\main_characters\\rogue\\rogue__sit_bench_lean_back__sit_around__01.workspot",
+   "anim": "call_rogue_sit_bench_lean_back_sit_around_01"
+  },
+  "bob": {
+   "castKey": "bob",
+   "name": "Bob",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_bob_calls_v_start_activate",
+    "end": "holo_bob_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_bob_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "bunker_security": {
+   "castKey": null,
+   "name": "bunker_security",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_bunker_security_calls_v_start_activate",
+    "end": "holo_bunker_security_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_bunker_security_calls_v_start_activate",
+    "end": "audio_bunker_security_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "carol": {
+   "castKey": "carol",
+   "name": "Carol Emeka",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_carol_calls_v_start_activate",
+    "end": "holo_carol_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_carol_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_tablet__use__01.workspot",
+   "anim": "call_stand_ground_tablet_use_01"
+  },
+  "cassidy": {
+   "castKey": "cassidy",
+   "name": "Cassidy Righter",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_cassidy_calls_v_start_activate",
+    "end": "holo_cassidy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_cassidy_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "chang_hoon_nam": {
+   "castKey": "chang_hoon_nam",
+   "name": "Chang-Hoon Nam",
+   "game": "ep1",
+   "staged": true,
+   "holo": {
+    "start": "holo_chang_hoon_nam_calls_v_start_activate",
+    "end": "holo_chang_hoon_nam_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_chang_hoon_nam_calls_v_start_activate",
+    "end": "audio_chang_hoon_nam_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "claire": {
+   "castKey": "claire",
+   "name": "Claire Russell",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_claire_calls_v_start_activate",
+    "end": "holo_claire_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_claire_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__02.workspot",
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "coach": {
+   "castKey": "coach",
+   "name": "Brian Gustav",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_coach_calls_v_start_activate",
+    "end": "holo_coach_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_coach_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\church\\ground\\generic__stand_ground__pray__04.workspot",
+   "anim": "call_stand_ground_pray_04"
+  },
+  "conspiracy": {
+   "castKey": null,
+   "name": "conspiracy",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_conspiracy_calls_v_start_activate",
+    "end": "holo_conspiracy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_conspiracy_calls_v_start_activate",
+    "end": "audio_conspiracy_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "cynthia": {
+   "castKey": "cynthia",
+   "name": "Cynthia Najarro",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_cynthia_calls_v_start_activate",
+    "end": "holo_cynthia_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_cynthia_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__11.workspot",
+   "anim": "call_stand_ground_stand_around_11"
+  },
+  "dakota": {
+   "castKey": "dakota",
+   "name": "Dakota Smith",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_dakota_calls_v_start_activate",
+    "end": "holo_dakota_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_dakota_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\table\\generic__stand_table_lean_back__stand_around__01.workspot",
+   "anim": "call_stand_table_lean_back_stand_around_01"
+  },
+  "dawn": {
+   "castKey": null,
+   "name": "dawn",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_dawn_calls_v_start_activate",
+    "end": "holo_dawn_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_dawn_calls_v_start_activate",
+    "end": "audio_dawn_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "delamain": {
+   "castKey": "delamain",
+   "name": "Delamain",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_delamain_calls_v_start_activate",
+    "end": "holo_delamain_calls_v_end_activate"
+   },
+   "variants": {
+    "delamain_angry": {
+     "holo": {
+      "start": "holo_delamain_angry_calls_v_start_activate",
+      "end": "holo_delamain_angry_calls_v_end_activate"
+     }
+    },
+    "delamain_deep": {
+     "holo": {
+      "start": "holo_delamain_deep_calls_v_start_activate",
+      "end": "holo_delamain_deep_calls_v_end_activate"
+     }
+    },
+    "delamain_manic": {
+     "holo": {
+      "start": "holo_delamain_manic_calls_v_start_activate",
+      "end": "holo_delamain_manic_calls_v_end_activate"
+     }
+    },
+    "delamain_mean": {
+     "holo": {
+      "start": "holo_delamain_mean_calls_v_start_activate",
+      "end": "holo_delamain_mean_calls_v_end_activate"
+     }
+    },
+    "delamain_sad": {
+     "holo": {
+      "start": "holo_delamain_sad_calls_v_start_activate",
+      "end": "holo_delamain_sad_calls_v_end_activate"
+     }
+    },
+    "delamain_scared": {
+     "holo": {
+      "start": "holo_delamain_scared_calls_v_start_activate",
+      "end": "holo_delamain_scared_calls_v_end_activate"
+     }
+    },
+    "delamain_suicidal": {
+     "holo": {
+      "start": "holo_delamain_suicidal_calls_v_start_activate",
+      "end": "holo_delamain_suicidal_calls_v_end_activate"
+     }
+    }
+   },
+   "workspot": "base\\workspots\\main_characters\\ripperdoc\\ground\\ripperdoc__stand_ground_arms_crossed__talk__01.workspot",
+   "anim": "call_ripperdoc_stand_ground_arms_crossed_talk_01"
+  },
+  "dennis": {
+   "castKey": "dennis",
+   "name": "Dennis Cranmer",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_dennis_calls_v_start_activate",
+    "end": "holo_dennis_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\common\\table\\generic__stand_table_lean_back__stand_around__01.workspot",
+   "anim": "call_stand_table_lean_back_stand_around_01"
+  },
+  "dex": {
+   "castKey": "dex",
+   "name": "Dex",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_dex_calls_v_start_activate",
+    "end": "holo_dex_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_dex_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\main_characters\\dex\\dex__sit_chair_lean_front_cigar__idle__01.workspot",
+   "anim": "call_dex_sit_chair_lean_front_cigar_idle_01"
+  },
+  "dino": {
+   "castKey": "dino",
+   "name": "Dino Dinovic",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_dino_calls_v_start_activate",
+    "end": "holo_dino_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_dino_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\chair_table\\generic__sit_chair_table_lean_front__sit_around__01.workspot",
+   "anim": "call_sit_chair_table_lean_front_sit_around_01"
+  },
+  "elif": {
+   "castKey": "elif_holo",
+   "name": "elif_holo",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_elif_calls_v_start_activate",
+    "end": "holo_elif_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_elif_calls_v_start_activate",
+    "end": "audio_elif_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "elizabeth": {
+   "castKey": "elizabeth",
+   "name": "Elizabeth Peralez",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_elizabeth_calls_v_start_activate",
+    "end": "holo_elizabeth_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_elizabeth_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_arms_crossed__stand_around__02.workspot",
+   "anim": "call_stand_ground_arms_crossed_stand_around_02"
+  },
+  "emmerick": {
+   "castKey": "emmerick",
+   "name": "Emmerick Bronson",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_emmerick_calls_v_start_activate",
+    "end": "holo_emmerick_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_emmerick_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__guard__02.workspot",
+   "anim": "call_stand_ground_guard_02"
+  },
+  "evelyn": {
+   "castKey": "evelyn",
+   "name": "Evelyn Parker",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_evelyn_calls_v_start_activate",
+    "end": "holo_evelyn_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_evelyn_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\main_characters\\evelyn\\evelyn__sit_barstool_bar_lean_left__sit_around__01.workspot",
+   "anim": "call_evelyn_sit_barstool_bar_lean_left_sit_around_01"
+  },
+  "frank": {
+   "castKey": "frank",
+   "name": "Frank Nostra",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_frank_calls_v_start_activate",
+    "end": "holo_frank_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_frank_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "hanako": {
+   "castKey": "hanako",
+   "name": "Hanako Arasaka",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_hanako_calls_v_start_activate",
+    "end": "holo_hanako_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_hanako_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\main_characters\\hanako\\chair_table\\hanako__sit_chair_table_lean_front__sit_around__01.workspot",
+   "anim": "call_hanako_sit_chair_table_lean_front_sit_around_01"
+  },
+  "hawkins": {
+   "castKey": null,
+   "name": "hawkins",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_hawkins_calls_v_start_activate",
+    "end": "holo_hawkins_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_hawkins_calls_v_start_activate",
+    "end": "audio_hawkins_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "isiah": {
+   "castKey": null,
+   "name": "isiah",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_isiah_calls_v_start_activate",
+    "end": "holo_isiah_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_isiah_calls_v_start_activate",
+    "end": "audio_isiah_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "jackie": {
+   "castKey": "jackie",
+   "name": "Jackie Welles",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_jackie_calls_v_start_activate",
+    "end": "holo_jackie_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_jackie_calls_v_start_activate",
+    "end": "audio_jackie_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__01.workspot",
+   "anim": "call_stand_ground_stand_around_01"
+  },
+  "janet": {
+   "castKey": "janet_holo",
+   "name": "janet_holo",
+   "game": "ep1",
+   "staged": true,
+   "holo": {
+    "start": "holo_janet_calls_v_start_activate",
+    "end": "holo_janet_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_janet_calls_v_start_activate",
+    "end": "audio_janet_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "jefferson": {
+   "castKey": "jefferson",
+   "name": "Jefferson Peralez",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_jefferson_calls_v_start_activate",
+    "end": "holo_jefferson_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_jefferson_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_arms_crossed__stand_around__02.workspot",
+   "anim": "call_stand_ground_arms_crossed_stand_around_02"
+  },
+  "jenkins": {
+   "castKey": "jenkins",
+   "name": "Arthur Jenkins",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_jenkins_calls_v_start_activate",
+    "end": "holo_jenkins_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_jenkins_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\wall\\generic__stand_wall_lean_back__stand_around__01.workspot",
+   "anim": "call_stand_wall_lean_back_stand_around_01"
+  },
+  "jessy": {
+   "castKey": null,
+   "name": "jessy",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_jessy_calls_v_start_activate",
+    "end": "holo_jessy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_jessy_calls_v_start_activate",
+    "end": "audio_jessy_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "joss": {
+   "castKey": "joss",
+   "name": "Joss Kutcher",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_joss_calls_v_start_activate",
+    "end": "holo_joss_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_joss_calls_v_start_activate",
+    "end": "audio_joss_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\main_characters\\panam\\panam__stand__aggressive__01.workspot",
+   "anim": "call_panam_stand_aggressive_01"
+  },
+  "judy": {
+   "castKey": "judy",
+   "name": "Judy Álvarez",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_judy_calls_v_start_activate",
+    "end": "holo_judy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_judy_calls_v_start_activate",
+    "end": "audio_judy_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__02.workspot",
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "jurij": {
+   "castKey": "jurij",
+   "name": "Yuri",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_jurij_calls_v_start_activate",
+    "end": "holo_jurij_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_jurij_calls_v_start_activate",
+    "end": "audio_jurij_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "karl_ginsky": {
+   "castKey": "karl_ginsky",
+   "name": "karl_ginsky",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_karl_ginsky_calls_v_start_activate",
+    "end": "holo_karl_ginsky_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_karl_ginsky_calls_v_start_activate",
+    "end": "audio_karl_ginsky_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "kerry": {
+   "castKey": "kerry",
+   "name": "Kerry Eurodyne",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_kerry_calls_v_start_activate",
+    "end": "holo_kerry_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_kerry_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\main_characters\\kerry\\couch\\kerry__sit_couch_lean_back_guitar__hold__04.workspot",
+   "anim": "call_kerry_sit_couch_lean_back_guitar_hold_04"
+  },
+  "kirk": {
+   "castKey": "kirk",
+   "name": "Kirk Sawyer",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_kirk_calls_v_start_activate",
+    "end": "holo_kirk_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_kirk_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\chair_table\\generic__sit_chair_table_lean_front__sit_around__01.workspot",
+   "anim": "call_sit_chair_table_lean_front_sit_around_01"
+  },
+  "kurtz": {
+   "castKey": "kurtz",
+   "name": "Kurt Hansen",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_kurtz_calls_v_start_activate",
+    "end": "holo_kurtz_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_kurtz_calls_v_start_activate",
+    "end": "audio_kurtz_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "lizzy": {
+   "castKey": "lizzy",
+   "name": "Elisabeth Wissenfurth",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_lizzy_calls_v_start_activate",
+    "end": "holo_lizzy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_lizzy_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__07.workspot",
+   "anim": "call_stand_ground_stand_around_07"
+  },
+  "mac": {
+   "castKey": null,
+   "name": "mac",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_mac_calls_v_start_activate",
+    "end": "holo_mac_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mac_calls_v_start_activate",
+    "end": "audio_mac_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "mama_welles": {
+   "castKey": "mama_welles",
+   "name": "Guadalupe Alejandra Welles",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_mama_welles_calls_v_start_activate",
+    "end": "holo_mama_welles_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mama_welles_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\bar\\generic__stand_bar_lean_front__stand_around__05.workspot",
+   "anim": "call_stand_bar_lean_front_stand_around_05"
+  },
+  "maman_brigitte": {
+   "castKey": "maman_brigitte",
+   "name": "Brigitte",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_maman_brigitte_calls_v_start_activate",
+    "end": "holo_maman_brigitte_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_maman_brigitte_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\quest\\main_quests\\part1\\q110\\q110_13_alt_intro\\q110_cyberspace__briggite__idle.workspot",
+   "anim": "call_q110_cyberspace_briggite_idle"
+  },
+  "mark_bana": {
+   "castKey": "bana_voice",
+   "name": "bana_voice",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_mark_bana_calls_v_start_activate",
+    "end": "holo_mark_bana_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mark_bana_calls_v_start_activate",
+    "end": "audio_mark_bana_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "meredith": {
+   "castKey": "meredith",
+   "name": "Meredith Stout",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_meredith_calls_v_start_activate",
+    "end": "holo_meredith_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_meredith_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__04.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_04"
+  },
+  "misty": {
+   "castKey": "misty",
+   "name": "Misty Olszewski",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_misty_calls_v_start_activate",
+    "end": "holo_misty_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_misty_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\quest\\main_quests\\prologue\\q001\\q001_04a_rd_assistant\\q001_04a_rd_assistant__misty_stand_bar90.workspot",
+   "anim": "call_q001_04a_rd_assistant_misty_stand_bar90"
+  },
+  "mitch": {
+   "castKey": "mitch",
+   "name": "Mitch Anderson",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_mitch_calls_v_start_activate",
+    "end": "holo_mitch_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mitch_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\rail\\generic__stand_rail_lean_right_cigarette__smoke__01.workspot",
+   "anim": "call_stand_rail_lean_right_cigarette_smoke_01"
+  },
+  "mr_blue_eyes": {
+   "castKey": "mr_blue_eyes",
+   "name": "mr_blue_eyes",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_mr_blue_eyes_calls_v_start_activate",
+    "end": "holo_mr_blue_eyes_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mr_blue_eyes_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "mr_hands": {
+   "castKey": "mr_hands",
+   "name": "Mr. Hands",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_mr_hands_calls_v_start_activate",
+    "end": "holo_mr_hands_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mr_hands_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\quest\\main_quests\\part1\\q101\\08_takemura_v_room\\takemura__sit_bench__sit_around__01.workspot",
+   "anim": "call_takemura_sit_bench_sit_around_01"
+  },
+  "mr_stud": {
+   "castKey": "mr_stud",
+   "name": "mr_stud",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_mr_stud_calls_v_start_activate",
+    "end": "holo_mr_stud_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mr_stud_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__01.workspot",
+   "anim": "call_stand_ground_stand_around_01"
+  },
+  "muamar": {
+   "castKey": "muamar",
+   "name": "Muamar \"El Capitan\" Reyes",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_muamar_calls_v_start_activate",
+    "end": "holo_muamar_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_muamar_calls_v_start_activate",
+    "end": "audio_muamar_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\common\\chair_table\\generic__sit_chair_table_lean_front__sit_around__01.workspot",
+   "anim": "call_sit_chair_table_lean_front_sit_around_01"
+  },
+  "mullins": {
+   "castKey": null,
+   "name": "mullins",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_mullins_calls_v_start_activate",
+    "end": "holo_mullins_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_mullins_calls_v_start_activate",
+    "end": "audio_mullins_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "myers": {
+   "castKey": "myers",
+   "name": "Rosalind Myers",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_myers_calls_v_start_activate",
+    "end": "holo_myers_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_myers_calls_v_start_activate",
+    "end": "audio_myers_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "nancy": {
+   "castKey": "nancy",
+   "name": "Nancy Hartley / Bes Isis",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_nancy_calls_v_start_activate",
+    "end": "holo_nancy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_nancy_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__02.workspot",
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "ncpd_dispatcher": {
+   "castKey": "ncpd_dispatcher",
+   "name": "ncpd_dispatcher",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_ncpd_dispatcher_calls_v_start_activate",
+    "end": "holo_ncpd_dispatcher_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_ncpd_dispatcher_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\chair_table\\generic__sit_chair_table_lean_front__sit_around__01.workspot",
+   "anim": "call_sit_chair_table_lean_front_sit_around_01"
+  },
+  "nix": {
+   "castKey": "nix",
+   "name": "Nix",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_nix_calls_v_start_activate",
+    "end": "holo_nix_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_nix_calls_v_start_activate",
+    "end": "audio_nix_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\quest\\main_quests\\part1\\q114\\q114_04b_party\\q114__male__sit_wall_lean_back_tablet__read__01.workspot",
+   "anim": "call_q114_male_sit_wall_lean_back_tablet_read_01"
+  },
+  "officer_daniels": {
+   "castKey": null,
+   "name": "officer_daniels",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_officer_daniels_calls_v_start_activate",
+    "end": "holo_officer_daniels_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_officer_daniels_calls_v_start_activate",
+    "end": "audio_officer_daniels_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "ozob": {
+   "castKey": "ozob",
+   "name": "Ozob Bozo",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_ozob_calls_v_start_activate",
+    "end": "holo_ozob_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_ozob_calls_v_start_activate",
+    "end": "audio_ozob_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "padre": {
+   "castKey": "padre",
+   "name": "Sebastian Ibarra",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_padre_calls_v_start_activate",
+    "end": "holo_padre_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_padre_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\chair_table\\generic__sit_chair_table_lean_front__sit_around__01.workspot",
+   "anim": "call_sit_chair_table_lean_front_sit_around_01"
+  },
+  "panam": {
+   "castKey": "panam",
+   "name": "Panam Palmer",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_panam_calls_v_start_activate",
+    "end": "holo_panam_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_panam_calls_v_start_activate",
+    "end": "audio_panam_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\main_characters\\panam\\panam__stand__stand_around__01.workspot",
+   "anim": "call_panam_stand_stand_around_01"
+  },
+  "pedro_aimar": {
+   "castKey": "pedro",
+   "name": "Pedro Aimar",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_pedro_aimar_calls_v_start_activate",
+    "end": "holo_pedro_aimar_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_pedro_aimar_calls_v_start_activate",
+    "end": "audio_pedro_aimar_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "pepe": {
+   "castKey": "pepe",
+   "name": "Pepe Najarro",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_pepe_calls_v_start_activate",
+    "end": "holo_pepe_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_pepe_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\bar\\generic__stand_bar_lean_left__stand_around__02.workspot",
+   "anim": "call_stand_bar_lean_left_stand_around_02"
+  },
+  "placide": {
+   "castKey": "placide",
+   "name": "Placide",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_placide_calls_v_start_activate",
+    "end": "holo_placide_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_placide_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\chair\\generic__sit_chair_lean_back__sit_around__02.workspot",
+   "anim": "call_sit_chair_lean_back_sit_around_02"
+  },
+  "r3no": {
+   "castKey": "r3no",
+   "name": "r3no",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_r3no_calls_v_start_activate",
+    "end": "holo_r3no_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_r3no_calls_v_start_activate",
+    "end": "audio_r3no_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "rachel": {
+   "castKey": "rachel",
+   "name": "Rachel Casich",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_rachel_calls_v_start_activate",
+    "end": "holo_rachel_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_rachel_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "reed": {
+   "castKey": "reed",
+   "name": "Solomon Reed",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_reed_calls_v_start_activate",
+    "end": "holo_reed_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_reed_calls_v_start_activate",
+    "end": "audio_reed_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "reggie": {
+   "castKey": "reggie",
+   "name": "Regina Jones",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_reggie_calls_v_start_activate",
+    "end": "holo_reggie_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "river": {
+   "castKey": "river",
+   "name": "River Ward",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_river_calls_v_start_activate",
+    "end": "holo_river_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_river_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__02.workspot",
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "rogue": {
+   "castKey": "rogue",
+   "name": "Rogue Amendiares",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_rogue_calls_v_start_activate",
+    "end": "holo_rogue_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_rogue_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\main_characters\\rogue\\rogue__sit_bench_lean_back__sit_around__02.workspot",
+   "anim": "call_rogue_sit_bench_lean_back_sit_around_02"
+  },
+  "sandra": {
+   "castKey": "sandra",
+   "name": "Sandra Dorsett",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_sandra_dorsett_calls_v_start_activate",
+    "end": "holo_sandra_dorsett_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_sandra_dorsett_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\table\\generic__sit_table_tablet__read__01.workspot",
+   "anim": "call_sit_table_tablet_read_01"
+  },
+  "santiago": {
+   "castKey": "santiago",
+   "name": "Santiago Aldecaldo",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_santiago_calls_v_start_activate",
+    "end": "holo_santiago_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_santiago_calls_v_start_activate",
+    "end": "audio_santiago_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "saul": {
+   "castKey": "saul",
+   "name": "Saul Bright",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_saul_calls_v_start_activate",
+    "end": "holo_saul_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_saul_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__02.workspot",
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "scorpion": {
+   "castKey": "scorpion",
+   "name": "Driss \"Scorpion\" Meriana",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_scorpion_calls_v_start_activate",
+    "end": "holo_scorpion_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_scorpion_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "shawn": {
+   "castKey": null,
+   "name": "shawn",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_shawn_calls_v_start_activate",
+    "end": "holo_shawn_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_shawn_calls_v_start_activate",
+    "end": "audio_shawn_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "songbird": {
+   "castKey": "songbird",
+   "name": "Songbird",
+   "game": "ep1",
+   "staged": false,
+   "holo": {
+    "start": "holo_songbird_calls_v_start_activate",
+    "end": "holo_songbird_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_songbird_calls_v_start_activate",
+    "end": "audio_songbird_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "spider_murphy": {
+   "castKey": null,
+   "name": "spider_murphy",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_spider_murphy_calls_v_start_activate",
+    "end": "holo_spider_murphy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_spider_murphy_calls_v_start_activate",
+    "end": "audio_spider_murphy_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "t_bug": {
+   "castKey": "tbug",
+   "name": "T-Bug",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_tbug_calls_v_start_activate",
+    "end": "holo_tbug_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_tbug_calls_v_start_activate",
+    "end": "audio_tbug_calls_v_end_activate"
+   },
+   "workspot": "base\\workspots\\archetype\\dirtgirl\\wall\\dirtgirl__stand_wall_lean_back__stand_around__01.workspot",
+   "anim": "call_dirtgirl_stand_wall_lean_back_stand_around_01"
+  },
+  "takemura": {
+   "castKey": "takemura",
+   "name": "Takemura",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_takemura_calls_v_start_activate",
+    "end": "holo_takemura_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_takemura_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\main_characters\\takemura\\takemura__stand_ground__stand_around__02.workspot",
+   "anim": "call_takemura_stand_ground_stand_around_02"
+  },
+  "teddy": {
+   "castKey": "teddy",
+   "name": "Teddy Simos",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_teddy_calls_v_start_activate",
+    "end": "holo_teddy_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_teddy_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_cigarette__smoke__02.workspot",
+   "anim": "call_stand_ground_cigarette_smoke_02"
+  },
+  "thompson": {
+   "castKey": "thompson",
+   "name": "Thompson",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_thompson_calls_v_start_activate",
+    "end": "holo_thompson_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_thompson_calls_v_start_activate",
+    "end": "audio_thompson_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "victor": {
+   "castKey": "victor",
+   "name": "Viktor Vektor",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_victor_calls_v_start_activate",
+    "end": "holo_victor_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_victor_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\chair_table\\generic__sit_chair_table_lean_front__sit_around__01.workspot",
+   "anim": "call_sit_chair_table_lean_front_sit_around_01"
+  },
+  "wakako": {
+   "castKey": "wakako",
+   "name": "Wakako Okada",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_wakako_calls_v_start_activate",
+    "end": "holo_wakako_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_wakako_calls_v_start_activate",
+    "end": null
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "weyland": {
+   "castKey": "weyland",
+   "name": "Crispin \"Squama\" Weyland",
+   "game": "base",
+   "staged": false,
+   "holo": {
+    "start": "holo_weyland_calls_v_start_activate",
+    "end": "holo_weyland_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_weyland_calls_v_start_activate",
+    "end": "audio_weyland_calls_v_end_activate"
+   },
+   "anim": "call_stand_ground_stand_around_02"
+  },
+  "wilson": {
+   "castKey": "wilson",
+   "name": "Robert Wilson",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_wilson_calls_v_start_activate",
+    "end": "holo_wilson_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_wilson_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground_arms_crossed__stand_around__02.workspot",
+   "anim": "call_stand_ground_arms_crossed_stand_around_02"
+  },
+  "yorinobu": {
+   "castKey": "yorinobu",
+   "name": "Yorinobu Arasaka",
+   "game": "base",
+   "staged": true,
+   "holo": {
+    "start": "holo_yorinobu_calls_v_start_activate",
+    "end": "holo_yorinobu_calls_v_end_activate"
+   },
+   "audio": {
+    "start": "audio_yorinobu_calls_v_start_activate",
+    "end": null
+   },
+   "workspot": "base\\workspots\\common\\ground\\generic__stand_ground__stand_around__01.workspot",
+   "anim": "call_stand_ground_stand_around_01"
+  }
+ }
+}

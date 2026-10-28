@@ -1,0 +1,102 @@
+{
+  "$doc": "docs/design/npc-routines.md §3. ONE routine for leaving, not one per place.",
+  "$why_one": "TWO BRANCHES, MUTUALLY EXCLUSIVE, because on_fail:skip runs EVERY eligible step -- it is not an if/else. The first draft had four branches and a traversal test caught what that means: somebody indoors walked out the door, out the building, off into the street AND then to the lift. Exclusivity has to come from the requirements, since the DAG has no `else`.",
+  "$ending": "IT ENDS AT THE EDGE, still embodied, and hands to `travel`. `leave` and `arrival` are mirrors: one walks them out of a place, the other walks them into one, and neither changes whether they exist.",
+  "id": "leave",
+  "fired_by": [
+    "gm",
+    "debug"
+  ],
+  "$when": "Only somebody actually here. `presence: live` keeps it off a virtual NPC -- every step needs a body to walk -- and the scene/combat guards are the same two the world uses to take somebody out of our hands.",
+  "when": {
+    "all": [
+      {
+        "presence": "live"
+      },
+      {
+        "not": {
+          "in_combat": true,
+          "of": "npc"
+        }
+      },
+      {
+        "not": {
+          "scene_active": true
+        }
+      }
+    ]
+  },
+  "$exit": "The world taking them ends it. Not `presence`: the whole point is that they stop being live, and an exit on that would end the unit the moment it succeeded.",
+  "exit": {
+    "any": [
+      {
+        "in_combat": true,
+        "of": "npc"
+      },
+      {
+        "scene_active": true
+      }
+    ]
+  },
+  "$needs_goal": "LEAVING IS GOING SOMEWHERE. This unit walks somebody out of a room and hands them to `travel`, so without a destination it produces the visible half only: they leave the flat, cross to the lift, and stand there for ever, because only travel finds out there was nowhere to go. The driver refuses it at the firing, where nobody has moved yet.",
+  "needs_goal": true,
+  "on_fail": "skip",
+  "steps": [
+    {
+      "id": "stop_following",
+      "$req": "No requirement: it must run whoever they are. Not in the party is a SUCCESS, not a refusal -- leaving is what we wanted and it is already true.",
+      "intent": "leave_party",
+      "hold": 1,
+      "unlock": [
+        "out_the_door",
+        "just_go"
+      ]
+    },
+    {
+      "id": "out_the_door",
+      "$req": "Inside anything. RoutineMove resolves WHICH door from their position; the step names the verb, never coordinates. A virtual entity cannot match -- a dot has no body to ask, so indoors is unknown and this skips.",
+      "requirement": {
+        "indoors": true,
+        "of": "npc"
+      },
+      "intent": "leave_home",
+      "hold": 20,
+      "unlock": [
+        "to_the_exit"
+      ]
+    },
+    {
+      "id": "to_the_exit",
+      "$why": "THE DESTINATION, and only the indoor branch unlocks it -- somebody already on the street has no lift to find. The lift terminal (world/Interior) is the mapped way out of a building, and reaching it is where they unmaterialise.",
+      "$req": "ITS OWN REQUIREMENT, not just its place in the DAG. A SKIPPED step still completes and still unlocks -- that is what lets morning survive `wake` refusing -- so out_the_door being skipped outdoors STILL opened this one, and somebody on the street went hunting for a lift. `unlock` cannot mean 'only if I ran'; the requirement has to say it.",
+      "requirement": {
+        "indoors": true,
+        "of": "npc"
+      },
+      "intent": "to_exit",
+      "hold": 30,
+      "unlock": [],
+      "$ends": "ENDS THE INDOOR BRANCH. Reaching the exit is all `leave` does -- releasing the body is `travel`'s, because releasing a body is not part of leaving a room, and folding it in here made leaving the only way to go anywhere."
+    },
+    {
+      "id": "just_go",
+      "$req": "The street: explicitly NOT indoors, not merely 'whatever is left'. An unconditional fallback ran alongside the indoor branch instead of instead of it. Unknown skips too, which is right -- we do not walk somebody off on a read that never happened.",
+      "$last": "LAST ROW ON PURPOSE. CompleteStep falls through in FILE ORDER when a step declares no `unlock`, so the row after this one would open the moment it is SKIPPED -- which is what it does on the whole indoor branch. Nothing follows it, so there is nothing to open.",
+      "requirement": {
+        "not": {
+          "indoors": true,
+          "of": "npc"
+        }
+      },
+      "intent": "walk_away",
+      "hold": 25,
+      "unlock": []
+    }
+  ],
+  "$shape": "STOP FOLLOWING, then get to the edge -- out of the door and to the mapped exit if they are indoors, or simply away from V if they are not. The door is a WAYPOINT, not the destination. What happens after the edge is `travel`'s.",
+  "$party_first": "stop_following runs BEFORE anything walks, and that ordering is the whole fix. Measured 2026-08-18: leave walked a follower 60m, the routine ended, and she was back beside V thirteen seconds later. The follow upkeep owns a party member's commands and the routine cannot out-walk it -- queuing the walk stops the repair stomping it mid-order, only leaving the party stops her coming back once the order drains.",
+  "$no_transport_yet": "On the street they just WALK. The car and metro routes are not built: data/poi_categories.json has NCART Station and Fast Travel as POI kinds, so the destinations exist to query -- the travel does not. just_go is the honest placeholder until they do.",
+  "$one_indoor_branch": "There were three -- v_apartment, venue, indoors -- and they all did the same thing: leave_home resolves WHICH door from the body's position, so the region never mattered. They existed because `indoors` was subject-free and could not be asked about an NPC. It can now, so one branch replaces three.",
+  "then": "travel",
+  "$then": "HANDS ON TO `travel`, which owns both embodiment transitions and the journey. Only a NATURAL ending chains: if `exit` fired, the world took them, and restarting a journey because combat interrupted it is the opposite of what that guard is for. The goal rides across on the cursor."
+}

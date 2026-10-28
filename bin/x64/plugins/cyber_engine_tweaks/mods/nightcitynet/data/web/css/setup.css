@@ -1,0 +1,382 @@
+/* setup.css - the API-key gate. Opaque on purpose: while it is up, nothing behind it is usable,
+   because nothing behind it WORKS. See web/views/setup.js. */
+
+.setup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+  background: rgba(6, 8, 12, .94);
+  backdrop-filter: blur(3px);
+}
+.setup-overlay[hidden] { display: none; }
+
+/* WHILE GATED THE TABS ARE GONE, not merely covered. The overlay already hides them, but a rail
+   that is still there under a modal invites the reload-and-hope that gets a keyless install into a
+   panel where every tab fails for the reason the modal was explaining. */
+body.gated .tabs { display: none; }
+
+/* Never taller than the screen: the head and foot stay put and only the service cards scroll, so
+   the verdict and the CLOSE / SKIP button are always in view. */
+.setup-card {
+  width: min(1320px, 100%);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);   /* a phone's address bar is inside 100vh, and would hide the foot */
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 24px 60px rgba(0, 0, 0, .55);
+}
+
+.setup-head {
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.setup-head h1 {
+  display: inline-block;
+  margin: 0 0 0 10px;
+  font-size: 15px;
+  letter-spacing: .18em;
+  font-weight: 600;
+}
+.setup-head .diamond { vertical-align: middle; }
+.setup-lede {
+  margin: 10px 0 0;
+  max-width: 62ch;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.setup-head, .setup-foot { flex: none; }
+
+/* The services side by side -- three columns on a desktop, one on a phone. */
+.setup-rows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  /* min(): on a phone the column is narrower than 340px, and a fixed floor would push the cards off-screen. */
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 18px;
+  align-items: start;
+  padding: 18px 24px;
+}
+/* Anything that is not a service card (the "no key status" message and RETRY) spans the row. */
+.setup-rows > :not(.setup-section) { grid-column: 1 / -1; }
+.setup-rows > .setup-retry { justify-self: start; }
+@media (max-width: 480px) { .setup-rows { padding: 12px; } }
+
+/* ONE CARD PER SERVICE: "01 · LANGUAGE MODEL" and its state on a header strip, the rows beneath. */
+.setup-section {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.setup-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.setup-section-title {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--dimmer);
+}
+.setup-section-body { padding: 2px 18px 4px; }
+
+.setup-row {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+.setup-row:last-child { border-bottom: 0; }
+/* Dimmed, never hidden: a key this configuration does not need is still one you may want to set
+   before you turn the thing that needs it on. */
+.setup-row.optional { opacity: .72; }
+
+.setup-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.setup-row-head b { font-size: 13px; letter-spacing: .04em; }
+.setup-row-head code { font-size: 11px; color: var(--dim); }
+/* The model / voice the TEST button will actually call -- a chip, in the colour of that button. */
+.setup-row-head .setup-target {
+  padding: 1px 8px;
+  color: var(--purple);
+  background: rgba(177, 138, 232, .12);
+}
+
+.pill {
+  margin-left: auto;
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03);
+}
+/* SET and RECORDING carry a dot: a state that is live, as against one that is merely described. */
+.pill.ok   { color: var(--good); background: rgba(92, 226, 160, .08); border-color: rgba(92, 226, 160, .25); }
+.pill.ok::before { content: "\25CF"; margin-right: 6px; font-size: 8px; vertical-align: 1px; }
+.pill.bad  { color: var(--red); border-color: rgba(226, 100, 92, .35); }
+.pill.dim  { color: var(--dim); }
+/* VERIFIED: a test came back. Filled rather than outlined, because this is the only state on the
+   row that was proven rather than merely stored. */
+.pill.good { color: #06120d; background: var(--good); border-color: var(--good); font-weight: 600; }
+
+.setup-why {
+  margin: 8px 0 12px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+.setup-install-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.setup-line {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.setup-line input {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: #070b10;
+  border: 1px solid var(--line);
+}
+.setup-line input:focus { outline: 0; border-color: var(--accent); }
+/* The voice-service picker. Same box as the key fields beside it: it IS a setting, not an action. */
+.setup-pick {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: #070b10;
+  border: 1px solid var(--line);
+}
+.setup-pick:focus { outline: 0; border-color: var(--accent); }
+.setup-pick:disabled { opacity: .6; }
+.setup-line button,
+.setup-check-btns button {
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  cursor: pointer;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.setup-line button:hover:not(:disabled),
+.setup-check-btns button:hover:not(:disabled) { border-color: var(--accent); }
+.setup-line button:disabled,
+.setup-check-btns button:disabled { opacity: .45; cursor: default; }
+.setup-line button.ghost { color: var(--dim); }
+/* The ONE filled button in a row -- what the row is for. TEST proves a key; START records. */
+.setup-line button.primary { color: var(--bg); background: var(--purple); border-color: var(--purple); font-weight: 600; }
+.setup-line button.primary:hover:not(:disabled) { filter: brightness(1.1); border-color: var(--purple); }
+.setup-check-btns button.hot { color: var(--bg); background: var(--pink); border-color: var(--pink); font-weight: 600; }
+.setup-check-btns button.hot:hover:not(:disabled) { filter: brightness(1.1); border-color: var(--pink); }
+
+/* JOINED: an input and the SAVE that belongs to it, drawn as one control. */
+.setup-line.joined { gap: 0; flex-wrap: nowrap; }
+.setup-line.joined input { flex: 1 1 auto; border-right: 0; }
+.setup-line.joined button { color: var(--dimmer); border-color: var(--line); }
+.setup-line.joined input:focus + button { border-color: var(--accent); color: var(--text); }
+
+/* The microphone's four short settings, two across; the wide ones stay full width. */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  column-gap: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+.setup-grid .setup-row { padding: 12px 0 6px; border-bottom: 0; }
+.setup-grid .setup-row.optional { opacity: 1; }
+
+/* The check is an ACTION on the settings above, so it sits in a panel of its own. */
+.setup-row.setup-check {
+  margin: 14px 0 12px;
+  padding: 14px 16px;
+  border: 0;
+  background: var(--bg);
+}
+.setup-check-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.setup-check-text { flex: 1 1 320px; }
+.setup-check-text b { font-size: 13px; letter-spacing: .04em; }
+.setup-check-text .setup-why { margin: 6px 0 0; }
+.setup-check-btns { display: flex; gap: 8px; }
+
+.setup-probe {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--dim);
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+.setup-probe:focus { outline: 0; color: var(--text); border-style: solid; border-color: var(--accent); }
+
+/* The way back when the status could not be read at all. Without it that state is a modal with no
+   rows, no box to type into, and no exit but F5. */
+.setup-retry {
+  padding: 7px 16px;
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  cursor: pointer;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.setup-retry:hover { border-color: var(--accent); }
+
+.setup-out { margin-top: 10px; }
+.setup-note { margin-top: 6px; }
+.setup-out .msg { font-size: 11.5px; line-height: 1.5; }
+.setup-out .msg.ok   { color: var(--accent); }
+.setup-out .msg.bad  { color: var(--red); }
+.setup-out .msg.dim  { color: var(--dim); }
+.setup-out .msg.good { color: var(--good); font-size: 12px; }
+.setup-out .tick {
+  display: inline-block;
+  width: 15px; height: 15px;
+  margin-right: 6px;
+  line-height: 15px;
+  text-align: center;
+  font-size: 10px;
+  color: #06120d;
+  background: var(--good);
+  border-radius: 50%;
+}
+.setup-out audio { display: block; width: 100%; margin: 8px 0 6px; }
+
+.setup-answer {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  max-height: 12em;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  background: #070b10;
+  border-left: 2px solid var(--accent);
+}
+
+/* The microphone check's waveform: one bar per slice of the clip, height = its peak. A flat line is
+   a dead microphone, which is the first thing this row exists to show. */
+.setup-wave {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 48px;
+  margin: 8px 0 4px;
+  padding: 0 4px;
+  background: #070b10;
+}
+.setup-wave .bar {
+  flex: 1 1 0;
+  min-width: 1px;
+  background: var(--accent);
+}
+
+.setup-where {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.setup-where:hover { text-decoration: underline; }
+
+.setup-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+}
+.setup-verdict { font-size: 11.5px; letter-spacing: .04em; }
+.setup-verdict::before { content: "\25CF"; margin-right: 10px; font-size: 9px; vertical-align: 1px; }
+.setup-verdict.ok  { color: var(--good); }
+.setup-verdict.bad { color: var(--red); }
+
+.setup-wiki { margin-left: auto; color: var(--accent); font-size: 11.5px; text-decoration: none; }
+.setup-wiki:hover { text-decoration: underline; }
+.setup-wiki + .setup-close { margin-left: 0; }
+
+.setup-close {
+  margin-left: auto;
+  padding: 8px 20px;
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  cursor: pointer;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.setup-close:hover { border-color: var(--accent); }
+
+/* HOLD TO SKIP. The gate is escapable, but leaving with keys missing is a decision, so it costs a
+   deliberate press rather than the reflex that dismisses a dialog. The fill IS the feedback: without
+   it a held button is indistinguishable from a dead one, which is the state this replaced. */
+.setup-close.skip {
+  color: var(--dim);
+  border-style: dashed;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+}
+.setup-close.skip.holding {
+  color: var(--bg);
+  background-size: 100% 100%;
+  /* Matches HOLD_MS in views/setup.js. If one moves, move the other -- the bar finishing early or
+     late is the button lying about when it will fire. */
+  transition: background-size 1200ms linear, color 1200ms step-end;
+}
+
+/* The way back in, once the gate has been satisfied and dismissed. */
+.keys-btn {
+  margin-top: 8px;
+  padding: 5px 10px;
+  width: 100%;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: .14em;
+  cursor: pointer;
+  color: var(--dim);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.keys-btn:hover { color: var(--text); border-color: var(--accent); }

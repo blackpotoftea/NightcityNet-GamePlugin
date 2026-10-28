@@ -1,0 +1,338 @@
+{
+  "$comment": [
+    "WHERE TO TAKE SOMEONE. The canonical service categories a companion can be asked for in",
+    "words -- 'let's grab food', 'I need a ripperdoc' -- and what has to be indexed for those",
+    "words to land on the right one.",
+    "",
+    "`canonical` is the game's OWN label, harvested from live map pins into data/mappin_names.json",
+    "(the count in `seen` is how many pins carried that label on the harvested save). `kind` is the",
+    "poi_grid.bin kind the offline bake assigns, so a resolved category can be turned straight into",
+    "a radius query via NCN_PoiNear.",
+    "",
+    "`seen: 0` means the game puts NO map pin on this category, so no harvest can ever count it --",
+    "not that it is rare. Convenience Store is the case: its POIs come from branded signage meshes",
+    "in the sector dump (tools/bake_poi_grid.py, CONVENIENCE_BRANDS), which the map never pins.",
+    "",
+    "WHY THE GLOSS EXISTS. The index side of this problem is two words -- 'Food', 'Ripperdoc' -- and",
+    "nobody says either of them. They say 'I'm starving' or 'my arm needs an upgrade'. A category",
+    "name alone therefore has almost nothing to match against, whatever retriever sits on top; this",
+    "is docs/research/usearch-vector-search.md section 6a, 'you cannot embed a slug'. `gloss` and",
+    "`aliases` are the searchable text that section says has to be authored, and",
+    "native/tests/test_poi_semantics.cpp measures exactly how much they buy.",
+    "",
+    "Keep aliases to how a PERSON asks for the thing. They are not synonyms of the label, they are",
+    "requests. 'ripperdoc' does not need 'ripperdoc' in its aliases; it needs 'chrome', 'implant',",
+    "'my arm is glitching'.",
+    "",
+    "A DIAGNOSIS THAT WAS WRONG, recorded so nobody repeats it. The last failing query was",
+    "\"let's grab a coffee\" -> Bar, and it was blamed on word statistics: English rates the verb",
+    "'grab' as rarer than 'coffee', so the shared verb looked like it was outweighing the noun. It",
+    "was not. It was a HASH COLLISION -- the placeholder embedder was 256-wide and unrelated terms",
+    "were sharing slots ('a station' scored 0.66 against a coffee query). Widening to 1024 took the",
+    "synonym tier to 22/22. Two consequences: the aliases here are fine as written, and a corpus",
+    "much larger than these ~17 categories should re-sweep the width",
+    "(test_poi_semantics ... --dims N) instead of assuming 1024 still holds."
+  ],
+  "version": 1,
+  "categories": [
+    {
+      "canonical": "Food",
+      "kind": "food",
+      "noun": "food place",
+      "seen": 21,
+      "gloss": "somewhere to eat -- a diner, a noodle stand, a ramen bar, a food kiosk, street food",
+      "aliases": [
+        "grab food",
+        "grab a bite",
+        "get something to eat",
+        "i am hungry",
+        "i am starving",
+        "noodles",
+        "ramen",
+        "coffee",
+        "breakfast",
+        "lunch",
+        "dinner",
+        "a meal",
+        "somewhere to eat",
+        "food stall",
+        "burrito",
+        "sushi"
+      ]
+    },
+    {
+      "canonical": "Bar",
+      "kind": "bar",
+      "noun": "bar",
+      "seen": 17,
+      "gloss": "a bar or club to drink in -- booze, a bartender, music, somewhere to sit and talk",
+      "aliases": [
+        "get a drink",
+        "grab a beer",
+        "a shot of something",
+        "somewhere to drink",
+        "a club",
+        "a pub",
+        "buy you a drink",
+        "whiskey",
+        "tequila",
+        "let us go dancing",
+        "somewhere loud",
+        "the bartender"
+      ]
+    },
+    {
+      "canonical": "Ripperdoc",
+      "kind": "ripperdoc",
+      "noun": "ripperdoc",
+      "seen": 14,
+      "gloss": "a ripperdoc who installs and repairs cyberware -- chrome, implants, an operating system upgrade",
+      "aliases": [
+        "new chrome",
+        "install an implant",
+        "cyberware",
+        "my arm is glitching",
+        "upgrade my optics",
+        "get chromed up",
+        "a new deck",
+        "my implants need work",
+        "somebody to cut me open",
+        "wire me up"
+      ]
+    },
+    {
+      "canonical": "Medpoint",
+      "kind": "clinic",
+      "noun": "medpoint",
+      "seen": 12,
+      "gloss": "a medpoint or trauma clinic for wounds -- bandages, inhalers, patching someone up",
+      "aliases": [
+        "i am hurt",
+        "i am bleeding",
+        "patch me up",
+        "need a medic",
+        "first aid",
+        "get healed",
+        "a doctor",
+        "trauma team",
+        "meds",
+        "an inhaler"
+      ]
+    },
+    {
+      "canonical": "Weapon Shop",
+      "kind": "weapons",
+      "noun": "gun shop",
+      "seen": 14,
+      "gloss": "a gun shop selling firearms, ammunition and weapon mods",
+      "aliases": [
+        "buy a gun",
+        "need a pistol",
+        "more ammo",
+        "a rifle",
+        "a shotgun",
+        "gun store",
+        "weapon mods",
+        "restock on bullets",
+        "something with more stopping power"
+      ]
+    },
+    {
+      "canonical": "Melee Weapon Vendor",
+      "kind": "weapons",
+      "noun": "melee weapon vendor",
+      "seen": 5,
+      "gloss": "a vendor selling blades and blunt weapons -- katanas, machetes, bats, knuckles",
+      "aliases": [
+        "a katana",
+        "a blade",
+        "a machete",
+        "a baseball bat",
+        "something sharp",
+        "a knife"
+      ]
+    },
+    {
+      "canonical": "Clothing",
+      "kind": "clothing",
+      "noun": "clothing store",
+      "seen": 17,
+      "gloss": "a clothing store -- jackets, boots, streetwear, somewhere to change your look",
+      "aliases": [
+        "new clothes",
+        "need a jacket",
+        "buy some boots",
+        "go shopping for clothes",
+        "a new outfit",
+        "change my look",
+        "something to wear",
+        "fashion"
+      ]
+    },
+    {
+      "canonical": "Junk Shop",
+      "kind": "vendor",
+      "noun": "shop",
+      "seen": 10,
+      "gloss": "a junk shop that buys scrap and sells odds and ends",
+      "aliases": [
+        "sell this junk",
+        "offload some scrap",
+        "get rid of this loot",
+        "sell my stuff",
+        "trade in some parts",
+        "a pawn shop"
+      ]
+    },
+    {
+      "canonical": "Netrunner",
+      "kind": "vendor",
+      "noun": "netrunner",
+      "seen": 4,
+      "gloss": "a netrunner selling quickhacks, daemons and cyberdeck software",
+      "aliases": [
+        "buy quickhacks",
+        "a new cyberdeck",
+        "daemons",
+        "netrunning software",
+        "hacking gear"
+      ]
+    },
+    {
+      "canonical": "Fixer",
+      "kind": "vendor",
+      "noun": "fixer",
+      "seen": 3,
+      "gloss": "a fixer who hands out gigs and pays for work",
+      "aliases": [
+        "find us a gig",
+        "need work",
+        "who is hiring",
+        "a job",
+        "somebody with contracts"
+      ]
+    },
+    {
+      "canonical": "Joytoy",
+      "kind": "vendor",
+      "noun": "joytoy",
+      "seen": 3,
+      "gloss": "a joytoy offering paid company",
+      "aliases": [
+        "a joytoy",
+        "hooker",
+        "prostitue",
+        "paid company",
+        "somebody for the night"
+      ]
+    },
+    {
+      "canonical": "Fast Travel",
+      "kind": "fasttravel",
+      "list": false,
+      "noun": "fast-travel point",
+      "seen": 44,
+      "gloss": "a fast travel terminal for crossing the city quickly",
+      "aliases": [
+        "travel across town",
+        "get there fast",
+        "a fast travel point",
+        "skip the drive",
+        "jump across the city"
+      ]
+    },
+    {
+      "canonical": "NCART Station",
+      "kind": "fasttravel",
+      "list": false,
+      "noun": "metro station",
+      "seen": 4,
+      "gloss": "an NCART metro station -- the subway, the train",
+      "aliases": [
+        "take the metro",
+        "the subway",
+        "catch a train",
+        "the ncart",
+        "a station"
+      ]
+    },
+    {
+      "canonical": "Hotel",
+      "kind": "hotel",
+      "noun": "hotel",
+      "seen": 0,
+      "gloss": "a hotel or motel -- a room for the night, somewhere that is not home and asks no questions",
+      "aliases": [
+        "a hotel",
+        "a motel",
+        "a room for the night",
+        "somewhere to sleep",
+        "get a room",
+        "somewhere private",
+        "a bed that is not mine",
+        "lie low somewhere"
+      ]
+    },
+    {
+      "canonical": "Apartment for Rent",
+      "kind": "residence",
+      "noun": "apartment for rent",
+      "seen": 4,
+      "gloss": "an apartment available to rent -- a place to live, a bed, somewhere to crash",
+      "aliases": [
+        "rent a place",
+        "somewhere to live",
+        "a new apartment",
+        "somewhere to crash",
+        "a bed for the night",
+        "our own place"
+      ]
+    },
+    {
+      "canonical": "Drop Point",
+      "kind": "vendor",
+      "list": false,
+      "noun": "drop point",
+      "seen": 74,
+      "gloss": "a drop point locker for delivering goods and picking up payment",
+      "aliases": [
+        "drop off the package",
+        "a locker",
+        "leave it at the drop",
+        "collect the payment"
+      ]
+    },
+    {
+      "canonical": "AUTOFIXER Terminal",
+      "kind": "vendor",
+      "list": false,
+      "noun": "vending terminal",
+      "seen": 18,
+      "gloss": "an autofixer vending terminal that sells gear from a machine",
+      "aliases": [
+        "a vending machine",
+        "buy from a terminal",
+        "an autofixer"
+      ]
+    },
+    {
+      "canonical": "Convenience Store",
+      "kind": "convenience",
+      "noun": "convenience store",
+      "seen": 0,
+      "gloss": "a small corner shop for everyday things -- smokes, batteries, painkillers, a cold soda out of the cooler; somewhere you duck in, buy, and leave",
+      "aliases": [
+        "a corner store",
+        "a convenience store",
+        "a 24 hour shop",
+        "pick up some smokes",
+        "buy cigarettes",
+        "grab some supplies",
+        "i need to pick up a few things",
+        "a mini mart",
+        "a bodega",
+        "somewhere open late"
+      ]
+    }
+  ]
+}

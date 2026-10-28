@@ -1,0 +1,122 @@
+/* status: the event log and the stores table. */
+/* ---------------- events ---------------- */
+
+
+.events { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; min-height: 0; }
+.events li { display: flex; gap: 10px; padding: 7px 14px; border-bottom: 1px solid var(--line2); font-size: 12px; }
+.events time { font-family: var(--mono); font-size: 10.5px; color: var(--dimmer); flex: none; width: 58px; }
+/* 72px, not 62: the widest label is "narration". A type that does not fit wraps its row and the
+   whole log loses its columns, so this is sized to the longest EV_TYPES label, not to the average. */
+.events .type { font-family: var(--mono); font-size: 10px; flex: none; width: 72px; text-align: center; border-radius: 3px; padding: 1px 4px; height: 16px; }
+/* WHO the event is about, as a fixed column so names line up down the log. 176px, not 100: the
+   column carries "A -> B" when a line is aimed at someone, and the cast's two-word names ("Panam
+   Palmer -> Judy Alvarez") are what it is sized to; anything longer ellipsizes, with the npcId on
+   hover. Empty for events with no subject (tick, gm with no speaker) -- the gap keeps the body
+   column aligned. */
+.events .npc { font-weight: 600; color: #e6eaf2; flex: none; width: 176px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The addressee is the quieter half of the pair: same column, so the speaker still reads first. */
+.events .npc .to { font-weight: 400; color: var(--dim); }
+.events .body { color: #c4cad6; overflow-wrap: anywhere; min-width: 0; }
+/* The turn-end row's delete (npc-memory-panel.md §4c): pushed right, wraps under the body when narrow. */
+.events .ev-forget { margin-left: auto; flex: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--dim); font-size: 11px; }
+.events .ev-forget select { background: var(--panel2, #141922); color: var(--text); border: 1px solid var(--line); border-radius: 3px; font-size: 11px; }
+.events .ev-forget-said { color: var(--dim); }
+/* "last 30s / 1m / 5m" + delete in the stream's head. Red, so it never reads like `clear`, which only
+   empties the list on screen; armed it is the filled red confirm. */
+.ev-forget-recent { display: inline-flex; align-items: center; gap: 4px; color: var(--dim); font-size: 11px; }
+.ev-forget-recent select { background: var(--panel2, #141922); color: var(--text); border: 1px solid var(--line); border-radius: 3px; font-size: 11px; }
+.ev-forget-recent button.ev-forget-del { color: var(--red); border-color: rgba(226,100,92,.45); }
+.ev-forget-recent button.ev-forget-del.armed { color: #0b0d12; background: var(--red); border-color: var(--red); font-weight: 600; }
+.ev-forget-recent .ev-forget-said { color: var(--dim); margin-left: 4px; }
+
+/* ---------------- the type filter, which doubles as the legend ---------------- */
+
+/* flex: none + wrap: the row grows downward as types appear and never steals height from the log. */
+.ev-filter {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  padding: 8px 14px; border-bottom: 1px solid var(--line); flex: none;
+}
+/* Colour comes from EV_TYPES, inline. What is here is only the shape. */
+.ev-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0;
+  padding: 2px 7px; border-radius: 9px;
+}
+.ev-chip .n { opacity: .65; font-size: 9px; }
+/* OFF is the quiet state, not a disabled one -- it still reports its count, because "hidden" and
+   "not happening" must never look the same. */
+.ev-chip.off { color: var(--dimmer); border-color: var(--line); background: transparent; opacity: .55; }
+.ev-chip.off:hover { opacity: 1; }
+
+.empty { color: var(--dimmer); font-style: italic; margin: 10px 14px; }
+
+/* ---------------- the party card ---------------- */
+/* The EVENT STREAM's shape on purpose: .card + .card-head, so the title, rule and border come from
+   base.css. `flex: none` so the log below keeps the remaining height. */
+.party-strip { flex: none; }
+/* auto-fill, not a fixed count: one companion must not stretch across the window, and four must wrap
+   rather than shrink their bars into slivers. */
+.party-blocks {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px; padding: 12px 14px;
+}
+/* A sheet, not a card: it sits inside the panel, so a quieter surface and a hairline. .card in
+   .card reads as a bug. */
+.party-sheet {
+  padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+  background: rgba(255,255,255,.02); border: 1px solid var(--line2); border-radius: 4px;
+}
+.party-who { display: flex; align-items: baseline; gap: 8px; }
+.party-who b { font-size: 13px; font-weight: 600; color: var(--text); }   /* the name, read first */
+.party-how { font-family: var(--mono); font-size: 10px; color: var(--dimmer); margin-left: auto; }
+/* Why there are no bars. Italic and dim so it never reads as a value. */
+.party-why { margin: 0; font-size: 11px; font-style: italic; color: var(--dimmer); }
+
+/* The roster verbs. `gap` rather than per-button margins so the row cannot collapse or double. */
+.party-verbs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.party-verb {
+  font: inherit; font-size: 11px; padding: 2px 7px; cursor: pointer;
+  color: var(--fg); background: var(--panel2); border: 1px solid var(--line); border-radius: 3px;
+}
+.party-verb:hover:not(:disabled) { border-color: var(--accent); }
+/* DISABLED IS "WAITING FOR THE GAME THREAD", not "not allowed" -- the POST only ever answers queued. */
+.party-verb:disabled { opacity: .5; cursor: progress; }
+/* Empty until a verb answers, and it holds its line so the card does not jump when one does. */
+.party-said { margin: 4px 0 0; font-size: 11px; color: var(--dimmer); min-height: 1.2em; }
+.party-said.bad { color: var(--bad, #e06c6c); }
+
+.vbar { display: flex; align-items: center; gap: 8px; }
+.vbar-k { font-family: var(--mono); font-size: 10px; color: var(--dimmer); width: 34px; flex: none; }
+/* Tall enough to hold its own label: the number sits INSIDE the bar, so 6px no longer does. */
+.vbar-track {
+  position: relative; flex: 1; min-width: 0; height: 14px; border-radius: 3px;
+  background: rgba(255,255,255,.06); overflow: hidden;
+}
+.vbar-fill { display: block; height: 100%; border-radius: 3px; opacity: .55; }
+/* One colour per pool, so a glance tells them apart without reading the labels. Health is the odd
+   one out on purpose: it is the only bar whose LOW end is the story, so it gets the alarm colour. */
+.vbar-fill.hp     { background: var(--red); }
+.vbar-fill.stam   { background: var(--good); }
+.vbar-fill.ram    { background: var(--accent); }
+.vbar-fill.shield { background: var(--purple); }
+/* Over the fill. The shadow is what carries it across the filled/empty boundary, which no single
+   colour would. */
+.vbar-v {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 6px; font-family: var(--mono); font-size: 10px; color: var(--text);
+  text-shadow: 0 0 3px rgba(0,0,0,.9);
+}
+
+.kv { display: grid; grid-template-columns: 76px 1fr; gap: 4px 12px; margin: 0; padding: 12px 14px; overflow: auto; }
+.kv dt { color: var(--dimmer); }
+.kv dd { margin: 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: 11px; }
+.kv dd.ok { color: var(--accent); } .kv dd.bad { color: var(--red); } .kv dd.warn { color: var(--amber); }
+.kv dd.path { color: var(--dimmer); font-size: 10px; }
+
+button {
+  font: 11px/1 var(--sans); color: var(--dim);
+  background: transparent; border: 1px solid var(--line);
+  border-radius: 3px; padding: 3px 8px; cursor: pointer;
+}
+button:hover { color: var(--text); border-color: var(--dim); }
+button.on { color: #06232a; background: var(--accent); border-color: var(--accent); }

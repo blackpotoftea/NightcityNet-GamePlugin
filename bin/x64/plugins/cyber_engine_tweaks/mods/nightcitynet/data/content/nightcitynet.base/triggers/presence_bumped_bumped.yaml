@@ -1,0 +1,13 @@
+name: presence_bumped_bumped
+description: "someone kept walking into them"
+eventCriteria:
+  eventType: "presence.bumped"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "bumped" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    ({{ event_json.bumperName }} has walked into you {{ event_json.count }} times in the last {{ event_json.seconds }} seconds{{ event_json.speedLine }}.)
+nightcitynet:
+  who: ["bumped"]

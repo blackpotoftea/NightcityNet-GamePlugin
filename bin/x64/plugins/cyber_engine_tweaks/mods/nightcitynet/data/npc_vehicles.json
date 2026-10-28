@@ -1,0 +1,219 @@
+{
+  "_source": "base\\quest\\character_vehicles\\*.ent, via WolvenKit extract + convert serialize",
+  "_tool": "tools/bake_npc_vehicles.py",
+  "_doc": "docs/research/cast-vehicles.md; docs/design/npc-journey-legs.md \"Who has a car\"",
+  "_warning": "`record` on a baked row is the ASSET FAMILY read off the entity, NOT the TweakDB record SpawnVehicleNearV takes. They differ -- Panam's entity says _nomad, her spawnable record is _ncu_player. ONLY confidence==\"verified\" rows are safe to spawn. Everything else is a lead, and a wrong car is a confident, visible, wrong claim about a character the player knows.",
+  "_kind": "SPAWN ONLY kind==\"personal\". Being in character_vehicles\\ under somebody's name does not make a vehicle theirs -- the folder also holds quest props from their arc. Panam has exactly ONE car; panam_panzer (the Basilisk) and panam_army_truck are Aldecaldo quest vehicles, and filing them as hers would have had her turning up to meet V in a tank. \"unknown\" means the call has not been made.",
+  "_record_test": "A candidate record can be checked offline without spawning: TweakDBID = (len << 32) | crc32(name), little-endian, searched in r6/cache/tweakdb.bin (the .bin stores hashes, never strings). Formula from tools/npc_placements.py.",
+  "_confidence": {
+    "certain": 9,
+    "kind:personal": 13,
+    "ranked": 9,
+    "ambiguous": 3,
+    "kind:quest": 6,
+    "kind:unknown": 2,
+    "verified": 3
+  },
+  "vehicles": {
+    "delamain": [
+      {
+        "record": "v_standard2_villefort_cortes",
+        "entity": "delamain_cab",
+        "kind": "personal",
+        "confidence": "certain"
+      }
+    ],
+    "jackie": [
+      {
+        "record": "v_sportbike2_arch_nemesis",
+        "entity": "jackie_bike",
+        "kind": "personal",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_sportbike1_yaiba_kusanagi"
+        ]
+      },
+      {
+        "record": "",
+        "entity": "jackies_old_car",
+        "kind": "quest",
+        "confidence": "ambiguous",
+        "note": "no vehicle asset referenced -- likely a placeholder entity"
+      }
+    ],
+    "johnny": [
+      {
+        "record": "v_sport2_porsche_911turbo",
+        "entity": "johnny_car",
+        "kind": "personal",
+        "confidence": "certain"
+      }
+    ],
+    "judy": [
+      {
+        "record": "Vehicle.judy_van",
+        "appearance": "villefort_columbus__basic_judys_van",
+        "entity": "judy_van",
+        "kind": "personal",
+        "confidence": "verified",
+        "note": "confirmed in game 2026-10-22: the record carries her livery; she walked to it, drove and parked. The bake reads the asset family (v_standard25_villefort_columbus), which spawns a plain Columbus."
+      }
+    ],
+    "kerry": [
+      {
+        "record": "v_sport1_rayfield_aerondight",
+        "entity": "kerry_vehicle",
+        "kind": "personal",
+        "confidence": "certain"
+      },
+      {
+        "record": "v_standard2_thorton_galena",
+        "entity": "kerry_vehicle_sq017",
+        "kind": "quest",
+        "confidence": "certain"
+      }
+    ],
+    "mitch": [
+      {
+        "record": "v_standard2_thorton_galena",
+        "entity": "mitch_vehicle",
+        "kind": "personal",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_standard3_thorton_mackinaw"
+        ]
+      }
+    ],
+    "panam": [
+      {
+        "record": "Vehicle.v_standard3_thorton_mackinaw_ncu_player",
+        "appearance": "thorton_mackinaw_nomad_panams_truck",
+        "entity": "panam_vehicle",
+        "kind": "personal",
+        "confidence": "verified",
+        "note": "confirmed in game; cet/npc/AIControl.lua:621. The bake reads the asset family (_nomad) from the entity -- that record exists but is not the one that spawns her truck with her decals."
+      },
+      {
+        "record": "",
+        "entity": "panam_army_truck",
+        "kind": "quest",
+        "confidence": "ambiguous",
+        "alternatives": [
+          "v_standard3_chevalier_emperor",
+          "v_010_v_tek"
+        ],
+        "note": "tied on count; needs an eye on the entity or in game"
+      },
+      {
+        "record": "",
+        "entity": "panam_panzer",
+        "kind": "quest",
+        "confidence": "ambiguous",
+        "alternatives": [
+          "v_standard2_villefort_cortes",
+          "v_standard2_thorton_galena"
+        ],
+        "note": "tied on count; needs an eye on the entity or in game"
+      }
+    ],
+    "reginald": [
+      {
+        "record": "v_standard2_villefort_cortes",
+        "entity": "reginalds_vehicle",
+        "kind": "personal",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_standard2_thorton_galena"
+        ]
+      }
+    ],
+    "rogue": [
+      {
+        "record": "v_sportbike1_yaiba_kusanagi",
+        "entity": "rogue_bike",
+        "kind": "unknown",
+        "confidence": "certain"
+      },
+      {
+        "record": "v_sport2_quadra_type66",
+        "entity": "rogue_car",
+        "kind": "personal",
+        "confidence": "certain"
+      }
+    ],
+    "santiago": [
+      {
+        "record": "v_sportbike3_brennan_apollo",
+        "entity": "santiago_bike",
+        "kind": "personal",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_sportbike1_yaiba_kusanagi"
+        ]
+      },
+      {
+        "record": "v_standard25_villefort_columbus",
+        "entity": "sq027_santiago_truck",
+        "kind": "quest",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_standard2_thorton_galena"
+        ]
+      }
+    ],
+    "saul": [
+      {
+        "record": "v_sportbike1_yaiba_kusanagi",
+        "entity": "saul_bike",
+        "kind": "personal",
+        "confidence": "certain"
+      }
+    ],
+    "sobchak": [
+      {
+        "record": "v_standard3_thorton_mackinaw",
+        "entity": "sobchak_car",
+        "kind": "personal",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_standard2_thorton_galena"
+        ]
+      },
+      {
+        "record": "v_standard2_villefort_cortes",
+        "entity": "sobchak_ncpd_vehicle",
+        "kind": "quest",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_standard2_thorton_galena"
+        ]
+      }
+    ],
+    "takemura": [
+      {
+        "record": "v_sport2_mizutani_shion",
+        "entity": "takemura_car",
+        "kind": "personal",
+        "confidence": "certain"
+      },
+      {
+        "record": "v_standard25_villefort_columbus",
+        "entity": "takemura_van",
+        "kind": "unknown",
+        "confidence": "ranked",
+        "alternatives": [
+          "v_standard2_thorton_galena"
+        ]
+      }
+    ],
+    "claire": [
+      {
+        "record": "Vehicle.sq024_claire_truck",
+        "entity": "sq024_claire_truck",
+        "kind": "personal",
+        "confidence": "verified",
+        "note": "confirmed in game 2026-10-22: spawns as v_standard3_thorton_mackinaw_nomad__basic_01_deathrace_01 (the Beast) from its sq024 entity, with no appearance on the record; she walked to it, drove and parked."
+      }
+    ]
+  }
+}

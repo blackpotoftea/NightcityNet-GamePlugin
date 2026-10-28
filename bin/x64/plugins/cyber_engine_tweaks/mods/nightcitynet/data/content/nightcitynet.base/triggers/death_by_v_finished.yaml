@@ -1,0 +1,15 @@
+name: death_by_v_finished
+description: "V finished off someone already down"
+eventCriteria:
+  eventType: "death"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "by_v_finished" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if named %}(V has just beaten {{ event_json.who }} down and killed them on the ground, in front of you){% else %}{% if reader.hardened %}(V has just beaten {{ event_json.who }} down and then killed them where they lay, in front of you. You have seen killing before -- finishing somebody who is already down is a different thing, and V did it with you standing there.){% else %}(V has just beaten {{ event_json.who }} down and then killed them where they lay, in front of you. They were not fighting back by then.){% endif %}{% endif %}
+nightcitynet:
+  who: ["partner", "party", "named"]
+  window_s: 5
+  holdInFight: true

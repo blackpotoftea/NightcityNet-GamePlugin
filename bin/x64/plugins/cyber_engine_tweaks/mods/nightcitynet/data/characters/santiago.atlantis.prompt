@@ -1,0 +1,5 @@
+{% block player %}Johnny{% endblock %}
+
+{% block knowsV %}false{% endblock %}
+
+{% block memoryOf %}johnny{% endblock %}

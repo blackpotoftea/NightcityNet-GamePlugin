@@ -1,0 +1,153 @@
+{
+  "$comment": [
+    "WHAT V IS ASKING A SHOPKEEPER FOR. The kinds a vendor's shelf renders (npc/VendorStock.TypeNoun)",
+    "and the words a person uses to ask for one, so a request can be turned into a bias on which",
+    "lines reach the prompt.",
+    "",
+    "WHY THIS EXISTS. A vendor prompt carries a capped SAMPLE of the catalogue -- 64 of Vik's 141",
+    "lines. Measured 2026-08-29: V asked what he had for the brain, two frontal-cortex rows were in",
+    "the sample, and he said 'that's all I've got for the frontal cortex' -- true of the list, false",
+    "of the shop. The fix is not a bigger list, it is putting the RIGHT lines in it.",
+    "",
+    "`kind` is the exact string TypeNoun emits, or a fragment of one, so a resolved category can bias",
+    "VendorStock.Sample directly. `gloss` and `aliases` are the searchable text: the index side of",
+    "this problem is two words -- 'handgun', 'arms cyberware' -- and nobody says either of them.",
+    "docs/research/usearch-vector-search.md section 6a: you cannot embed a slug.",
+    "",
+    "KEEP ALIASES TO HOW A PERSON ASKS -- and to how they ask FOR SOMETHING, not to how they describe",
+    "a condition. Measured 2026-08-29: the first cut wrote 'I run out of breath' and 'my back is",
+    "going', which are statements, so ordinary sympathy at a counter matched them. 'you look tired'",
+    "scored 0.438 against the cardiovascular row and 'I'll come back later' 0.364 against the",
+    "musculoskeletal one, leaving 0.011 of separation from a genuine request -- noise, not a floor.",
+    "",
+    "So every alias here carries a PURCHASE FRAME: 'sell me', 'got', 'I want', 'something for'. A bare",
+    "symptom belongs in the gloss, where it helps recall without competing for small talk.",
+    "",
+    "AND NO ALIAS MAY HANG ON ONE COMMON WORD. 'a long gun' matched 'long night?' at 0.431 on the",
+    "adjective alone. If removing the domain word leaves an ordinary English phrase, it is not an",
+    "alias, it is a trap.",
+    "",
+    "SAME GATING RULE AS POIs. A vector search always returns something, so a similarity floor is what",
+    "keeps 'how's business?' from biasing the shelf toward grenades -- world/NearbyResolver.h states",
+    "it for the POI side and tools/stock_embed_eval.py measures where it should sit here."
+  ],
+  "categories": [
+    {
+      "kind": "frontal cortex",
+      "gloss": "brain implants: memory, processing, cyberdeck RAM, mental speed, recall, multitasking",
+      "aliases": ["something for my head", "sell me brain chrome", "something to make me think faster",
+                  "an implant for my memory", "upgrade my headspace", "I want more processing power",
+                  "something for the cortex", "cyberware for my brain"]
+    },
+    {
+      "kind": "operating system",
+      "gloss": "cyberdecks, sandevistan, berserk -- the core system that runs everything else",
+      "aliases": ["got a cyberdeck", "I want a sandevistan", "berserk", "an OS",
+                  "something to slow down time", "I want to run quickhacks", "new operating system"]
+    },
+    {
+      "kind": "arms",
+      "gloss": "arm cyberware: mantis blades, gorilla arms, monowire, projectile launcher, punching",
+      "aliases": ["something for my arms", "sell me mantis blades", "got gorilla arms",
+                  "I want a monowire", "I want blades in my arms", "cyberware for my hands",
+                  "something to make my punches hurt"]
+    },
+    {
+      "kind": "legs",
+      "gloss": "leg cyberware: double jump, silent landing, charged jump, wrecked knees, climbing",
+      "aliases": ["something for my legs", "I want to jump higher", "an implant to land quietly",
+                  "can you do anything for my knees", "something to get me on that roof",
+                  "sell me a double jump"]
+    },
+    {
+      "kind": "eyes",
+      "gloss": "ocular cyberware: kiroshi optics, target analysis, scanning, night vision, failing sight",
+      "aliases": ["something for my eyes", "got kiroshi optics", "I want to see in the dark",
+                  "sell me better optics", "an implant to scan people", "new eyes"]
+    },
+    {
+      "kind": "integumentary",
+      "gloss": "skin and armour: subdermal plating, pain editor, heat and bullet resistance",
+      "aliases": ["armour under my skin", "got subdermal plating", "something to take a hit",
+                  "an implant so bullets hurt less", "sell me some plating"]
+    },
+    {
+      "kind": "cardiovascular",
+      "gloss": "circulatory cyberware: blood pump, stamina, health regeneration, running out of breath",
+      "aliases": ["something for my heart", "an implant for stamina", "sell me a blood pump",
+                  "something so I don't gas out", "cyberware to heal faster after a hit"]
+    },
+    {
+      "kind": "nervous",
+      "gloss": "nervous system: reflexes, kerenzikov, reaction speed, slow reactions",
+      "aliases": ["something for faster reflexes", "got a kerenzikov", "an implant to react quicker",
+                  "something to slow things down when I aim", "cyberware for my nerves"]
+    },
+    {
+      "kind": "musculoskeletal",
+      "gloss": "skeleton and muscle: bone reinforcement, carry weight, melee strength, bad back",
+      "aliases": ["something to reinforce my bones", "an implant so I can carry more",
+                  "got bone lacing", "cyberware to make me stronger", "work on my skeleton"]
+    },
+    {
+      "kind": "handgun",
+      "gloss": "pistols, revolvers, sidearms, concealable guns",
+      "aliases": ["sell me a pistol", "got a handgun", "a gun small enough to carry",
+                  "sell me a sidearm", "got a revolver", "a pistol for close work"]
+    },
+    {
+      "kind": "rifle",
+      "gloss": "assault rifles and other long guns for open firefights",
+      "aliases": ["got a rifle", "sell me an assault rifle", "a rifle with range",
+                  "a rifle for a firefight"]
+    },
+    {
+      "kind": "submachine gun",
+      "gloss": "SMGs: high rate of fire, close quarters",
+      "aliases": ["an SMG", "a submachine gun", "something that sprays",
+                  "high rate of fire", "spray and pray"]
+    },
+    {
+      "kind": "shotgun",
+      "gloss": "shotguns and scatterguns: close range, hits hard, doorways, stopping power",
+      "aliases": ["got a shotgun", "a gun for doorways", "sell me a scattergun",
+                  "something that hits hard up close", "a gun to blow a hole in someone"]
+    },
+    {
+      "kind": "sniper rifle",
+      "gloss": "sniper and precision rifles, long range",
+      "aliases": ["a sniper", "something for long range", "I want to shoot from a roof",
+                  "a precision rifle"]
+    },
+    {
+      "kind": "smart",
+      "gloss": "smart weapons: the gun does the aiming, needs a smart link",
+      "aliases": ["a smart gun", "something that aims for me", "smart link",
+                  "guided rounds", "I can't aim"]
+    },
+    {
+      "kind": "mod",
+      "gloss": "weapon and clothing modifications: scopes, silencers, muzzles, fabric enhancers",
+      "aliases": ["a scope", "a silencer", "a suppressor", "mods for my gun",
+                  "something to bolt on", "an attachment", "a muzzle brake"]
+    },
+    {
+      "kind": "ammo",
+      "gloss": "ammunition of every calibre",
+      "aliases": ["I'm out of ammo", "some rounds", "ammunition", "bullets",
+                  "top me up on shells"]
+    },
+    {
+      "kind": "grenade",
+      "gloss": "throwables: frag, flashbang, incendiary",
+      "aliases": ["got any grenades", "something to throw", "a flashbang",
+                  "frags", "I want to clear a room"]
+    },
+    {
+      "kind": "consumable",
+      "gloss": "healing items and boosters: inhalers, injectors, maxdoc, bounce back, stims",
+      "aliases": ["sell me a health item", "got maxdoc", "got bounce back",
+                  "something to patch me up", "sell me some stims", "got an inhaler"]
+    }
+  ]
+}

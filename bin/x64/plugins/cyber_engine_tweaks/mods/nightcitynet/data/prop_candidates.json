@@ -1,0 +1,1101 @@
+{
+  "_comment": "Vanilla Items.* consumables grouped by APPEARANCE -- the candidate list for the prop probe (cet/probe/PropProbe.lua). `for` is a grip hint (which of our anim rows the family could serve), never a filter. Regenerate with tools/harvest_prop_candidates.py. Source of the grouping: Consumable Animations tweak yaml; no mod file is copied and it is not a runtime dependency.",
+  "families": [
+    {
+      "family": "_control",
+      "for": [],
+      "items": [
+        "Items.cigarette_i_stick",
+        "Items.crowd_cigarette_i_stick",
+        "Items.cellphone",
+        "Items.dp77_bagofdicks_regular"
+      ]
+    },
+    {
+      "family": "_tweakdb_named",
+      "for": [
+        "selfie",
+        "photo",
+        "record"
+      ],
+      "items": [
+        "Items.sq030_old_camera",
+        "Items.crowd_cellphone",
+        "Items.crowd_talking_cellphone",
+        "Items.pocket_mirror",
+        "Items.crowd_pocket_mirror"
+      ]
+    },
+    {
+      "family": "_crowd_guess",
+      "for": [
+        "eat",
+        "drink"
+      ],
+      "items": [
+        "Items.acoustic_guitar_a",
+        "Items.angle_polisher",
+        "Items.apparel_lighter_a",
+        "Items.beer_bottle_01",
+        "Items.beer_bottle_02",
+        "Items.beer_bottle_03",
+        "Items.beer_bottle_04",
+        "Items.bottle_i_beer_small",
+        "Items.bucket",
+        "Items.burger_half_large",
+        "Items.cardboard_homeless_sign_f",
+        "Items.cellphone",
+        "Items.ch_sniffing_drugs_001",
+        "Items.chopsticks",
+        "Items.cigar",
+        "Items.cigarette",
+        "Items.cleaning_rag_d",
+        "Items.cleaning_tool_electric_window_cleaner",
+        "Items.crate",
+        "Items.crowd_acoustic_guitar_a",
+        "Items.crowd_angle_polisher",
+        "Items.crowd_apparel_lighter_a",
+        "Items.crowd_beer_bottle_01",
+        "Items.crowd_beer_bottle_02",
+        "Items.crowd_beer_bottle_03",
+        "Items.crowd_beer_bottle_04",
+        "Items.crowd_bottle_i_beer_small",
+        "Items.crowd_bucket",
+        "Items.crowd_burger_half_large",
+        "Items.crowd_cardboard_homeless_sign_f",
+        "Items.crowd_cellphone",
+        "Items.crowd_ch_sniffing_drugs_001",
+        "Items.crowd_chopsticks",
+        "Items.crowd_cigar",
+        "Items.crowd_cigarette",
+        "Items.crowd_cleaning_rag_d",
+        "Items.crowd_cleaning_tool_electric_window_cleaner",
+        "Items.crowd_crate",
+        "Items.crowd_cyberjaw",
+        "Items.crowd_delivery_crate_d",
+        "Items.crowd_drug_inhaler",
+        "Items.crowd_duffel_bag",
+        "Items.crowd_electric_guitar_b",
+        "Items.crowd_electric_guitar_d",
+        "Items.crowd_end_of_world_sign_a_on_stick",
+        "Items.crowd_flare",
+        "Items.crowd_fries_cone",
+        "Items.crowd_fryer",
+        "Items.crowd_game_card_pack",
+        "Items.crowd_glass_c_empty",
+        "Items.crowd_glass_f_whiskey",
+        "Items.crowd_glass_f_whisky_empty",
+        "Items.crowd_gym_weights_a_dumbbell_large",
+        "Items.crowd_gym_weights_b_dumbbell_small",
+        "Items.crowd_gym_weights_c_dumbbell_small",
+        "Items.crowd_handcuffs_a",
+        "Items.crowd_handcuffs_a_closed",
+        "Items.crowd_handpan_drum",
+        "Items.crowd_head_bucket",
+        "Items.crowd_int_apparel_002__h0_001_ma_specs__silverhand",
+        "Items.crowd_int_apparel_002__umbrella_small",
+        "Items.crowd_int_containers_001__medicine_bottle_e",
+        "Items.crowd_int_dining_accessories_001__glass_e_champagne",
+        "Items.crowd_int_dining_accessories_001__kitchen_utensil_b",
+        "Items.crowd_int_electronics_001__rc_controller_a",
+        "Items.crowd_int_food_001__asian_street_food_f_a",
+        "Items.crowd_int_food_001__drink_bottle_m_whiskey_no_cap",
+        "Items.crowd_int_food_001__mixed_fast_food_i_hotdog_half",
+        "Items.crowd_int_misc_001__electric_guitar_a",
+        "Items.crowd_int_misc_001__guitar_pick",
+        "Items.crowd_int_misc_001__paint_spray_c",
+        "Items.crowd_int_public_utility_001__wall_vent_01_b",
+        "Items.crowd_int_recreation_001__game_card_a",
+        "Items.crowd_int_recreation_001__warri_board_a_stone_a",
+        "Items.crowd_int_recreation_001__ziplock_drugs_a_powder_b",
+        "Items.crowd_int_tools_001__workshop_tool_t_cutter",
+        "Items.crowd_int_tools_001__workshop_tool_welder_clip",
+        "Items.crowd_int_tools_002__workshop_tool_l_cutter",
+        "Items.crowd_int_unique_001__sq023_protest_banners_e",
+        "Items.crowd_kitchen_tray",
+        "Items.crowd_kitchen_tray_a",
+        "Items.crowd_kitchen_tray_lizzies",
+        "Items.crowd_kitchen_utensil_c",
+        "Items.crowd_laptop_bag",
+        "Items.crowd_makeup_a_eyeliner",
+        "Items.crowd_marketing_credit_chip",
+        "Items.crowd_metal_detector",
+        "Items.crowd_military_grade_laptop_a",
+        "Items.crowd_mixed_fast_food_e_burger_half",
+        "Items.crowd_mixed_fast_food_fry",
+        "Items.crowd_mop",
+        "Items.crowd_office_tool_l_pen",
+        "Items.crowd_organic_meal_j_takeout",
+        "Items.crowd_pill_a",
+        "Items.crowd_pizza_box",
+        "Items.crowd_pizza_box_stack",
+        "Items.crowd_pizza_slice",
+        "Items.crowd_pocket_mirror",
+        "Items.crowd_poor_cutlery_b_fork",
+        "Items.crowd_poor_cutlery_c_knife",
+        "Items.crowd_purse",
+        "Items.crowd_rake",
+        "Items.crowd_sniffing_drugs_001",
+        "Items.crowd_synthetic_meat_can_a",
+        "Items.crowd_synthetic_meat_can_a_open",
+        "Items.crowd_syringe",
+        "Items.crowd_tablet",
+        "Items.crowd_tablet_a_entropy",
+        "Items.crowd_tablet_b_kitsch",
+        "Items.crowd_tablet_c_neo_military",
+        "Items.crowd_tablet_d_neo_kitsch",
+        "Items.crowd_tableware_entropy_a_mug_a",
+        "Items.crowd_takeout_cup_a_small",
+        "Items.crowd_takeout_cup_f_simple_empty",
+        "Items.crowd_talking_cellphone",
+        "Items.crowd_tool_d_screwdriver",
+        "Items.crowd_tool_e_screwdriver",
+        "Items.crowd_umbrella",
+        "Items.crowd_vinyl_a",
+        "Items.crowd_vodka_glass",
+        "Items.crowd_workshop_tool_n_saw",
+        "Items.cyberjaw",
+        "Items.delivery_crate_d",
+        "Items.drug_inhaler",
+        "Items.duffel_bag",
+        "Items.electric_guitar_b",
+        "Items.electric_guitar_d",
+        "Items.end_of_world_sign_a_on_stick",
+        "Items.flare",
+        "Items.fries_cone",
+        "Items.fryer",
+        "Items.game_card_pack",
+        "Items.glass_c_empty",
+        "Items.glass_f_whiskey",
+        "Items.glass_f_whisky_empty",
+        "Items.gym_weights_a_dumbbell_large",
+        "Items.gym_weights_b_dumbbell_small",
+        "Items.gym_weights_c_dumbbell_small",
+        "Items.handcuffs_a",
+        "Items.handcuffs_a_closed",
+        "Items.handpan_drum",
+        "Items.head_bucket",
+        "Items.int_apparel_002__h0_001_ma_specs__silverhand",
+        "Items.int_apparel_002__umbrella_small",
+        "Items.int_containers_001__medicine_bottle_e",
+        "Items.int_dining_accessories_001__glass_e_champagne",
+        "Items.int_dining_accessories_001__kitchen_utensil_b",
+        "Items.int_electronics_001__rc_controller_a",
+        "Items.int_food_001__asian_street_food_f_a",
+        "Items.int_food_001__drink_bottle_m_whiskey_no_cap",
+        "Items.int_food_001__mixed_fast_food_i_hotdog_half",
+        "Items.int_misc_001__electric_guitar_a",
+        "Items.int_misc_001__guitar_pick",
+        "Items.int_misc_001__paint_spray_c",
+        "Items.int_public_utility_001__wall_vent_01_b",
+        "Items.int_recreation_001__game_card_a",
+        "Items.int_recreation_001__warri_board_a_stone_a",
+        "Items.int_recreation_001__ziplock_drugs_a_powder_b",
+        "Items.int_tools_001__workshop_tool_t_cutter",
+        "Items.int_tools_001__workshop_tool_welder_clip",
+        "Items.int_tools_002__workshop_tool_l_cutter",
+        "Items.int_unique_001__sq023_protest_banners_e",
+        "Items.kitchen_tray",
+        "Items.kitchen_tray_a",
+        "Items.kitchen_tray_lizzies",
+        "Items.kitchen_utensil_c",
+        "Items.laptop_bag",
+        "Items.makeup_a_eyeliner",
+        "Items.marketing_credit_chip",
+        "Items.metal_detector",
+        "Items.military_grade_laptop_a",
+        "Items.mixed_fast_food_e_burger_half",
+        "Items.mixed_fast_food_fry",
+        "Items.mop",
+        "Items.office_tool_l_pen",
+        "Items.organic_meal_j_takeout",
+        "Items.pill_a",
+        "Items.pizza_box",
+        "Items.pizza_box_stack",
+        "Items.pizza_slice",
+        "Items.pocket_mirror",
+        "Items.poor_cutlery_b_fork",
+        "Items.poor_cutlery_c_knife",
+        "Items.purse",
+        "Items.rake",
+        "Items.sniffing_drugs_001",
+        "Items.synthetic_meat_can_a",
+        "Items.synthetic_meat_can_a_open",
+        "Items.syringe",
+        "Items.tablet",
+        "Items.tablet_a_entropy",
+        "Items.tablet_b_kitsch",
+        "Items.tablet_c_neo_military",
+        "Items.tablet_d_neo_kitsch",
+        "Items.tableware_entropy_a_mug_a",
+        "Items.takeout_cup_a_small",
+        "Items.takeout_cup_f_simple_empty",
+        "Items.talking_cellphone",
+        "Items.tool_d_screwdriver",
+        "Items.tool_e_screwdriver",
+        "Items.umbrella",
+        "Items.vinyl_a",
+        "Items.vodka_glass",
+        "Items.workshop_tool_n_saw"
+      ]
+    },
+    {
+      "family": "CoffeeTeaToGo",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.CarFood1",
+        "Items.GoodQualityDrink5",
+        "Items.GoodQualityDrink6",
+        "Items.GoodQualityDrink7",
+        "Items.LowQualityDrink1",
+        "Items.LowQualityDrink11",
+        "Items.LowQualityDrink12",
+        "Items.LowQualityDrink13",
+        "Items.LowQualityDrink2"
+      ]
+    },
+    {
+      "family": "FoodCandyBar",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.GoodQualityFood3",
+        "Items.GoodQualityFood4",
+        "Items.LowQualityFood24",
+        "Items.LowQualityFood25",
+        "Items.LowQualityFood26",
+        "Items.LowQualityFood27",
+        "Items.LowQualityFood28",
+        "Items.LowQualityFood9",
+        "Items.MediumQualityFood8"
+      ]
+    },
+    {
+      "family": "DrinkCirrusColaB",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityDrink6",
+        "Items.LowQualityDrink8",
+        "Items.MediumQualityDrink3",
+        "Items.MediumQualityDrink4",
+        "Items.MediumQualityDrink5",
+        "Items.MediumQualityDrink6"
+      ]
+    },
+    {
+      "family": "FoodThinPackagedGenericLarge",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.GoodQualityFood7",
+        "Items.GoodQualityFood8",
+        "Items.MediumQualityFood20",
+        "Items.MediumQualityFood3",
+        "Items.MediumQualityFood7",
+        "Items.MediumQualityFood9"
+      ]
+    },
+    {
+      "family": "FoodHotDog",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.HawtDawgCheese",
+        "Items.HawtDawgChilli",
+        "Items.HawtDawgClassic",
+        "Items.HawtDawgKabanos",
+        "Items.LowQualityFood3"
+      ]
+    },
+    {
+      "family": "FoodThinPackagedGeneric",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood15",
+        "Items.LowQualityFood16",
+        "Items.LowQualityFood7",
+        "Items.MediumQualityFood5",
+        "Items.MediumQualityFood6"
+      ]
+    },
+    {
+      "family": "AlcoholGenericHooch",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol7",
+        "Items.LowQualityAlcohol8",
+        "Items.NomadsAlcohol1",
+        "Items.NomadsAlcohol2"
+      ]
+    },
+    {
+      "family": "DrinkTiancha",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityDrink12",
+        "Items.MediumQualityDrink13",
+        "Items.MediumQualityDrink8",
+        "Items.MediumQualityDrink9"
+      ]
+    },
+    {
+      "family": "FoodLargePackagedGenericGold",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.CombatFood3",
+        "Items.HealthFood1",
+        "Items.HealthFood2",
+        "Items.StealthFood1"
+      ]
+    },
+    {
+      "family": "FoodLargePackagedGenericSilver",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.Blackmarket_CarryCapacityBooster",
+        "Items.CombatFood1",
+        "Items.HealthFood3",
+        "Items.NetrunnerFood2"
+      ]
+    },
+    {
+      "family": "FoodLeelouBeans",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood20",
+        "Items.LowQualityFood21",
+        "Items.LowQualityFood22",
+        "Items.LowQualityFood23"
+      ]
+    },
+    {
+      "family": "FoodMoonchies",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood17",
+        "Items.LowQualityFood18",
+        "Items.LowQualityFood19",
+        "Items.LowQualityFood5"
+      ]
+    },
+    {
+      "family": "NarcoticsMrWhitey",
+      "for": [],
+      "items": [
+        "Items.LowQualityFood6",
+        "Items.MediumQualityFood11",
+        "Items.MediumQualityFood14",
+        "Items.MediumQualityFood15"
+      ]
+    },
+    {
+      "family": "AlcoholCocktail",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.TopQualityAlcohol10",
+        "Items.TopQualityAlcohol8",
+        "Items.TopQualityAlcohol9"
+      ]
+    },
+    {
+      "family": "AlcoholJoeTielInverted",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityAlcohol4",
+        "Items.TopQualityAlcohol6",
+        "Items.TopQualityAlcohol7"
+      ]
+    },
+    {
+      "family": "DrinkChromanticore",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityDrink2",
+        "Items.GoodQualityDrink4",
+        "Items.MediumQualityDrink7"
+      ]
+    },
+    {
+      "family": "DrinkChromanticoreChug",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.Blackmarket_HealthBooster",
+        "Items.MediumQualityDrink10",
+        "Items.NetrunnerFood1"
+      ]
+    },
+    {
+      "family": "DrinkNicolaA",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityDrink10",
+        "Items.MediumQualityDrink1",
+        "Items.MediumQualityDrink2"
+      ]
+    },
+    {
+      "family": "FoodHolobites",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood12",
+        "Items.LowQualityFood13",
+        "Items.LowQualityFood14"
+      ]
+    },
+    {
+      "family": "FoodPizza",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.GoodQualityFood10",
+        "Items.GoodQualityFood11",
+        "Items.GoodQualityFood12"
+      ]
+    },
+    {
+      "family": "FoodShwabShwab",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood17",
+        "Items.MediumQualityFood18",
+        "Items.MediumQualityFood19"
+      ]
+    },
+    {
+      "family": "AlcoholOdickinInverted",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.TopQualityAlcohol3",
+        "Items.TopQualityAlcohol5"
+      ]
+    },
+    {
+      "family": "AlcoholWine",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityAlcohol6",
+        "Items.TopQualityAlcohol2"
+      ]
+    },
+    {
+      "family": "DrinkCirrusColaA",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityDrink3",
+        "Items.LowQualityDrink7"
+      ]
+    },
+    {
+      "family": "DrinkLeelouBeansInverted",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityDrink11",
+        "Items.NomadsDrink2"
+      ]
+    },
+    {
+      "family": "DrinkSpunkyMonkey",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityDrink4",
+        "Items.LowQualityDrink5"
+      ]
+    },
+    {
+      "family": "DrinkVatnajokull",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityDrink8",
+        "Items.GoodQualityDrink9"
+      ]
+    },
+    {
+      "family": "DrinkWaterBottle",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityDrink10",
+        "Items.NomadsDrink1"
+      ]
+    },
+    {
+      "family": "FoodMeatLog",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.CombatFood2",
+        "Items.GoodQualityFood13"
+      ]
+    },
+    {
+      "family": "FoodSoupLight",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.GoodQualityFood2",
+        "Items.GoodQualityFood9"
+      ]
+    },
+    {
+      "family": "FoodSynthSnackNoLabel",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityDrink14",
+        "Items.NomadsFood1"
+      ]
+    },
+    {
+      "family": "AlcoholAbydosLarge",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol2"
+      ]
+    },
+    {
+      "family": "AlcoholAbydosSmall",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol1"
+      ]
+    },
+    {
+      "family": "AlcoholBlueGrass",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityAlcohol7"
+      ]
+    },
+    {
+      "family": "AlcoholBolshevik",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityAlcohol3"
+      ]
+    },
+    {
+      "family": "AlcoholBrosephBlue",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol3"
+      ]
+    },
+    {
+      "family": "AlcoholBrosephBrown",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol4"
+      ]
+    },
+    {
+      "family": "AlcoholBrosephBrownInverted",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityAlcohol3"
+      ]
+    },
+    {
+      "family": "AlcoholBumelant",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol6"
+      ]
+    },
+    {
+      "family": "AlcoholCalaveraFeliz",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.TopQualityAlcohol1"
+      ]
+    },
+    {
+      "family": "AlcoholCentzon",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityAlcohol2"
+      ]
+    },
+    {
+      "family": "AlcoholCentzonInverted",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityAlcohol6"
+      ]
+    },
+    {
+      "family": "AlcoholCentzonUnique",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.KerryAlcohol1"
+      ]
+    },
+    {
+      "family": "AlcoholChamparadise",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityAlcohol5"
+      ]
+    },
+    {
+      "family": "AlcoholChamparadiseInverted",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.TopQualityAlcohol4"
+      ]
+    },
+    {
+      "family": "AlcoholDonaghys",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityAlcohol1"
+      ]
+    },
+    {
+      "family": "AlcoholJoeTiel",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityAlcohol5"
+      ]
+    },
+    {
+      "family": "AlcoholOdickin",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityAlcohol2"
+      ]
+    },
+    {
+      "family": "AlcoholPingoPalido",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityAlcohol1"
+      ]
+    },
+    {
+      "family": "AlcoholTequilaEspecial",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol9"
+      ]
+    },
+    {
+      "family": "AlcoholTequilaEspecialInverted",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityAlcohol4"
+      ]
+    },
+    {
+      "family": "AlcoholTwentyFirstStout",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityAlcohol5"
+      ]
+    },
+    {
+      "family": "BlackLace",
+      "for": [],
+      "items": [
+        "Items.BlackLaceV1"
+      ]
+    },
+    {
+      "family": "CoffeeTeaOpenCup",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.MediumQualityDrink11"
+      ]
+    },
+    {
+      "family": "CoffeeTeaOpenCupUnique",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.RiverDrink1"
+      ]
+    },
+    {
+      "family": "CoffeeTeaToGoUnique",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.sq026_judy_coffee"
+      ]
+    },
+    {
+      "family": "DrinkChromanticoreChugUnique",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.JudyDrink1"
+      ]
+    },
+    {
+      "family": "DrinkDaringDairy",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityDrink3"
+      ]
+    },
+    {
+      "family": "DrinkNicolaB",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.LowQualityDrink9"
+      ]
+    },
+    {
+      "family": "DrinkSainRuisseau",
+      "for": [
+        "drink"
+      ],
+      "items": [
+        "Items.GoodQualityDrink1"
+      ]
+    },
+    {
+      "family": "DrugJellytricity",
+      "for": [],
+      "items": [
+        "Items.Blackmarket_StaminaBooster"
+      ]
+    },
+    {
+      "family": "DrugRAMNugs",
+      "for": [],
+      "items": [
+        "Items.Blackmarket_MemoryBooster"
+      ]
+    },
+    {
+      "family": "FoodBeefCan",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood1"
+      ]
+    },
+    {
+      "family": "FoodBurritoA",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood4"
+      ]
+    },
+    {
+      "family": "FoodBurritoB",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood12"
+      ]
+    },
+    {
+      "family": "FoodBurritoC",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood13"
+      ]
+    },
+    {
+      "family": "FoodCatFood",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood11"
+      ]
+    },
+    {
+      "family": "FoodCupcakeUnique",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.RiverFood1"
+      ]
+    },
+    {
+      "family": "FoodDriedMeat",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.NomadsFood2"
+      ]
+    },
+    {
+      "family": "FoodFruit",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.GoodQualityFood1"
+      ]
+    },
+    {
+      "family": "FoodNigiri",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.GoodQualityFood6"
+      ]
+    },
+    {
+      "family": "FoodNorimaki",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.GoodQualityFood5"
+      ]
+    },
+    {
+      "family": "FoodPierogiUnique",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.PanamFood1"
+      ]
+    },
+    {
+      "family": "FoodPizzaUnique",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.JudyFood1"
+      ]
+    },
+    {
+      "family": "FoodPopTurd",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood8"
+      ]
+    },
+    {
+      "family": "FoodRamen",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood2"
+      ]
+    },
+    {
+      "family": "FoodSandwichUnique",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.sq026_judy_sandwich"
+      ]
+    },
+    {
+      "family": "FoodSoupDark",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood10"
+      ]
+    },
+    {
+      "family": "FoodSynthSnack",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood1"
+      ]
+    },
+    {
+      "family": "FoodTaco",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.MediumQualityFood16"
+      ]
+    },
+    {
+      "family": "FoodWontons",
+      "for": [
+        "eat"
+      ],
+      "items": [
+        "Items.LowQualityFood10"
+      ]
+    },
+    {
+      "family": "HealthBooster",
+      "for": [],
+      "items": [
+        "Items.HealthBooster"
+      ]
+    },
+    {
+      "family": "InhalerBlackLace",
+      "for": [],
+      "items": [
+        "Items.BlackLaceV0"
+      ]
+    },
+    {
+      "family": "PillABlue",
+      "for": [],
+      "items": [
+        "Items.MemoryBooster"
+      ]
+    },
+    {
+      "family": "PillAGreen",
+      "for": [],
+      "items": [
+        "Items.StaminaBooster"
+      ]
+    },
+    {
+      "family": "PillAPink",
+      "for": [],
+      "items": [
+        "Items.CarryCapacityBooster"
+      ]
+    },
+    {
+      "family": "PillBGreen",
+      "for": [],
+      "items": [
+        "Items.PermanentHealthFood"
+      ]
+    },
+    {
+      "family": "PillBPink",
+      "for": [],
+      "items": [
+        "Items.PermanentMemoryRegenFood"
+      ]
+    },
+    {
+      "family": "PillBRed",
+      "for": [],
+      "items": [
+        "Items.PermanentStaminaRegenFood"
+      ]
+    }
+  ]
+}

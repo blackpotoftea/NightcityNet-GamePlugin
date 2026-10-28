@@ -1,0 +1,89 @@
+{
+  "_comment": "HOW OSSO'S FOLDERS MAP TO OUR CUES. Data only -- no audio is in this repo and none ever will be. OSSO is a Skyrim mod by its own authors; its dynamic voice banks carry per-folder credits naming the performers who recorded them, so it is READ from wherever the player installed it and never copied. docs/design/intimacy-sound.md §5.2.1 owns the adapter format, §5.3 the cue vocabulary.",
+
+  "id": "osso",
+  "name": "OSSO",
+  "for": "OSSO - OStim Standalone Sound Overhaul (Skyrim)",
+  "credits": [
+    "OSSO and its effect library -- its own authors",
+    "DynamicVS/dyn_female_default -- @AdalineBeMine (credited in-pack)",
+    "DynamicVS/dyn_female_alt -- @Misuzugon (credited in-pack)"
+  ],
+  "redistributable": false,
+
+  "_detect_note": "One path that must exist under a root before this adapter binds. Deliberately a CUE folder rather than the pack root: a root that exists but is empty is a different fault from a pack that is not there, and both should be reported by name rather than guessed at.",
+  "detect": "sound/fx/OSSO/effects/thrust",
+
+  "_root_note": "Everything below is relative to this. OSSO nests its audio under a Skyrim archive layout that means nothing to us.",
+  "root": "sound/fx/OSSO",
+
+  "_skip_note": "Defence, and mostly inert against THIS pack: the .url credits and .bak/-old copies are rejected on extension before this list is consulted, and test.wav sits at the pack root where no cue folder or bank tier ever looks. Kept because the next pack ships different debris -- OSound really does carry live .wav copies named -old and '- Copy', which nothing else would reject.",
+  "skip": ["*.url", "*.bak", "*- Copy*", "*-old*", "test.wav"],
+
+  "_variants_note": "Keys here MUST match the keys in `cues` exactly -- they are the same folders, and a prefix that disagrees silently suppresses nothing. SIBLING FOLDERS THAT ARE ALTERNATIVES, NOT LAYERS -- a directory listing genuinely cannot tell the two apart, and picking both plays two sample sets at once. These are OSSO's own MCM options; `default` matches the option it ships selected. Contrast the voice banks below, whose numbered folders ARE tiers.",
+  "variants": {
+    "wet":  { "options": ["effects/wet/wet_0", "effects/wet/wet_1"],
+              "default": "effects/wet/wet_1",
+              "labels": { "effects/wet/wet_0": "Realistic", "effects/wet/wet_1": "Wetter" } },
+    "oral": { "options": ["effects/blowjob/suck_0", "effects/blowjob/suck_1",
+                          "effects/blowjob/suck_2"],
+              "default": "effects/blowjob/suck_1" }
+  },
+
+  "_gain_note": "STARTING POINTS, converted from OSound's shipped decibel attenuations (10^(-dB/20)) because those were balanced against each other by ear over years. They are not measurements of OSSO and every one of them expects to be re-tuned once the cues are audible in game -- OSSO's own gates were never measured against a penetration signal (see §2.3), so nothing here is inherited with confidence.",
+
+  "_cues_note": "folder under `root` -> our cue name. A cue we do not name is simply not loaded; a cue we name that has no folder is reported MISSING by name, which is how OSSO's Hair_Rustle -- declared in its own config with no audio behind it -- surfaces on the first load rather than silently never playing.",
+  "cues": {
+    "effects/thrust":        { "cue": "impact",        "gain": 1.00 },
+    "effects/wet/wet_0":     { "cue": "wet",           "gain": 0.40 },
+    "effects/wet/wet_1":     { "cue": "wet",           "gain": 0.40 },
+    "effects/wet/squelch":   { "cue": "squelch",       "gain": 0.40 },
+    "effects/blowjob/suck_0":{ "cue": "oral",          "gain": 0.71 },
+    "effects/blowjob/suck_1":{ "cue": "oral",          "gain": 0.71 },
+    "effects/blowjob/suck_2":{ "cue": "oral",          "gain": 0.71 },
+    "effects/creak/bed":     { "cue": "creak_bed",     "gain": 0.84 },
+    "effects/creak/table":   { "cue": "creak_table",   "gain": 0.84 },
+    "effects/cum/womb":      { "cue": "climax_womb",   "gain": 1.00 },
+    "effects/cum/throat":    { "cue": "climax_throat", "gain": 1.00 },
+    "effects/kiss":          { "cue": "kiss",          "gain": 1.00 },
+    "effects/kissSkin":      { "cue": "kiss_skin",     "gain": 0.84 },
+    "effects/rubbing":       { "cue": "rub",           "gain": 0.63 },
+    "effects/sleeping":      { "cue": "sleeping",      "gain": 0.47 },
+    "effects/spank":         { "cue": "spank",         "gain": 1.00 },
+    "effects/headPat":       { "cue": "head_pat",      "gain": 0.47 },
+    "effects/giggle":        { "cue": "giggle",        "gain": 0.79 },
+    "effects/handjob":       { "cue": "manual",        "gain": 0.40 },
+    "effects/licking":       { "cue": "licking",       "gain": 0.71 },
+    "effects/fingering":     { "cue": "fingering",     "gain": 0.71 },
+    "effects/boobjob":       { "cue": "boobjob",       "gain": 0.71 },
+    "effects/grinding":      { "cue": "grinding",      "gain": 0.71 }
+  },
+
+  "_banks_note": "VOICE BANKS -- moans and climaxes. `tiers` names the numbered subfolders that ARE intensity steps, unlike the alternatives above. `skip_subtree` prunes a whole branch, not a folder name: only dyn_female_default carries spoken lines and they sit two deep (`v/InScene`, `v/SceneStart`), so pruning by basename would miss all 24 of them -- 410 files load instead of 386. Those lines are deliberately not loaded: English words in a session performer's voice, whose TEXT we re-voice per character instead (§8.4).",
+  "banks": {
+    "VS/custom":              { "presentation": "fem", "register": "custom" },
+    "VS/female_alt":          { "presentation": "fem", "register": "alt" },
+    "VS/female_cute":         { "presentation": "fem", "register": "cute" },
+    "VS/female_default_old":  { "presentation": "fem", "register": "default" },
+    "VS/female_excited":      { "presentation": "fem", "register": "excited" },
+    "VS/female_shy":          { "presentation": "fem", "register": "shy" },
+    "VS/female_shy_alt":      { "presentation": "fem", "register": "shy" },
+    "VS/female_soft":         { "presentation": "fem", "register": "soft" },
+    "VS/male_default":        { "presentation": "masc", "register": "default" },
+    "VS/male_orc":            { "presentation": "masc", "register": "rough" },
+
+    "DynamicVS/dyn_female_default": { "presentation": "fem", "register": "default",
+                                      "tiers": ["m/m_0", "m/m_1", "m/m_2", "m/m_3"],
+                                      "climax_tiers": ["c/c_0", "c/c_1", "c/c_2", "c/c_3"],
+                                      "skip_subtree": ["v"] },
+    "DynamicVS/dyn_female_alt":     { "presentation": "fem", "register": "alt",
+                                      "tiers": ["m/m_0", "m/m_1", "m/m_2", "m/m_3"],
+                                      "_climax_note": "flat, not tiered -- a single c/ folder" },
+    "DynamicVS/dyn_custom":         { "presentation": "fem", "register": "custom",
+                                      "tiers": ["m/m_0", "m/m_1", "m/m_2", "m/m_3"],
+                                      "climax_tiers": ["c/c_0", "c/c_1", "c/c_2", "c/c_3"] }
+  },
+
+  "moan": "m",
+  "climax": "c"
+}

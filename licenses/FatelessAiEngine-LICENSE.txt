@@ -1,0 +1,31 @@
+FatelessAiEngine.dll Binary License
+DRAFT: pending legal review. Not yet in force; FatelessAiEngine.dll has not been released.
+Copyright (c) 2026 MinLL. All rights reserved.
+
+This license covers the compiled FatelessAiEngine.dll and the files distributed with it (together, the "Software"). It does not cover:
+• the public API headers in include/fatelessai/, which are licensed under the MIT License (see the LICENSE file in that folder). You may use, copy and modify them freely, including in closed-source products;
+• the third-party components listed in THIRD_PARTY_NOTICES.txt, which remain under their own licenses;
+• the engine's source code, which is not distributed and is not licensed to you.
+
+1. Grant. Subject to this license, MinLL grants you a non-exclusive, worldwide, royalty-free, non-transferable license to:
+• (a) use the Software in your own software product ("Your Product"); and
+• (b) redistribute the Software, unmodified, as part of Your Product, provided that you include this license file and THIRD_PARTY_NOTICES.txt with it.
+
+2. Restrictions. You may not:
+• (a) modify, adapt, translate or create derivative works of the Software;
+• (b) reverse engineer, decompile or disassemble the Software, except to the extent applicable law expressly permits it despite this restriction;
+• (c) distribute the Software on its own, or as part of a product whose main purpose is to redistribute it;
+• (d) remove or alter any copyright, license or attribution notice in the Software;
+• (e) use the names "Fateless", "Fateless AI" or "SkyrimNet", or their logos, to endorse or promote Your Product, beyond stating accurately that it uses the Software.
+
+3. Online services. The Software can connect to services operated by Fateless (such as fateless.ai sign-in and Fateless Inference). This license grants no right to those services. Their use is governed by their own terms.
+
+4. Ownership. The Software is licensed, not sold. MinLL retains all right, title and interest in it. All rights not expressly granted are reserved.
+
+5. Termination. This license ends automatically if you breach it. On termination you must stop using and distributing the Software. Copies of Your Product distributed before termination are not affected.
+
+6. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+7. Limitation of liability. IN NO EVENT SHALL MINLL OR THE CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For licensing questions or other terms, contact support@fateless.ai.

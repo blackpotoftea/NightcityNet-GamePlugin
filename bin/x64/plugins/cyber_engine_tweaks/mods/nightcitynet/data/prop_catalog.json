@@ -1,0 +1,1101 @@
+{
+  "_comment": "Props VERIFIED on a live NPC by cet/probe/PropProbe.lua -- `works` means an ItemObject was really in the slot, and `renderedIn` is the slot that took it (put THAT in an anim_library prop row, it is often not WeaponRight). Merged across runs by tools/import_prop_probe.py; each probe run is filtered, so never replace this file wholesale. Crowd props from base\\items\\light_crowd_items\\ report an empty appearance and render anyway -- that field only means something for consumables.",
+  "items": {
+    "Items.acoustic_guitar_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.angle_polisher": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.apparel_lighter_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.bottle_i_beer_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.bucket": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.burger_half_large": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.cardboard_homeless_sign_f": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.cellphone": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.ch_sniffing_drugs_001": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.LeftUpLeg",
+      "works": false,
+      "workspotSynced": false
+    },
+    "Items.cigar": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.cigarette_i_stick": {
+      "family": "_control",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.cleaning_rag_d": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.cleaning_tool_electric_window_cleaner": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_acoustic_guitar_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_angle_polisher": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_apparel_lighter_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_bottle_i_beer_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_bucket": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_burger_half_large": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_cardboard_homeless_sign_f": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_cellphone": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_ch_sniffing_drugs_001": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.LeftUpLeg",
+      "works": false,
+      "workspotSynced": false
+    },
+    "Items.crowd_cigar": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_cigarette_i_stick": {
+      "family": "_control",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_cleaning_rag_d": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_cleaning_tool_electric_window_cleaner": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_cyberjaw": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_delivery_crate_d": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_drug_inhaler": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_electric_guitar_b": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_electric_guitar_d": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_end_of_world_sign_a_on_stick": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_flare": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_fries_cone": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_fryer": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_game_card_pack": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_glass_c_empty": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_glass_f_whiskey": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_gym_weights_a_dumbbell_large": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_gym_weights_b_dumbbell_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_gym_weights_c_dumbbell_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_handcuffs_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_handcuffs_a_closed": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_handpan_drum": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_head_bucket": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_apparel_002__h0_001_ma_specs__silverhand": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_apparel_002__umbrella_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_containers_001__medicine_bottle_e": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponLeft",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_dining_accessories_001__kitchen_utensil_b": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_electronics_001__rc_controller_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_food_001__asian_street_food_f_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_food_001__mixed_fast_food_i_hotdog_half": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_misc_001__electric_guitar_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_misc_001__paint_spray_c": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_int_recreation_001__ziplock_drugs_a_powder_b": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_kitchen_tray_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_kitchen_tray_lizzies": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_kitchen_utensil_c": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_laptop_bag": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_makeup_a_eyeliner": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_marketing_credit_chip": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_metal_detector": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_military_grade_laptop_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_mixed_fast_food_e_burger_half": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_mixed_fast_food_fry": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_mop": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_organic_meal_j_takeout": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_pill_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_pizza_box": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_pizza_box_stack": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_pizza_slice": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_pocket_mirror": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_poor_cutlery_b_fork": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_poor_cutlery_c_knife": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_purse": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_rake": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_sniffing_drugs_001": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.Legs",
+      "renderedIn": "AttachmentSlots.Legs",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_synthetic_meat_can_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_synthetic_meat_can_a_open": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_syringe": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_tablet_a_entropy": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_tablet_b_kitsch": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_tablet_c_neo_military": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_tableware_entropy_a_mug_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_takeout_cup_a_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_takeout_cup_f_simple_empty": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_talking_cellphone": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_tool_d_screwdriver": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_tool_e_screwdriver": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_vinyl_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_vodka_glass": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.crowd_workshop_tool_n_saw": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.cyberjaw": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.delivery_crate_d": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.dp77_bagofdicks_regular": {
+      "appearance": "dp77_bagofdicks_!regular",
+      "family": "_control",
+      "placementSlot": "AttachmentSlots.Legs",
+      "renderedIn": "AttachmentSlots.Legs",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.drug_inhaler": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.electric_guitar_b": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.electric_guitar_d": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.end_of_world_sign_a_on_stick": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.flare": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.fries_cone": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.fryer": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.game_card_pack": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.glass_c_empty": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.glass_f_whiskey": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.gym_weights_a_dumbbell_large": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.gym_weights_b_dumbbell_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.gym_weights_c_dumbbell_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.handcuffs_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.handcuffs_a_closed": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.handpan_drum": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.head_bucket": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_apparel_002__h0_001_ma_specs__silverhand": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_apparel_002__umbrella_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_containers_001__medicine_bottle_e": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponLeft",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_dining_accessories_001__kitchen_utensil_b": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_electronics_001__rc_controller_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_food_001__asian_street_food_f_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_food_001__mixed_fast_food_i_hotdog_half": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_misc_001__electric_guitar_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_misc_001__paint_spray_c": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.int_recreation_001__ziplock_drugs_a_powder_b": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.kitchen_tray_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.kitchen_tray_lizzies": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.kitchen_utensil_c": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.laptop_bag": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.makeup_a_eyeliner": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.marketing_credit_chip": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "works": false,
+      "workspotSynced": false
+    },
+    "Items.metal_detector": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.military_grade_laptop_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.mixed_fast_food_e_burger_half": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponRight",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.mixed_fast_food_fry": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.mop": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.organic_meal_j_takeout": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.pill_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.pizza_box": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.pizza_box_stack": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.pizza_slice": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.pocket_mirror": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.poor_cutlery_b_fork": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.poor_cutlery_c_knife": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.purse": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.rake": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.sniffing_drugs_001": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.Legs",
+      "renderedIn": "AttachmentSlots.Legs",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.synthetic_meat_can_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.synthetic_meat_can_a_open": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.syringe": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.tablet_a_entropy": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.tablet_b_kitsch": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.tablet_c_neo_military": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.tableware_entropy_a_mug_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.takeout_cup_a_small": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.takeout_cup_f_simple_empty": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.tool_d_screwdriver": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "works": false,
+      "workspotSynced": false
+    },
+    "Items.tool_e_screwdriver": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.vinyl_a": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    },
+    "Items.workshop_tool_n_saw": {
+      "family": "_crowd_guess",
+      "placementSlot": "AttachmentSlots.WeaponLeft",
+      "renderedIn": "AttachmentSlots.WeaponRight",
+      "works": true,
+      "workspotSynced": false
+    }
+  }
+}

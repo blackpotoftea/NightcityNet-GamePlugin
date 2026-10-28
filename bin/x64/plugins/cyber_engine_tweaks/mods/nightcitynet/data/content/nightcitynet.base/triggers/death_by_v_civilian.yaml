@@ -1,0 +1,15 @@
+name: death_by_v_civilian
+description: "V killed someone who was not fighting"
+eventCriteria:
+  eventType: "death"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "by_v_civilian" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if reader.hardened %}(V has just killed {{ event_json.who }} in front of you, and they were not fighting. You have seen bodies before -- what lands is who did it, and how close you are standing.){% else %}(V has just killed {{ event_json.who }} in front of you, and they were not fighting. This is not a thing you are used to seeing.){% endif %}
+nightcitynet:
+  who: ["partner", "party", "named"]
+  window_s: 5
+  holdInFight: true

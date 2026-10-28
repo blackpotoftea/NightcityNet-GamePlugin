@@ -1,0 +1,54 @@
+{
+  "$doc": "A DIAGNOSTIC, NOT A ROUTINE. Fire nothing; press `Why not?` on it in the Anim panel's Routines section and read the log.",
+
+  "$why": "Twelve predicate leaves were declared by the DLL and answered by NOBODY -- the shape of the `region` bug, which cost an evening: a permanently-unknown leaf makes any `all` containing it unsatisfiable forever and nothing errors. Readers now exist for all twelve, and cet/tests/test_predicates.lua proves their SHAPE against stubs -- absent vs false, the key spellings, the per-pass cache. What no test can prove is that Place.IsPlayerIndoors() or QuestFacts.IsDeceased(sanitizedName) answer correctly on a LIVE SAVE. Nothing shipped names these leaves, so none of them has ever executed against the real engine.",
+
+  "$how": "Routines.Explain resolves every leaf a template mentions -- NCN_RoutineAllLeaves, including steps still locked -- then prints UNANSWERED first and the whole bag after. So a template that mentions all twelve is the only fixture needed; the tooling already ships. Read the log for `[NCN][why]`.",
+
+  "$reading_it": "UNANSWERED is the finding. A leaf listed there is one nobody resolved, which is Unknown, which satisfies nothing -- the exact state all twelve were in before. A leaf in the bag with a plausible value is a reader that works. A leaf in the bag with a WRONG value is the thing only a live save can show, and is why this file exists.",
+
+  "$press_why_not": "`Why not?`, NOT `Fire`. Only Why not? calls Routines.Explain, which is the whole point of this file; Fire runs the routine, which reads nothing. Measured 2026-08-17 21:22 and 21:29 -- both presses were Fire, and the log has no [NCN][why] line at all.",
+
+  "$never_fires": "The last clause reads a fact name no quest defines. An unset fact is 0 -- the one leaf allowed to default (Predicates.cpp, `fact`) -- so `gte 1` is false and the guard can never be satisfied on its own. NOT PROOF AGAINST THE PANEL: `Fire` passes force=true, which skips the `when` guard entirely, and the log says `fire probe_leaves -> true`. What makes a stray fire harmless is the step, not the guard -- `noop` is optional and wants a lean_wall spot, so it refuses and the routine ends in the same second.",
+
+  "$forced_note": "The panel's button judges as FORCED, which skips the CLOCK leaves only (time_between, day_part, after -- Predicates.cpp, ignoreClock). day_part and game_ts still show in the bag, so their readers are still exercised; only their verdicts are waived.",
+
+  "$delete_me": "Throwaway. Once the twelve are confirmed on a live save, this file has done its job -- it is not content and nothing should fire it.",
+
+  "id": "probe_leaves",
+
+  "fired_by": ["debug"],
+
+  "$when": "Every leaf that had no answerer, in one guard, so AllLeaves returns the lot.",
+  "when": { "all": [
+    { "day_part": "morning" },
+    { "after": 3600 },
+    { "player_home": true },
+    { "indoors": true, "of": "npc" },
+    { "deceased": false, "of": "npc" },
+    { "unreachable": false, "of": "npc" },
+    { "talking": false, "of": "npc" },
+    { "can": "Anim", "of": "npc" },
+    { "state_for_s": 3600, "of": "npc" },
+    { "party": true, "of": "npc" },
+    { "graph_fact": { "subject": "V", "key": "owes me a favour" }, "of": "npc" },
+    { "fact": "ncn_probe_no_such_fact", "op": "gte", "value": 1 }
+  ]},
+
+  "$exit": "Never entered, so never exited. Present because the loader wants one.",
+  "exit": { "in_combat": true, "of": "npc" },
+
+  "on_fail": "skip",
+
+  "steps": [
+    {
+      "id": "noop",
+      "$req": "`lean_wall` is a real anim row and a real spot question, so this step is inert rather than broken -- but the guard above cannot pass, so it is never reached either.",
+      "requirement": { "has_spot": "lean_wall" },
+      "intent": "lean_wall",
+      "hold": 1,
+      "optional": true,
+      "unlock": []
+    }
+  ]
+}

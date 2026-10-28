@@ -1,0 +1,13 @@
+name: presence_crowded_trespass
+description: "V walked into the area they guard and stayed"
+eventCriteria:
+  eventType: "presence.crowded"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "trespass" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (V walked into the area you guard{{ event_json.placeLine }} and has stayed {{ event_json.seconds }} seconds{{ event_json.weaponLine }}{{ event_json.gunLine }}.)
+nightcitynet:
+  who: ["crowded"]

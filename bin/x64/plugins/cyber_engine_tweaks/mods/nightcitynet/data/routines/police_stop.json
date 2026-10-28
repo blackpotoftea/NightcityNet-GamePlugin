@@ -1,0 +1,26 @@
+{
+  "$doc": "docs/design/squad-routines.md §3. A police stop as a squad routine: the officers of a cordon or a crew, one cursor, the target the goal.",
+  "$who": "Fired by the stop itself (rtti/PoliceSquad.cpp) at its first delivered beat, under squad:stop:<tag>; its squad leader is the officer who gave that beat. Ended by the stop: a refusal opens fire, V gone past 25 m, the cordon lifted, the crew gone.",
+  "$steps": "warn until the officer gives an outcome -- a ticket, the gun taken, a verbal warning; their judgement that V complied, never read off V -- then outcome. A paid ticket or a warning ends the stop (stop::StandDown). The beats, the box's aim and the fight are the stop's own (rtti/PoliceStop.cpp); the steps say where the squad stands, and each step's squad_line is what every member's prompt is told.",
+  "$hold": "Long on purpose: a step ends when the stop reports it, never on a clock. 900 s is past any stop measured.",
+  "id": "police_stop",
+  "squad": true,
+  "needs_goal": true,
+  "fired_by": [
+    "police"
+  ],
+  "steps": [
+    {
+      "id": "warn",
+      "intent": "police_warn",
+      "hold": 900,
+      "squad_line": "You are stopping {target}. They have been ordered to stop, put away or drop any weapon, and do as they are told."
+    },
+    {
+      "id": "outcome",
+      "intent": "police_outcome",
+      "hold": 900,
+      "squad_line": "{target} has done what you ordered. Now give the outcome: a ticket, their gun taken, or a verbal warning and let them go."
+    }
+  ]
+}

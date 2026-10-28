@@ -1,0 +1,119 @@
+/* map: tools, stage, legend, nearby list. */
+/* ---------------- map ---------------- */
+
+
+.map-wrap { display: flex; flex-direction: column; min-height: 0; overflow: hidden; position: relative; }
+
+.map-tools {
+  flex: none; display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid var(--line);
+}
+.map-layers { display: flex; gap: 4px; flex-wrap: wrap; }
+.map-layers button {
+  font-family: var(--mono); font-size: 10px; padding: 2px 7px;
+  opacity: 0.4;                      /* off reads as off at a glance, without a second colour */
+}
+.map-layers button.on { opacity: 1; }
+
+/* The poi toggle sits in the tools row and reads like a layer button, because it is one. */
+#m-poi {
+  font-family: var(--mono); font-size: 10px; padding: 2px 7px; opacity: 0.4;
+}
+#m-poi.on { opacity: 1; }
+
+/* The kind filters, one row under the tools. Each carries its own colour so the legend and the
+   marks on the map cannot disagree -- the swatch IS the fill the square is drawn with. */
+.map-poi-kinds {
+  flex: none; display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  padding: 6px 12px; border-bottom: 1px solid var(--line);
+}
+.map-poi-kinds .poi-kind {
+  font-family: var(--mono); font-size: 10px; padding: 2px 7px 2px 16px;
+  position: relative; opacity: 0.35;
+}
+.map-poi-kinds .poi-kind.on { opacity: 1; }
+.map-poi-kinds .poi-kind::before {
+  content: ''; position: absolute; left: 6px; top: 50%; margin-top: -3px;
+  width: 6px; height: 6px; background: var(--poi-c, #888);
+}
+
+.map-scale, .map-age { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+/* The district under the cursor. Brighter than the scale beside it -- it answers a question you
+   asked by moving the mouse, where the scale is just always true. */
+.map-district { font-family: var(--mono); font-size: 10px; color: var(--accent); }
+.map-age { margin-left: auto; }
+.map-age.stale { color: var(--amber); }
+
+.map-stage { flex: 1; min-height: 0; position: relative; background: #0b0d11; cursor: grab; }
+.map-stage.dragging { cursor: grabbing; }
+/* NOT SELECTABLE. Dragging the map is a drag ACROSS text, so the browser was selecting street names
+   as you panned -- highlighted labels, and a drag that turns into a selection gesture. pointer-events
+   stays on: the cluster pins hang a <title> off their label and a non-target cannot show a tooltip. */
+.map-stage svg {
+  width: 100%; height: 100%; display: block; touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+/* The basemap's own labels answer nothing on hover, so they need not be hit targets at all --
+   which also keeps them from eating a drag that starts on top of one. */
+#l-label text, #l-district-label text { pointer-events: none; }
+.map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dimmer); font-family: var(--mono); font-size: 11px; }
+
+.map-legend {
+  flex: none; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 7px 12px; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 10px; color: var(--dim);
+}
+.map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.map-legend i { width: 8px; height: 8px; flex: none; }
+.pin-v     { background: var(--pink); transform: rotate(45deg); }
+.pin-known { background: var(--accent); border-radius: 50%; }
+.pin-anon  { border: 1px solid var(--dimmer); border-radius: 50%; }
+.pin-route { background: var(--purple); height: 3px !important; width: 16px !important; border-radius: 2px; }
+/* THE LOCATOR'S BELIEFS, one swatch per rung. A teardrop on the map, not a dot: "we think they are
+   here" must never be mistakable for "we can see them". Colours match SRC_COLOUR in map-pins.js. */
+.pin-loc { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.pin-loc-live      { background: #4fd08a; }
+.pin-loc-virtual   { background: #b18ae8; }
+.pin-loc-stub      { background: #5aa9e6; }
+.pin-loc-placed    { background: #4fb0d0; }
+.pin-loc-parked    { background: #e2b04a; }
+.pin-loc-last_seen { background: #e2b04a; }   /* the old name for parked; older saves still send it */
+.pin-loc-schedule  { background: #7d8697; opacity: 0.6; }
+/* THE ROAD PALETTE, and these five values are the ONLY hand copy of ROAD_STYLE in render_map_svg.py.
+   A swatch that disagrees with the map is worse than no swatch -- web/tests/test_map_roads.mjs reads
+   both files and fails when they drift. */
+.road-sw { width: 16px; height: 4px !important; border-radius: 1px; border: 1px solid #000; }
+.road-motorway { background: #ad814b; border-color: #3f3224; }
+.road-primary  { background: #c8d2e0; border-color: #474c53; }
+.road-minor    { background: #727d8b; border-color: #2c3138; }
+.road-lane     { background: #39434f; border-color: #1a1e25; }
+.legend-sep { color: var(--dimmer); opacity: 0.5; }
+.attrib { margin-left: auto; color: var(--dimmer); font-size: 9px; }
+.attrib a { color: var(--dimmer); }
+
+/* ---------------- nearby list ---------------- */
+
+
+/* Same box as the cast filter (npcs.css) -- two lists, one panel, one way to search them. */
+.near-list input[type=search] {
+  margin: 8px 10px; font: 12px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px;
+}
+.near-note { margin: 0 12px 6px; font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.near { overflow: auto; flex: 1; min-height: 0; }
+.near-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line2); cursor: pointer; }
+.near-row:hover { background: rgba(255,255,255,.03); }
+.near-row .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--accent); }
+.near-row .dot.anon { background: transparent; border: 1px solid var(--dimmer); }
+/* A PLACE, not a person -- the same square-vs-circle rule the map itself draws by. */
+.near-row .dot.sq { border-radius: 1px; }
+/* A STREET is a line, and the highlight colour is the one it lights up in. */
+.near-row .dot.bar { width: 12px; height: 3px; border-radius: 2px; background: #ffd166; }
+.near-sec {
+  padding: 8px 14px 4px; font-family: var(--mono); font-size: 9px; letter-spacing: .08em;
+  color: var(--dimmer); border-bottom: 1px solid var(--line2);
+}
+.near-row .who { min-width: 0; flex: 1; }
+.near-row .nm { font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.near-row .rl { font-family: var(--mono); font-size: 10px; color: var(--dimmer); }
+.near-row .d { font-family: var(--mono); font-size: 11px; color: var(--dim); flex: none; }

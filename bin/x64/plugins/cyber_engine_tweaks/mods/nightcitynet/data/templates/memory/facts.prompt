@@ -1,0 +1,13 @@
+{# facts.prompt — durable facts about people, as chat messages, through SkyrimNet's prompt service
+   (docs/design/context-port.md §6.7). The text is facts.system.tpl and facts.user.tpl; each sits in
+   [ raw ], so a transcript line shaped like a marker stays words. #}
+[ system ]
+[ raw ]
+{% include "memory/facts.system.tpl" %}
+[ end raw ]
+[ end system ]
+[ user ]
+[ raw ]
+{% include "memory/facts.user.tpl" %}
+[ end raw ]
+[ end user ]

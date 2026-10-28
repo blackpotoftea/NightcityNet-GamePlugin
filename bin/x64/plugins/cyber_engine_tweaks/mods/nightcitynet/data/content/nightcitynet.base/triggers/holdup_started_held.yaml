@@ -1,0 +1,14 @@
+name: holdup_started_held
+description: "someone pointed a gun at someone, close"
+eventCriteria:
+  eventType: "holdup.started"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "held" }
+audience: nearby_npcs
+response:
+  type: direct_narration
+  content: |-
+    {% if reader.role == "robber" %}(You have your gun on {{ event_json.victimName }} from {{ event_json.distance }} metres, robbing them. Their hands are up.){% else if reader.role == "victim" %}({{ event_json.robberName }} is pointing a gun at you from {{ event_json.distance }} metres. Your hands are up.){% endif %}
+nightcitynet:
+  who: ["robber", "victim"]
+  to: {"robber": "victim"}

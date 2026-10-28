@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightCityNet — wiki</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+
+<!-- The player wiki: how to use the mod. Its own document, not a panel tab: two hash routers on one
+     page collide, and this one must never open /api/events (hazard 10). docs/design/doc-wiki.md §3. -->
+<nav class="wiki-nav">
+  <div class="brand">
+    <div class="brand-row"><span class="diamond"></span><span>NIGHTCITY<b>NET</b></span></div>
+    <div class="brand-sub" id="w-count">wiki</div>
+  </div>
+  <!-- No link back to the panel: the wiki is opened FROM it, and a second panel document is a second
+       /api/events stream. Two clicks of one took the live panel to six and killed it (hazard 10). -->
+  <div class="wiki-tree" id="w-tree"></div>
+</nav>
+
+<main class="wiki-main">
+  <header class="wiki-top">
+    <input id="w-search" class="wiki-search" type="search" placeholder="Search the wiki  ( / )" autocomplete="off" spellcheck="false">
+    <div class="wiki-crumb" id="w-crumb"></div>
+  </header>
+  <div class="wiki-body" id="w-body"></div>
+</main>
+
+<script type="module" src="wiki.js"></script>
+</body>
+</html>

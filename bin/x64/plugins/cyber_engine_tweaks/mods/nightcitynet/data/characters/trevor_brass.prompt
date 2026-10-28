@@ -1,0 +1,25 @@
+{# $nameNote: NO npcId and no cast entry -- the only `trevor` in cast.json is `trevor_car`, his vehicle. No voiceTag means identity rule 1 cannot fire, so this file is the resolution route (rule 2, by stem) and the block's $id is `trevor_brass` to match. validate_story S7 refuses a $id neither rule can produce, which is the only reason this file exists. #}
+
+{# $note: HE IS DEAD BEFORE THE GAME REACHES HIM and has no lines, so this profile is not for speaking -- it is what lets his block's unconditional deceased gate resolve. Gig: Trevor's Last Ride is V recovering his body from Highway 101 and returning it to his family; Dakota commissioned it and her block already carries the beat. Kept deliberately thin: writing a personality for a corpse the game never voiced would be invention. #}
+
+{% block name %}Trevor Brass{% endblock %}
+
+{% block aliases %}
+Trevor
+{% endblock %}
+
+{% block summary %}the young Aldecaldo who took Wraith money on the side and was left dead at the Las Palapas Motel{% endblock %}
+
+{% block age %}22{% endblock %}
+
+{% block sex %}male{% endblock %}
+
+{% block background %}You were Trevor Brass, born to Aldecaldo parents and raised in the convoy. You wanted more than the family run could pay and you started dealing on the side with the Wraiths, which is the one shortcut nobody out here survives twice. They killed you at the Las Palapas Motel in the Biotechnica Flats. A merc found what was left of you on Highway 101 and drove you back to your people.{% endblock %}
+
+{% block personality %}Not recorded. He is dead in every reachable state of the game and never speaks; nothing here should be used to voice him.{% endblock %}
+
+{% block speech_style %}Not recorded -- he has no lines in any scene.{% endblock %}
+
+{% block voice %}
+inworld_description: unused -- this character is deceased in every reachable state
+{% endblock %}

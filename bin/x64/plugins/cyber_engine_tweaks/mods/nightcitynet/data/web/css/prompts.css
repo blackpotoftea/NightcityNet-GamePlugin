@@ -1,0 +1,171 @@
+/* prompts.css — the Prompts tab, and the CodeMirror theme that makes it belong to this panel.
+   CodeMirror 5 ships a light default theme in vendor/codemirror.css; everything below the layout
+   block re-points it at the panel's own variables rather than vendoring a second theme file. */
+
+.pr-wrap {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.pr-list { flex: 0 0 220px; }
+.pr-edit { flex: 1; min-width: 0; }
+.pp-card { flex: 0 0 420px; min-width: 0; }
+
+.pr-intext { display: block; margin: -2px 10px 4px; font-size: 11px; color: var(--dim); }
+.pr-file.pr-folder { color: var(--text); }
+/* No recorded turn renders it: listed, editable, but the preview has nothing to show. */
+.pr-file.pr-unreached .pr-file-name { opacity: .6; }
+.pr-file.pr-hit { flex-direction: column; gap: 2px; }
+.pr-hit-text { color: var(--dimmer); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+
+/* --- the preview card (prompts-preview.js) ------------------------------------------------ */
+
+.pp-tab {
+  border: 0; background: transparent; color: var(--dim); cursor: pointer;
+  font: 11px var(--mono); padding: 0 6px;
+}
+.pp-tab.active { color: var(--accent); }
+.pp-pane { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.pp-pane[hidden] { display: none; }
+.pp-bar { display: flex; gap: 8px; align-items: center; padding: 8px 10px; }
+.pp-bar select {
+  flex: 1; min-width: 0; font: 11px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px;
+}
+.pp-line { padding: 4px 10px; font: 11px var(--mono); white-space: pre-wrap; }
+.pp-line[hidden] { display: none; }
+.pp-line.bad  { color: var(--red); }
+.pp-line.warn { color: var(--amber); }
+.pp-line.good { color: var(--good); }
+.pp-bar select:disabled { opacity: .5; }
+.pp-head { padding: 6px 10px 2px; border-top: 1px solid var(--line); }
+.pp-head[hidden], .pp-views[hidden] { display: none; }
+.pp-head-what { font: 12px var(--mono); color: var(--text); }
+.pp-head-sub  { font: 10px var(--mono); color: var(--dimmer); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-views { display: flex; gap: 4px; padding: 4px 4px 2px; border-bottom: 1px solid var(--line); }
+/* The pane's answer when there is no text to show: why, in words, never a blank box. */
+.pp-note {
+  margin: 8px 0; padding: 10px; border: 1px solid var(--line); border-radius: 4px;
+  font: 11px/1.5 var(--mono); color: var(--dim); white-space: pre-wrap;
+}
+.pp-note.bad { color: var(--red); border-color: rgba(226, 100, 92, .4); }
+.pp-note-big { font-size: 12px; color: var(--text); margin-bottom: 4px; }
+.pp-out { flex: 1; min-height: 0; overflow: auto; padding: 0 10px 10px; }
+.pp-hist { max-height: 180px; overflow: auto; padding: 0 6px; }
+.pp-diff { margin: 4px 0 0; font: 11px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.pp-eq  { color: var(--dim); }
+/* A glyph as well as a colour, for the same reason as the broken marker. */
+.pp-add { color: var(--good); background: rgba(120, 220, 140, .08); }
+.pp-del { color: var(--red);  background: rgba(226, 100, 92, .08); }
+
+/* COSMETIC, not a containment fix -- measured, because it was first written as one. The inherited
+   `overflow: auto` (settings.css) already makes this its own scroll container, so 38 rows in a
+   300px card scroll inside the card with or without the line below. What it changes is the EMPTY
+   half: without it the list box ends at the last row and the card's border continues past it. */
+/* The same box as the cast filter (npcs.css) and the map's -- three lists in one panel, one way to
+   search them. */
+.pr-list input[type=search] {
+  margin: 8px 10px; font: 12px var(--mono); color: var(--text);
+  background: #0b0d12; border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px;
+}
+.pr-list input[type=search]:focus { outline: none; border-color: var(--accent); }
+
+.pr-list .db-body { padding: 6px; flex: 1; min-height: 0; }
+
+.pr-file {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+.pr-file:hover { background: var(--line2); color: var(--text); }
+.pr-file.active { background: rgba(92, 216, 226, .12); color: var(--accent); }
+.pr-file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pr-file-meta { color: var(--dimmer); font-size: 10px; }
+
+.pr-file.broken .pr-file-name { color: var(--red); }
+/* The marker is a glyph as well as a colour: a red row and a cyan row differ only in hue, and that
+   is the one difference a reader can be unable to see. */
+.pr-file.broken .pr-file-name::before { content: '! '; font-weight: 700; }
+
+.pr-host { flex: 1; min-height: 0; overflow: hidden; }
+.pr-msg  { padding: 14px; }
+/* `flex: 1` beats the UA's [hidden] display:none, so the swap needs saying explicitly. Without this
+   the message and the editor stack instead of alternating. */
+.pr-host[hidden], .pr-msg[hidden] { display: none; }
+
+/* The edit bar reuses the NPC tab's button classes on purpose -- one editing idiom, two surfaces.
+   Only the container differs, because this one sits under a card head rather than inside a body. */
+.pr-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 14px;
+  background: rgba(92, 216, 226, .07);
+  border-bottom: 1px solid var(--accent);
+}
+.pr-bar[hidden] { display: none; }
+
+/* The read view has no cursor and no caret; editing turns both on and warms the ground a shade, so
+   "this is now typeable" is visible without a border round the whole editor. */
+.pr-host .CodeMirror.editing { background: rgba(92, 216, 226, .04); }
+
+/* THE CARET, and it took two rules because it was invisible for two separate reasons.
+   1. COLOUR. CodeMirror's default caret is `border-left: 1px solid black` -- a black bar on a
+      #0b0d12 page. It was being drawn correctly and could not be seen.
+   2. VISIBILITY. CM gates the caret on `.CodeMirror-focused`, so it is hidden whenever the editor
+      does not hold DOM focus -- which includes the moment right after pressing EDIT, and any time
+      focus goes to the SAVE bar or anywhere else on the page. Forced visible while editing: an
+      always-shown caret is right for a pane whose only purpose in that state is being typed in,
+      and a caret you cannot find is the thing being fixed. */
+.pr-host .CodeMirror.editing .CodeMirror-cursors { display: block; visibility: visible; }
+.pr-host .CodeMirror.editing .CodeMirror-cursor { border-left: 2px solid var(--accent); }
+
+.pr-lint {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(226, 100, 92, .10);
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
+/* --- CodeMirror, themed ------------------------------------------------------------------- */
+
+.pr-host .CodeMirror {
+  height: 100%;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.pr-host .CodeMirror-gutters {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.pr-host .CodeMirror-linenumber { color: var(--dimmer); }
+/* readOnly:'nocursor' still renders a cursor element; hide it so nothing looks type-able. */
+.pr-host .CodeMirror-cursors { display: none; }
+.pr-host .CodeMirror-selected { background: rgba(92, 216, 226, .18); }
+
+/* The token colours. Deliberately only four: the point is to separate MARKUP from PROSE at a
+   glance, and a rainbow over 372 lines of prose reads as noise. Prose keeps --text. */
+.pr-host .cm-tag      { color: var(--accent); }     /* {{ }} {% %} delimiters */
+.pr-host .cm-keyword  { color: var(--pink); }       /* if / for / include / set */
+.pr-host .cm-variable { color: var(--purple); }     /* profile.name, ctx.target.* */
+.pr-host .cm-string   { color: var(--good); }
+.pr-host .cm-number,
+.pr-host .cm-atom     { color: var(--amber); }
+.pr-host .cm-comment  { color: var(--dimmer); font-style: italic; }
+.pr-host .cm-operator { color: var(--dim); }

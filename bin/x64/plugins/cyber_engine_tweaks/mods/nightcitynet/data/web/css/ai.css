@@ -1,0 +1,127 @@
+/* ai.css — the AI tab. Its pane picker is the shared .ws-strip / .ws-pane-btn from world.css.
+
+   THE TABLE IS THE POINT, so it is a real table and not a row of cards: the question people bring
+   here is "is my verb in the list, and what is it called", which is a scan down one column. Only
+   two things are coloured, and both are states that are otherwise completely silent in play --
+   a verb nothing offers, and a sheet naming a verb that resolves to nothing. */
+
+.ai-chip {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  font-family: var(--mono); font-size: 11px;
+  border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px;
+}
+.ai-chip b { color: var(--text); font-size: 13px; }
+.ai-chip i { color: var(--dimmer); font-style: normal; letter-spacing: .06em; }
+.ai-chip.warn { border-color: rgba(226,180,92,.4); }
+.ai-chip.warn b { color: var(--amber); }
+
+.ai-table-card { flex: 1; min-height: 0; }
+.ai-scroll { overflow-y: auto; flex: 1; min-height: 0; padding: 0; }
+
+.ai-verbs { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ai-verbs th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--card); text-align: left; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--dimmer);
+  padding: 8px 12px; border-bottom: 1px solid var(--line);
+}
+.ai-verbs td { padding: 7px 12px; border-bottom: 1px solid var(--line2); vertical-align: top; }
+.ai-verbs tr:last-child td { border-bottom: 0; }
+
+.ai-id { font-family: var(--mono); color: var(--accent); white-space: nowrap; }
+.ai-cell { color: var(--dimmer); white-space: nowrap; }
+.ai-cell.ai-yes { color: var(--text); }
+.ai-spellings { font-family: var(--mono); color: var(--dim); font-size: 11px; }
+
+.ai-hint { color: var(--dimmer); font-size: 11px; letter-spacing: 0; text-transform: none; }
+
+/* A section head, not a row: same table so the columns stay aligned, but it must never read as a
+   verb. Sticky, because the point of grouping is knowing which kind you are scrolled into. */
+.ai-group td {
+  background: var(--line2); padding: 6px 12px; position: sticky; top: 28px; z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+.ai-group b {
+  color: var(--text); font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.ai-group-n { color: var(--dimmer); font-family: var(--mono); font-size: 10px; margin-left: 8px; }
+.ai-group i { color: var(--dimmer); font-style: normal; font-size: 11px; margin-left: 12px; }
+.ai-click { cursor: pointer; }
+.ai-click:hover td { background: var(--line2); }
+
+/* The open row. A block, not a tooltip: the condition and the prompt paragraph are both worth
+   reading side by side, and a hover would hide whichever one you were not pointing at. */
+.ai-detail td { background: var(--bg2, rgba(255,255,255,.02)); padding: 10px 12px 14px; }
+.ai-det-block { margin-bottom: 10px; }
+.ai-det-block > b {
+  display: block; color: var(--dimmer); font-size: 10px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px;
+}
+.ai-det-cl { color: var(--text); font-size: 12px; padding: 1px 0 1px 12px; position: relative; }
+.ai-det-cl::before { content: '·'; position: absolute; left: 2px; color: var(--dimmer); }
+.ai-det-no { color: var(--amber); }
+.ai-det-also { color: var(--dim); font-style: italic; }
+.ai-det-none { color: var(--dimmer); font-style: italic; }
+.ai-det-prompt {
+  color: var(--dim); font-size: 12px; line-height: 1.5; white-space: pre-wrap;
+  border-left: 2px solid var(--line2); padding-left: 10px;
+}
+.ai-det-line { font-size: 12px; margin-bottom: 8px; }
+.ai-det-line b {
+  color: var(--dimmer); font-size: 10px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; margin-right: 8px;
+}
+.ai-mono { font-family: var(--mono); color: var(--accent); }
+
+/* DISPATCHABLE AND NEVER OFFERED. Not an error -- some are debug-only on purpose -- so it is dimmed
+   and named rather than flagged red. The count chip above carries the number. */
+.ai-unoffered .ai-id { color: var(--dimmer); }
+.ai-dash { color: var(--amber); font-style: italic; }
+
+.ai-empty { color: var(--dimmer); text-align: center; padding: 18px 12px; }
+
+.ai-bad { font-family: var(--mono); font-size: 11px; color: var(--red); }
+.ai-ok  { font-family: var(--mono); font-size: 11px; color: var(--dimmer); margin: 0; }
+
+/* Reactions pane (views/reactions.js) */
+.rx-open td { background: var(--line2); }
+.rx-id { font: 10px var(--mono); color: var(--dimmer); margin-top: 1px; }
+.rx-state { white-space: nowrap; font-size: 11px; }
+.rx-edited, .rx-yours { color: var(--amber); }
+.rx-shipped, .rx-from { color: var(--text); }
+.rx-off, .rx-none     { color: var(--dimmer); }
+.rx-editor { flex: none; }
+.rx-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.rx-field > b { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.rx-field > i { font-size: 11px; font-style: normal; color: var(--dimmer); }
+.rx-field input[type=text], .rx-field textarea {
+  width: 100%; font: 12px var(--mono); color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 4px 7px;
+}
+.rx-field textarea { resize: vertical; }
+.rx-field textarea:disabled { color: var(--dimmer); }
+.rx-field input:focus, .rx-field textarea:focus { outline: none; border-color: var(--accent); }
+.rx-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.rx-field .rx-num { width: 70px; display: inline-block; margin: 0 4px; }
+.rx-chip { font: 11px var(--mono); padding: 1px 6px; }
+.rx-buttons { display: flex; gap: 8px; margin: 4px 0 10px; }
+.rx-prev-line { font-size: 12px; margin-bottom: 6px; }
+.rx-prev-line b {
+  display: inline-block; min-width: 200px; font-size: 10px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--dim);
+}
+
+/* ---- the Promises pane: one row a promise, a blocked one in amber ----------------------------- */
+
+#ai-pane-promises > .card { flex: 1; min-height: 0; }
+#ai-pane-promises .db-body { overflow-y: auto; }
+.pr-row { display: grid; grid-template-columns: 210px 200px 80px 1fr 220px; gap: 12px; align-items: baseline;
+          padding: 6px 4px; border-bottom: 1px solid var(--line2); font-size: 12.5px; }
+.pr-head { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dimmer); }
+.pr-due, .pr-kind, .pr-status { font-family: var(--mono); font-size: 11.5px; }
+.pr-kind { color: var(--dim); }
+.pr-status { color: var(--dim); }
+.pr-status.pr-ok   { color: var(--good); }
+.pr-status.pr-warn, .pr-blocked .pr-due { color: var(--amber); }
+.pr-none { color: var(--dimmer); font-family: var(--mono); font-size: 11px; padding: 14px; }

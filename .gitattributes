@@ -1,0 +1,4 @@
+# The tree is a snapshot of the shipped zip: byte for byte, no line-ending conversion.
+* -text
+# Over GitHub's 100 MB file cap.
+red4ext/plugins/nightcitynet/stt/ggml-cuda.dll filter=lfs diff=lfs merge=lfs -text
