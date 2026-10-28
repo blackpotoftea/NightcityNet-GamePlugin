@@ -144,8 +144,10 @@ Then start the game (a full restart, not a CET reload) and open the control pane
 (OpenRouter by default, or a local model with no key), a voice service (or none), and an optional
 microphone.
 
-The full guide — settings, sound packs, how to pay, promote, recruit and equip NPCs — is
-`NightCityNet\README.txt` inside the zip.
+The full guide is the **[wiki](https://github.com/blackpotoftea/NightcityNet-GamePlugin/wiki)**:
+setup and keys with screenshots, what it costs, talking, keeping people, Johnny, memory, the phone,
+the control panel, troubleshooting and the FAQ. The same pages are in the control panel's **Wiki**
+window, and `NightCityNet\README.txt` inside the zip covers settings, sound packs and the how-to.
 
 ## Something wrong?
 
