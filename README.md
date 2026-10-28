@@ -161,6 +161,9 @@ Attach those to your report in [Issues](https://github.com/blackpotoftea/Nightci
 The crash dump inside the zip is a snapshot of the game's memory — send it to the developers rather
 than posting it in public.
 
+Using an AI agent to help? Point it at **[AGENTS.md](AGENTS.md)**: connecting it to your running game
+over MCP, where every log is, and how to make each report.
+
 ## Licence
 
 NightCityNet is © 2026 blackpotoftea. See [LICENSE](LICENSE). Bundled third-party components keep
