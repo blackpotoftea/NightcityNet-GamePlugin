@@ -6,35 +6,100 @@ permission.
 
 ## Features
 
-- **Talk to anyone.** Look at someone and type or speak (hold-to-talk mic). They answer out loud,
-  with subtitles, in their own words. Ask for something and they may agree, refuse, bargain or ask
-  for money.
-- **About 400 named characters** from the game's own files — Judy, Panam, Rogue, Misty, and the
-  bouncers, fixers and shop owners too — always themselves, wherever you meet them.
-- **Strangers are people.** Anyone in the street gets a name, a job, a mood and a personality the
-  moment you talk to them. Bystanders hear you and may join in.
-- **Keep a stranger.** Promote someone and they keep their face, name, personality, voice and memory
-  of you, saved with your game. Keep them where they live, or take them along.
-- **They remember.** Conversations, texts, calls, and money you paid or refused — per save, so an
-  older save remembers only what had happened by then. Write someone a past with you in a memory
-  pack.
-- **Voices of their own.** Each named character's voice is cloned from their own lines in your game,
-  if you say you have permission (Inworld or ElevenLabs). Or use stock voices, or subtitles only.
-- **Lip sync and expressions** on NPC faces while they speak.
-- **Phone.** Text your contacts and they reply in the thread; call them, or they call you, and talk
-  with the same keys. They know about the texts the story sent you.
-- **Your words for the game's choices.** When the game shows its dialogue list, say a choice in your
-  own words and V's line plays as if you picked it.
-- **Johnny Silverhand.** After Playing for Time, call him by name. He knows V's journal and jobs, and
-  how he feels about you follows your story choices.
-- **Companions.** "Follow me", "wait here", "get in the car". Pay someone, get paid, buy things, arm a
-  follower and hand them items through the Gear screen.
-- **Control panel** in your browser beside the game: setup, settings, every NPC and their memory,
-  summon anyone in front of you, a player wiki, and a one-click bug report.
-- **Cheap or free.** About 10–20 cents an hour of play on the default model through OpenRouter, or
-  free with a local model (Ollama, LM Studio).
-- **Optional, 18+:** intimate scenes with [PoNC](https://www.nexusmods.com/cyberpunk2077/mods/22962)
-  animations, and body sound from a sound pack you own.
+### Talk to anyone
+
+- **Look at someone and say something.** Type it, or hold the mic key and speak. They answer out
+  loud, in their own words, with subtitles or a speech bubble over their head. A small dot shows who
+  will answer.
+- **They decide for themselves.** Ask for something and they may agree, refuse, bargain or ask for
+  money. Nothing is scripted: no dialogue trees, no canned lines.
+- **Your words for the game's own choices.** When the game shows its dialogue list, say what V means
+  in your own words and the matching choice plays, as if you had picked it. A question of your own
+  goes to the person instead.
+- **Conversations end naturally** when one of you walks away, the talk goes quiet, you sleep, or the
+  call hangs up — and the NPC files away what happened.
+
+### People, not props
+
+- **About 400 named characters** recognised from the game's own files — Judy, Panam, Rogue, Misty,
+  and the bouncers, fixers and shop owners too. Each is always the same person, wherever you meet
+  them.
+- **The crowd is alive.** Anyone in the street gets a name, a job, a mood and a personality the
+  moment you talk to them. Bystanders hear you too, and may join in.
+- **Keep a stranger.** The game re-rolls its crowd; promote someone and they keep their face, name,
+  personality, voice and memory of you, saved with your game. Leave them at their bar or their stall
+  on their own schedule, or take them along with you.
+- **They know where they are.** The district, the place, the time of day, the weather, who else is
+  around and what V is wearing and carrying — and who gave V which job, with V's next step in it.
+- **Johnny Silverhand.** After *Playing for Time*, call him by name and he appears beside you. He
+  knows V's journal, rode along on everything V did, and how he feels about you follows your story
+  choices, not your small talk.
+
+### The city talks back on its own
+
+- **People speak up unasked.** A game master watches what is going on around V and now and then lets
+  someone act without being spoken to — a comment, a reaction, a word to the person beside them.
+- **NPCs talk to each other**, in the room or down the phone, and answer each other back and forth.
+- **They react to what they see.** A fight, a death, a crime: whoever witnessed it remembers it, and
+  only they do.
+- **Eyes and heads turn** to whoever is speaking, or to V.
+- **Personal space.** Stand too close to a cop or a ganger and you get a warning before it turns into
+  a fight.
+- **Hold-ups.** Point a gun at a civilian and they hand over their cash, run once you are done, and
+  call the police.
+- **News on the TVs.** Police calls, severe weather and the gigs a reporter would cover become N54
+  stories, read in the anchor's voice on the screens near V, with breaking news cutting in.
+- **Weather** of our own, with the sky to match.
+
+### Memory
+
+- **They remember you** — conversations, texts, calls, promises, money paid or refused — and bring
+  up what matters next time.
+- **Promises come due.** Agree to meet someone later and it is kept on the game clock; they hold you
+  to it.
+- **Memory belongs to your save**, like your inventory: load an older save and NPCs remember only
+  what had happened by then. Two playthroughs never share memories.
+- **Memory packs** let you write someone a past with you, from a file.
+
+### Voices and faces
+
+- **Voices of their own.** If you say you have permission, each named character's voice is cloned
+  from their own lines in your game the first time you talk to them — V's too (Inworld or
+  ElevenLabs). Otherwise stock voices, or subtitles only.
+- **Lip sync and facial expressions** on NPC faces as they speak.
+
+### Phone
+
+- **Text your contacts** and they reply in the thread, written for them at the time.
+- **Call them, or they call you**, and talk with the same keys as face to face.
+- **They reach out.** People who have not heard from V in a while text or call now and then.
+- **They sleep.** A text at 3 a.m. waits for their morning and a call rings out; once up, they get
+  back to you.
+- **They know the story's texts.** A fixer who texted you about a job knows they did.
+
+### Companions
+
+- **"Follow me", "wait here", "you can go", "get in", "get out".** Followers keep pace at your
+  shoulder, keep their distance in tight rooms and in fights, and stand beside you while you talk.
+- **They get back up.** A companion who goes down in a fight stays down for a while, then stands up.
+- **They come back after a load** and through fast travel.
+- **Money changes hands.** Pay someone, get paid, buy what they sell — a card on screen asks you to
+  confirm, and they remember whether you paid.
+- **Gear.** Arm a follower with your weapons and hand them items; what they carry stays through
+  saves.
+
+### Control panel and cost
+
+- **A control panel in your browser** beside the game: setup, every setting, every NPC and what they
+  remember, summon anyone in front of you, the player wiki, and a one-click bug report.
+- **Cheap or free.** About 10–20 cents an hour of play on the default model through OpenRouter
+  ($5 buys 25–50 hours), or free on a local model (Ollama, LM Studio).
+- **Turn anything off.** The big features each have a switch in the panel's Settings.
+
+### Optional, 18+
+
+- **Intimate scenes** with [PoNC](https://www.nexusmods.com/cyberpunk2077/mods/22962) animations,
+  consent first, and body sound from a sound pack you own. Off for stream-safe play.
 
 ## Download
 
