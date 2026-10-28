@@ -52,17 +52,18 @@ themselves; pick the one whose name matches your game:
 
 ## Requirements
 
-For game version **2.5**. Install these first.
+Install these first, at the versions for your game. **Without Boneware nothing of ours loads**, and
+it is not on Nexus.
 
-| Mod | Version | Why |
-|---|---|---|
-| [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380) | 1.31.0 | loads the brain DLL |
-| [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) | 1.38.1 | the Lua bridge |
-| [redscript](https://www.nexusmods.com/cyberpunk2077/mods/1511) | 0.5.32 | compiles our scripts |
-| [Codeware](https://www.nexusmods.com/cyberpunk2077/mods/7780) | 1.21.1 | the UI |
-| [ArchiveXL](https://www.nexusmods.com/cyberpunk2077/mods/4198) | 1.28.1 | mounts our archives |
-| [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197) | 1.12.0 | applies our tweaks |
-| [Boneware, unofficial 2.5 build](https://github.com/user-attachments/files/33927164/Boneware-patch-2.5-ef91fad.zip) | ef91fad | NPC faces and lipsync. Not on Nexus, and the mod author is still working on it. **Without it nothing of ours loads** |
+| Mod | Game 2.5 | Game 2.31 | Why |
+|---|---|---|---|
+| [RED4ext](https://www.nexusmods.com/cyberpunk2077/mods/2380) | 1.31.0 | 1.30.0 | loads the brain DLL |
+| [Cyber Engine Tweaks (CET)](https://www.nexusmods.com/cyberpunk2077/mods/107) | 1.38.1 | 1.37.1 (Scripting fixes) | the Lua bridge |
+| [redscript](https://www.nexusmods.com/cyberpunk2077/mods/1511) | 0.5.32 | 0.5.32 | compiles our scripts |
+| [Codeware](https://www.nexusmods.com/cyberpunk2077/mods/7780) | 1.21.1 | 1.20.6 | the UI |
+| [ArchiveXL](https://www.nexusmods.com/cyberpunk2077/mods/4198) | 1.28.1 | 1.27.5 | mounts our archives |
+| [TweakXL](https://www.nexusmods.com/cyberpunk2077/mods/4197) | 1.12.0 | 1.11.5 | applies our tweaks |
+| Boneware — NPC faces and lip sync | [unofficial 2.5 build ef91fad](https://github.com/user-attachments/files/33927164/Boneware-patch-2.5-ef91fad.zip) (the author is still working on it) | [exactly v0.1.3](https://github.com/Mozz3d/Boneware/releases/tag/v0.1.3) | drives NPC faces |
 
 Optional: [Input Loader](https://github.com/jackhumbert/cyberpunk2077-input-loader) for default key
 bindings and clean hold-to-talk.
